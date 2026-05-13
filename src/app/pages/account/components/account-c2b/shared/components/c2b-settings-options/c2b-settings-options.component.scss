@@ -1,0 +1,33 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.c2b-settings {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+
+  &-part {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    &-title {
+      @include fonts-mixins.font(15px, $fw: 600);
+    }
+
+    &-options {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+
+      &-item {
+        &.last {
+          padding-bottom: 17px;
+          border-bottom: 1px solid variables.$cloud;
+        }
+      }
+    }
+  }
+}

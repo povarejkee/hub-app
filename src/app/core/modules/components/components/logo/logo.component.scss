@@ -1,0 +1,39 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  &.default {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .picture {
+    margin-left: 1px;
+    cursor: pointer;
+  }
+
+  .hub {
+    border: 1px solid;
+    box-sizing: border-box;
+    border-radius: 16px;
+    padding: 0 9px;
+    margin: 0 6px;
+    font-size: 15px;
+    cursor: pointer;
+    @include fonts-mixins.font($fw: 400);
+
+    &[data-theme="white"] {
+      color: variables.$white;
+      border-color: variables.$white;
+    }
+
+    &[data-theme="purple"] {
+      color: variables.$purpleHeart;
+      border-color: variables.$purpleHeart;
+    }
+  }
+}

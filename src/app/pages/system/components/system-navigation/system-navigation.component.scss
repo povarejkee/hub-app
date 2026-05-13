@@ -1,0 +1,187 @@
+@use 'sass:color';
+@use 'variables';
+@use 'mixins';
+@use 'fonts.mixins' as fonts-mixins;
+
+:host {
+  .sidebar {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    background:
+      mixins.cdn-url($path: 'images/noise.webp') repeat 0 0,
+      mixins.cdn-url($path: 'images/lines-left.svg') no-repeat bottom left fixed,
+      variables.$baseDark;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: inherit;
+    z-index: 1000;
+    overflow: hidden;
+    transition: width 0s linear;
+
+    $icon-offset: 24px;
+
+    &.hide {
+      @include mixins.mobile {
+        display: none;
+      }
+    }
+
+    .menu-toggler {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      min-height: 64px;
+      background-color: transparent;
+      color: variables.$softViolet;
+      line-height: normal;
+
+      &__icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      span {
+        white-space: nowrap;
+        margin-left: 12px;
+        transition: margin-left variables.$g-anime;
+
+        &.hidden {
+          margin-left: 20px;
+        }
+      }
+    }
+
+    .navigation {
+      padding: 8px 8px 0;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+
+      &__items {
+        margin-bottom: 8px;
+      }
+
+      &-item {
+        display: flex;
+        align-items: center;
+        min-width: 44px;
+        margin-bottom: 2px;
+        padding: 10px 12px;
+        cursor: pointer;
+        opacity: 1;
+        transition:
+          background-color variables.$g-anime,
+          transform variables.$g-anime,
+          opacity variables.$g-anime;
+        @include fonts-mixins.font(18px, variables.$white, 400);
+
+        &:hover:not(.active) {
+          background-color: var(--noda-color-bg-1000);
+        }
+
+        &.active {
+          background-color: var(--assets-primary);
+        }
+
+        &-icon {
+          margin-right: $icon-offset;
+          font-size: 30px;
+          font-weight: 100;
+        }
+
+        &-text {
+          white-space: nowrap;
+          margin-left: 12px;
+          transition: margin-left variables.$g-anime;
+
+          &.hidden {
+            margin-left: 20px;
+          }
+        }
+      }
+
+      &-icon {
+        color: rgb(253, 253, 253);
+      }
+
+      .balance {
+        margin: auto 8px 0;
+      }
+
+      .email {
+        margin: 20px 0 0 12px;
+        color: rgba(214, 223, 245, 0.8);
+
+        transition: margin variables.$g-anime;
+
+        &.hidden {
+          margin: 0 0 0 64px;
+        }
+      }
+    }
+
+    .logout {
+      margin: 8px 0 12px;
+      transition: margin variables.$g-anime;
+    }
+  }
+}
+
+.mobile-logout {
+  @include fonts-mixins.font(18px, variables.$white, 400);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  width: 100%;
+  background-color: variables.$pickledBluewood;
+  cursor: pointer;
+  transition: background-color variables.$g-anime;
+
+  &:hover {
+    background-color: color.adjust(variables.$pickledBluewood, $lightness: -30%);
+  }
+
+  .icon {
+    font-weight: 100;
+    font-size: 30px;
+  }
+
+  .text {
+    margin-left: 16px;
+  }
+
+  &.show {
+    @include mixins.mobile {
+      display: flex;
+    }
+  }
+}
+
+// * scroll styles
+
+@-moz-document url-prefix() {
+  .navigation {
+    scrollbar-color: variables.$baseDark-05 transparent;
+  }
+}
+
+.navigation {
+  &::-webkit-scrollbar-thumb {
+    background-color: variables.$baseDark-05;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
+
+// * scroll styles

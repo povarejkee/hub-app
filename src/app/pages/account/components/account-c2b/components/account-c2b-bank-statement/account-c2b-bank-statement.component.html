@@ -1,0 +1,69 @@
+<div class="c2b-bank-statement">
+  <h5 class="c2b-bank-statement-header">
+    Bank Statement
+  </h5>
+
+  <p class="c2b-bank-statement-description">{{ settings.bankStatement.description }}</p>
+
+  @if (settings.bankStatement.status) {
+    <ng-status
+      class="c2b-bank-statement-status"
+      [title]="settings.bankStatement.status | enum : 'document-status'"
+      [type]="
+        settings.bankStatement.status | enum : 'document-status' | enum : 'document-status-type'
+      "
+    ></ng-status>
+  }
+
+  @if (settings.bankStatement.rejectReason) {
+    <p
+      class="c2b-bank-statement-reject-reason"
+    >
+      {{ settings.bankStatement.rejectReason }}
+    </p>
+  }
+
+  <div class="c2b-bank-statement-footer">
+    <ng-upload-file
+      class="c2b-bank-statement-upload-file"
+      [fullWidth]="true"
+      [remove]="
+        settings.bankStatement.status
+          | enum : 'document-status'
+          | exist : ['In review', 'Rejected', 'Requested']
+      "
+      [upload]="settings.bankStatement.status | enum : 'document-status' | notEqual : 'Accepted'"
+      [url]="settings.bankStatement.url"
+      [payloadData]="settings.bankStatement"
+      [loading]="dataFlags.isSendingBankStatementDocument"
+      (changeFile)="sendDocument($event)"
+    ></ng-upload-file>
+
+    <ng-icon
+      class="c2b-bank-statement-comment-icon"
+      icon="chat_bubble_outline"
+      data-locator="account-bank-statement-comment"
+      [attr.data-counter]="
+        settings.bankStatement.commentsCount | condition : settings.bankStatement.commentsCount : null
+      "
+      (click)="showCommentModal(true)"
+    >
+    </ng-icon>
+  </div>
+</div>
+
+@if (viewFlags.isShowCommentModal) {
+  <ng-shadow
+    (close)="showCommentModal(false)"
+  >
+    <ng-comments-modal
+      class="c2b-bank-statement-comment-modal"
+      [currentDocument]="settings.bankStatement"
+      [from]="'my-account'"
+      (add)="sendComment($event)"
+      (close)="showCommentModal(false)"
+    >
+    </ng-comments-modal>
+  </ng-shadow>
+}
+

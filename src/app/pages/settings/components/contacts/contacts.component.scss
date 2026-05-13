@@ -1,0 +1,23 @@
+.contacts {
+  max-width: 677px;
+
+  &__controls {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 32px;
+
+    assets-control {
+      &:nth-child(1),
+      &:nth-child(2) {
+        grid-column: span 2;
+      }
+    }
+  }
+}
+
+.input {
+  &__icon {
+    color: var(--palette-grey-0900);
+  }
+}

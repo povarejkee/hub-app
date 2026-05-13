@@ -1,0 +1,32 @@
+.flag {
+  overflow: hidden;
+  position: relative;
+  height: var(--size);
+  width: var(--size);
+
+  &[data-type='circle'] {
+    border-radius: 50%;
+  }
+
+  &[data-size='xs'] {
+    --size: 24px;
+  }
+
+  &[data-size='s'] {
+    --size: 30px;
+  }
+
+  &[data-size='m'] {
+    --size: 35px;
+  }
+
+  &[data-size='l'] {
+    --size: 40px;
+  }
+
+  &-picture {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+}

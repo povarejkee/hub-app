@@ -1,0 +1,42 @@
+@use 'mixins';
+
+.button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  color: var(--assets-text-01);
+  background: var(--assets-base-01);
+  border-radius: var(--assets-radius-m);
+  border: 1px solid var(--assets-base-05);
+
+  &:hover {
+    background: var(--assets-base-03);
+  }
+
+  &__icon {
+    color: var(--assets-text-03);
+
+    &--rotated {
+      color: var(--assets-text-02);
+      transform: rotate(180deg);
+    }
+  }
+
+  &__filename {
+    @include mixins.text-ellipsis;
+
+    width: 100%;
+    text-align: start;
+    line-height: 1;
+
+    color: var(--assets-text-01);
+  }
+
+  &__size {
+    line-height: 1;
+    color: var(--assets-text-02);
+  }
+}

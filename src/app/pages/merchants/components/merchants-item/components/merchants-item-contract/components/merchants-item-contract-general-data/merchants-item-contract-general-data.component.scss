@@ -1,0 +1,24 @@
+@use 'fonts.mixins' as fonts-mixins;
+
+.form-item {
+  .header {
+    @include fonts-mixins.font-bold-title();
+  }
+
+  form {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    width: 100%;
+    align-self: center;
+
+    .input-controls-item {
+      align-self: flex-start;
+    }
+
+    @media (max-width: 972px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+@use 'variables';
+
+@mixin font(
+  $fz: variables.$mainFontSize,
+  $color: variables.$pickledBluewood,
+  $fw: variables.$mainFontWeight,
+  $style: normal
+) {
+  font-family: variables.$mainFont;
+  font-size: $fz;
+  font-weight: $fw;
+  color: $color;
+  line-height: variables.$mainLineHeight;
+  font-style: $style;
+}
+
+@mixin font-bold-title($fz: 18px, $color: variables.$pickledBluewood) {
+  @include font($fz, $color, 700);
+}
+
+@mixin font-description($fz: 15px) {
+  @include font($fz, variables.$cadetBlue, 400);
+}
+
+@mixin gradient-font($color: variables.$vertical-gradient) {
+  background-image: $color;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@mixin tooltip-icon($fz: 21px, $color: variables.$cadetBlue) {
+  font-size: $fz;
+  color: $color;
+  cursor: pointer;
+  vertical-align: middle;
+
+  &:hover {
+    @include gradient-font;
+  }
+}

@@ -1,0 +1,49 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+
+  .part {
+    .header {
+      @include fonts-mixins.font($fz: 15px, $fw: 600);
+    }
+
+    .description {
+      @include fonts-mixins.font($fz: 12px, $color: variables.$grayElegant);
+
+      margin-top: 4px;
+
+      span {
+        font-weight: 600;
+      }
+    }
+
+    .fields {
+      display: flex;
+      gap: 20px;
+      margin-top: 16px;
+
+      & > * {
+        width: 210px;
+      }
+    }
+  }
+
+  .percent-icon {
+    font-size: 25px;
+    color: variables.$cadetBlue;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+
+    .action-button {
+      width: 109px;
+    }
+  }
+}

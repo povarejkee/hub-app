@@ -1,0 +1,43 @@
+@if (status | exist : ['Requested', 'In review', 'Rejected']) {
+  <div
+    class="form"
+    [attr.data-locator]="formDataLocator"
+    [class.form--disabled]="disabled"
+  >
+    <h4 class="form__title">Sign manually</h4>
+    <div class="form__description">
+      <ol class="form__steps">
+        <li>
+          <a
+            [ngDownload]="documentFormConfig.url"
+            [ngDownloadDisabled]="documentFormConfig.isDownloadDisabled || disabled"
+            [ngDownloadName]="documentFormConfig.fileName"
+            [ngDownloadType]="documentFormConfig.downloadType"
+          >
+            Download the form.
+          </a>
+        </li>
+        <li>Print it and sign the printed form.</li>
+        <li>Make a photocopy and upload the photocopy.</li>
+      </ol>
+      <p class="form__extra-step">
+        Alternatively, sign electronically using an e-signature and upload.
+      </p>
+    </div>
+    <ng-upload-file
+      #uploadFileRef
+      mode="new"
+      viewMode="medium"
+      class="form__file"
+      [disabled]="disabled"
+      [loading]="signedDocumentConfig.loading"
+      [payloadData]="signedDocumentConfig.payloadData"
+      [remove]="true"
+      [upload]="true"
+      [url]="signedDocumentConfig.url"
+      (changeFile)="changeFileHandler($event)"
+    />
+  </div>
+} @else {
+  <ng-template [ngTemplateOutlet]="documentAcceptedTpl"></ng-template>
+}

@@ -1,0 +1,187 @@
+@use 'variables';
+
+@mixin animate-io($name, $transition: variables.$g-anime) {
+  &-enter {
+    animation: #{$name} $transition forwards;
+  }
+  &-leave {
+    animation: #{$name} $transition reverse forwards;
+  }
+}
+
+// ---------- Keyframes ----------
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes show-reset-icon {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 100%;
+  }
+}
+
+@keyframes show-spinner {
+  from {
+    max-width: 0;
+    opacity: 0;
+  }
+  to {
+    max-width: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes height-zero-to-auto {
+  from {
+    height: 0;
+  }
+  to {
+    max-height: 1000px;
+  }
+}
+
+@keyframes slide-down-fade {
+  from {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+  }
+  to {
+    max-height: 1000px;
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down-fade-in {
+  from {
+    opacity: 0;
+    height: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+    transform: translateY(0);
+  }
+}
+
+@keyframes show-options {
+  from {
+    opacity: 0.3;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-expand {
+  from {
+    opacity: 0;
+    height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+@keyframes show-modal {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.fade {
+  @include animate-io('fade', 0.2s ease-in);
+}
+.scale {
+  @include animate-io('scale');
+}
+.slide-left {
+  @include animate-io('slide-left');
+}
+.slide-right {
+  @include animate-io('slide-right');
+}
+.rotate {
+  @include animate-io('rotate', 1s linear);
+}
+.ans-reset-icon {
+  @include animate-io('show-reset-icon');
+}
+.spinner {
+  @include animate-io('show-spinner');
+}
+.height-zero-to-auto {
+  @include animate-io('height-zero-to-auto', 0.5s ease-in);
+}
+.slide-down-fade {
+  @include animate-io('slide-down-fade', 0.5s ease-in);
+}
+.slide-down-fade-in {
+  @include animate-io('slide-down-fade-in');
+}
+.options {
+  @include animate-io('show-options');
+}
+.fade-expand {
+  @include animate-io('fade-expand');
+}
+.modal {
+  @include animate-io('show-modal');
+}

@@ -1,0 +1,412 @@
+<div
+  *ngLoader="rows$ | async as rows"
+  class="container"
+>
+  <!-- *Header -->
+  <div class="header archivo">
+    @let columns = columns$ | async;
+    @if (headerTitle | boolean) {
+      <h6 class="adaptive-header">
+        {{ headerTitle }}
+      </h6>
+    }
+    <ng-content select="before-actions" />
+    @if (mode | equal: 'filtered') {
+      <div class="header-actions">
+        <button
+          mat-mini-fab
+          matTooltip="Reset sorting"
+          class="button mini-fab header-actions-btn"
+          [disabled]="isDisabledSortedBtn()"
+          (click)="resetSort()"
+        >
+          <ng-icon icon="sort_by_alpha" />
+        </button>
+        <button
+          mat-mini-fab
+          matTooltip="Reset filters"
+          class="button mini-fab header-actions-btn"
+          [disabled]="isDisabledResetFiltersBtn()"
+          (click)="resetFilters()"
+        >
+          <ng-icon icon="filter_list_off" />
+        </button>
+      </div>
+    }
+
+    <div class="after-actions">
+      @if (!hideColumnsToggle && (mode | equal: 'filtered')) {
+        <div
+          #ngPopupRef="ngPopupRef"
+          data-locator="column-settings"
+          ngPopupEvent="click"
+          ngPopupOffsetX="-41%"
+          class="header-toggle-columns"
+          [ngPopup]="toggleColumnsTpl"
+          [ngPopupContext]="{ columns: columns, popup: ngPopupRef }"
+        >
+          <ng-icon
+            icon="view_column"
+            type="outlined"
+            class="header-toggle-columns-icon column-icon"
+          />
+          <ng-icon
+            icon="expand_more"
+            class="header-toggle-columns-icon arrow-icon"
+          />
+        </div>
+      }
+      <ng-content select="after-actions" />
+    </div>
+  </div>
+
+  <div class="description">
+    <ng-content select="description" />
+  </div>
+
+  <!-- *List -->
+  @if (columns) {
+    <div
+      class="table"
+      [class.hidden-all-table]="viewState.isHideAllColumns"
+    >
+      <div class="table-container">
+        <!-- * Table -->
+        <table
+          #tableRef
+          mat-table
+          multiTemplateDataRows
+          class="table-container-list"
+          [class.transparent]="mode | equal: 'transparent'"
+          [dataSource]="rows.items"
+          [fixedLayout]="fixedLayout"
+          [trackBy]="trackByCellFn"
+        >
+          <!-- *Cells -->
+
+          @for (column of columns | map: filterActiveColumns; track column.id) {
+            <ng-container [matColumnDef]="column.columnDef">
+              <!-- *Header cell -->
+              <th
+                *matHeaderCellDef
+                mat-header-cell
+                class="header-cell"
+                [attr.data-header-cell]="column.columnDef"
+                [attr.data-locator]="column.locator"
+                [attr.data-mode]="mode"
+                [class.merge]="column.merge"
+                [style.minWidth]="column?.width | defaultValue: '175px'"
+                [width]="column?.width | defaultValue: '175px'"
+              >
+                <ng-container *ngTemplateOutlet="headerCellTpl; context: { column: column }" />
+              </th>
+              <!-- *Rows cell -->
+              <td
+                *matCellDef="let row"
+                #cellContent="ngTableCellContentSlice"
+                mat-cell
+                ngTableCellContentSlice
+                class="row-cell"
+                [class.details]="tableDetailsTemplate | boolean"
+              >
+                <ng-container
+                  *ngTemplateOutlet="rowCellTpl; context: { row: row, column: column }"
+                />
+                @if (cellContent.isMore) {
+                  <div class="tooltip">
+                    <ng-container
+                      *ngTemplateOutlet="rowCellTpl; context: { row: row, column: column }"
+                    />
+                  </div>
+                }
+              </td>
+              <!-- *Footer cell -->
+              <td
+                *matFooterCellDef
+                mat-footer-cell
+              >
+                <span
+                  class="column-footer fw-600"
+                  [attr.data-footer-cell]="column.columnDef"
+                >
+                  {{ getFooterCellText(column, rows) }}
+                </span>
+              </td>
+            </ng-container>
+          }
+
+          <!-- *Details-cell -->
+          @if (tableDetailsTemplate) {
+            <ng-container matColumnDef="detailsRow">
+              <td
+                *matCellDef="let row"
+                mat-cell
+                class="details"
+                [attr.colspan]="columns.length"
+              >
+                <ng-container *ngTemplateOutlet="tableDetailsTemplate; context: { row: row }" />
+              </td>
+            </ng-container>
+          }
+
+          <!-- * Header-row -->
+          <tr
+            *matHeaderRowDef="
+              $any(columns | map: filterActiveColumns) | pickMap: 'columnDef';
+              sticky: true
+            "
+            mat-header-row
+            class="header-row"
+          ></tr>
+
+          <!-- * List row -->
+          <tr
+            *matRowDef="
+              let row;
+              let last = last;
+              columns: $any(columns | map: filterActiveColumns) | pickMap: 'columnDef'
+            "
+            mat-row
+            class="cells-row"
+            [class.last]="last"
+            [class.pointer]="clickableRow"
+            (click)="rowClick(row)"
+          ></tr>
+
+          <!-- * Empty row -->
+          <tr
+            *matNoDataRow
+            class="row-empty"
+          >
+            <td
+              class="row-empty-cell"
+              [attr.colspan]="columns.length"
+            >
+              {{ emptyMessage }}
+            </td>
+          </tr>
+
+          <!-- * Details row -->
+          @if (tableDetailsTemplate) {
+            <tr
+              *matRowDef="let row; columns: ['detailsRow']"
+              mat-row
+              class="details-row"
+            ></tr>
+          }
+
+          <!-- * Footer row -->
+          @if (isExistFooterColumn) {
+            <tr
+              *matFooterRowDef="columns | pickMap: 'columnDef'"
+              mat-footer-row
+            ></tr>
+          }
+        </table>
+
+        <!-- * Loader -->
+        @if (dataFlags.isFetching) {
+          <ng-loader-content
+            data-locator="table-spinner"
+            [diameter]="loaderContentDiameter(rows)"
+            [mode]="loaderContentMode(rows)"
+          />
+        }
+
+        <!-- * Reset -->
+        @if (viewState.isHideAllColumns) {
+          <ng-table-toggle-columns-reset
+            animate.enter="fade-enter"
+            animate.leave="fade-leave"
+            (reset)="viewService.resetColumns()"
+          />
+        }
+      </div>
+
+      <!-- * Paginator -->
+      @if (rows.items.length && rows.totalItems > sizeOptions[0] && !viewState.isHideAllColumns) {
+        <mat-paginator
+          class="paginator"
+          [length]="rows.totalItems"
+          [pageIndex]="getFromParams('pageNumber')"
+          [pageSize]="getFromParams('pageSize')"
+          [pageSizeOptions]="sizeOptions"
+          (page)="setPage($event)"
+        />
+      }
+    </div>
+  }
+</div>
+
+<!-- * Toggle columns template -->
+
+<ng-template
+  #toggleColumnsTpl
+  let-columns="columns"
+  let-popup="popup"
+>
+  <ng-table-toggle-columns
+    [columns]="columns"
+    [defaultColumns]="viewState.defaultColumns"
+    (apply)="setColumnsList($event); popup.close()"
+    (close)="popup.close()"
+  />
+</ng-template>
+
+<!-- * Header templates -->
+<ng-template
+  #headerCellTpl
+  let-column="column"
+>
+  @switch (tableHeaderTemplate | boolean) {
+    @case (true) {
+      <ng-container *ngTemplateOutlet="tableHeaderTemplate; context: { column: column }" />
+    }
+    @case (false) {
+      <ng-container *ngTemplateOutlet="defaultHeaderTpl; context: { column: column }" />
+    }
+  }
+</ng-template>
+
+<ng-template
+  #defaultHeaderTpl
+  let-column="column"
+>
+  <div class="header-cell-content">
+    @switch (mode) {
+      @case ('filtered') {
+        <ng-container *ngTemplateOutlet="filteredHeaderTpl; context: { column: column }" />
+      }
+      @default {
+        @if (!column.theadIcon) {
+          <div data-header-title>
+            <ng-container *ngTemplateOutlet="headerCellTextTpl; context: { column: column }" />
+          </div>
+        } @else {
+          <div class="header-with-icon">
+            <div data-header-title>
+              <ng-container *ngTemplateOutlet="headerCellTextTpl; context: { column: column }" />
+            </div>
+            <ng-icon
+              type="outlined"
+              class="header-icon"
+              [icon]="column.theadIcon.icon"
+              [matTooltip]="column.theadIcon.tooltip"
+            />
+          </div>
+        }
+      }
+    }
+  </div>
+</ng-template>
+
+<ng-template
+  #filteredHeaderTpl
+  let-column="column"
+>
+  <div class="header-cell-content-box filtered">
+    <div
+      class="header-info"
+      [class.active]="isActiveSortColumn(column.columnDef)"
+      [class.pointer]="column.sort"
+      (click)="sortColumn(column)"
+    >
+      <div
+        data-header-title
+        class="header-info-title"
+      >
+        <ng-container *ngTemplateOutlet="headerCellTextTpl; context: { column: column }" />
+      </div>
+      @if (column.sort) {
+        <div class="header-info-sort">
+          <ng-icon
+            icon="expand_less"
+            class="header-info-sort-icon"
+            [attr.data-locator]="column.locator | condition: 'sort-asc' : null"
+            [class.active]="getSortedDir(column.columnDef) | equal: 'asc'"
+          />
+          <ng-icon
+            icon="expand_more"
+            class="header-info-sort-icon"
+            [attr.data-locator]="column.locator | condition: 'sort-desc' : null"
+            [class.active]="getSortedDir(column.columnDef) | equal: 'desc'"
+          />
+        </div>
+      }
+    </div>
+    @if (column.filter | notEqual: null) {
+      <div
+        class="header-filter"
+        [class.header-filter--shadow]="column.filter"
+      >
+        @if (column.filter) {
+          <ng-table-column-filter
+            [filterOption]="column.filterOption"
+            [query]="getParsedQuery(column.filterOption.params.controlType)"
+            (filter)="filter($event)"
+          />
+        }
+        @if (!column.filter) {
+          <span class="disabled-filter"></span>
+        }
+      </div>
+    }
+  </div>
+</ng-template>
+
+<!-- * Row template -->
+
+<ng-template
+  #rowCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <div class="cell-wrapper">
+    @switch (true) {
+      @case (tableCellTemplate | notDefined) {
+        <div class="default-row-cell">
+          <span
+            data-cell-content
+            class="text"
+          >
+            {{ column.cell(row) | defaultValue: '-' }}
+          </span>
+        </div>
+      }
+      @case (tableCellTemplate | defined) {
+        <ng-container
+          *ngTemplateOutlet="tableCellTemplate; context: { row: row, column: column }"
+        />
+      }
+    }
+
+    @if (column.copy) {
+      <ng-icon-btn
+        matTooltip="Copy"
+        mode="theme"
+        class="copy-icon"
+        [ngCopy]="column.cell(row)"
+      >
+        content_copy
+      </ng-icon-btn>
+    }
+  </div>
+</ng-template>
+
+<ng-template
+  #headerCellTextTpl
+  let-column="column"
+>
+  <span class="header-cell-text">
+    {{ column.header }}
+
+    @if (column.hint) {
+      <assets-icon
+        icon="info"
+        tuiHintDirection="right-bottom"
+        [size]="16"
+        [tuiHint]="column.hint"
+      />
+    }
+  </span>
+</ng-template>

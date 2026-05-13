@@ -1,0 +1,44 @@
+@use 'variables';
+
+:host {
+  height: max-content;
+
+  .modal {
+    display: block;
+    width: 892px;
+  }
+}
+
+.list {
+  margin-left: 18px;
+  list-style-type: disc;
+  list-style-position: outside;
+  font-size: 15px;
+}
+
+.subheader, .list {
+  color: variables.$pickledBluewood;
+}
+
+.upload-file {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.hints {
+  display: flex;
+  justify-content: space-between;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+
+  .cancel-btn {
+    width: 110px;
+  }
+
+  .submit-btn {
+    width: 127px;
+  }
+}

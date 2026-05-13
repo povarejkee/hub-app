@@ -1,0 +1,6 @@
+@use 'variables';
+@use '../../scss/form.mixins' as form-mixins;
+
+:host {
+  @include form-mixins.textarea;
+}

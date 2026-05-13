@@ -1,0 +1,54 @@
+<div>
+  <div class="manager">
+    <h2 class="pt-16 assets-text-service-h2">Account manager</h2>
+    <div class="assets-text-body-m manager__content">
+      <span class="assets-text-body-l">{{ managerName() | defaultValue: '—' }}</span>
+    </div>
+  </div>
+  <div class="additional">
+    <h2 class="pt-16 assets-text-service-h2">Additional information</h2>
+    <ul class="additional__list">
+      <li class="additional__field">
+        <span class="additional__name assets-text-body-l">SalesForce ID:</span>
+        @let id = additionalCompanyInfo()?.salesForceId;
+        @let url = additionalCompanyInfo()?.salesForceUrl;
+
+        @if (id && url) {
+          <a
+            data-locator="Salesforce-link"
+            data-underline="solid"
+            target="_blank"
+            tuiLink
+            class="additional__link"
+            [href]="url"
+          >
+            {{ id }}
+            <assets-icon
+              icon="external-link"
+              [size]="16"
+            />
+          </a>
+        } @else {
+          <ng-container *ngTemplateOutlet="defaultValue" />
+        }
+      </li>
+      <li class="additional__field">
+        <span class="additional__name assets-text-body-l">Merchant Risk:</span>
+        @if (additionalCompanyInfo()?.risk; as risk) {
+          <assets-badge
+            size="l"
+            type="status"
+            [appearance]="risk | enum: 'company-risk-appearance'"
+            [value]="risk | titlecase"
+          />
+        } @else {
+          <ng-container *ngTemplateOutlet="defaultValue" />
+        }
+      </li>
+    </ul>
+  </div>
+</div>
+
+<ng-template #defaultValue>
+  <span>—</span>
+</ng-template>

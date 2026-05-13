@@ -1,0 +1,43 @@
+@use 'variables';
+@use '../../scss/form.mixins' as form-mixins;
+
+:host {
+  @include form-mixins.form-field;
+
+  .input {
+    @include form-mixins.control-value;
+  }
+
+  ng-spinner {
+    position: absolute;
+    right: 0;
+    top: 45%;
+    translate: -45% -45%;
+  }
+
+  .input-with-spinner {
+    width: 95%;
+  }
+
+  .info-badge {
+    color: variables.$paleGray;
+    font-size: 24px;
+  }
+
+  .info-hint {
+    font-size: 128px;
+    white-space: pre-line;
+  }
+
+  .hint-list {
+    display: flex;
+    flex-direction: column;
+    margin-left: 10px;
+
+    li {
+      font-size: 12px;
+      font-weight: 400;
+      list-style-type: disc;
+    }
+  }
+}

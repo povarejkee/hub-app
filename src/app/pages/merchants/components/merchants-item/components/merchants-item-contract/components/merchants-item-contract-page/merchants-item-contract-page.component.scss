@@ -1,0 +1,33 @@
+@use 'mixins';
+
+.contract {
+  margin-top: 8px;
+  position: relative;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  &__merchant-name {
+    @include mixins.text-ellipsis;
+    min-width: 0;
+  }
+
+  &__nav {
+    padding: 8px 0;
+  }
+
+  &__back-btn {
+    position: absolute;
+    left: 0;
+    top: -32px;
+    width: fit-content;
+
+    &[tuiButton][data-size='xs'] {
+      padding-inline: 0 4px !important;
+    }
+  }
+}

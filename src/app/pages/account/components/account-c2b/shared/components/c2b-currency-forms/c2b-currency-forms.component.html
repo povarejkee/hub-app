@@ -1,0 +1,65 @@
+<div class="c2b-form-container">
+  <form
+    class="c2b-form"
+    [formGroup]="form"
+    [ngFormDisabled]="loading"
+  >
+    <ng-form-multiple-select
+      fieldName="Choose Currency"
+      formControlName="currencies"
+      label="Choose Currency"
+      [areCurrencies]="true"
+      [options]="currencies"
+      (change)="changeSlider($event)"
+    />
+    <div class="c2b-form-currency">
+      @for (group of accountsControl.controls; track $index) {
+        <ng-c2b-currency-form
+          #currencyFormRef
+          animate.enter="slide-down-fade-enter"
+          animate.leave="slide-down-fade-leave"
+          class="c2b-form-currency-item"
+          [currencyForm]="$any(group)"
+          [formSettings]="getSettingsByCurrency(group.value.currency)"
+          [index]="$index"
+          [mainForm]="form"
+          [merchant]="merchant"
+          [pickErrorsCb]="pickControlsErrorsFromArray"
+          [stage]="viewState.stage"
+        />
+      }
+    </div>
+    @if (!isEmptyAccounts) {
+      <div
+        animate.enter="fade-enter"
+        animate.leave="fade-leave"
+        class="c2b-form-actions"
+      >
+        @if (isShowCancel) {
+          <ng-button
+            appearance="stroke"
+            size="small"
+            class="c2b-form-actions-btn c2b-form-actions-btn-cancel"
+            [disabled]="loading"
+            [fullWidth]="true"
+            [text]="
+              viewState.stage
+                | equal: 'approve'
+                | condition: 'I’ll provide another account settings' : 'Cancel'
+            "
+            (action)="cancel()"
+          />
+        }
+        <ng-button
+          size="small"
+          class="c2b-form-actions-btn c2b-form-actions-btn-submit"
+          [disabled]="disabled"
+          [fullWidth]="true"
+          [loading]="loading"
+          [text]="viewState.stage | equal: 'verify' | condition: 'Verify' : 'Save'"
+          (action)="next()"
+        />
+      </div>
+    }
+  </form>
+</div>

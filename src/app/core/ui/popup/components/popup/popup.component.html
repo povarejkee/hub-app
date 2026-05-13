@@ -1,0 +1,11 @@
+@if ((templateContext | boolean) && isShow) {
+  <div
+    animate.enter="fade-enter"
+    animate.leave="fade-leave"
+    class="main"
+    [attr.data-id]="id"
+    [ngStyle]="getStyles()"
+  >
+    <ng-container *ngTemplateOutlet="templateOutlet; context: templateContext" />
+  </div>
+}

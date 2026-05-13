@@ -1,0 +1,107 @@
+<div class="c2b-settlements">
+  <h6 class="c2b-settlements-title">
+    Choose who will accept C2B Payments:
+    <br />
+    Noda or Merchant?
+  </h6>
+  <form
+    class="c2b-settlements-form"
+    [formGroup]="form"
+    [ngFormDisabled]="loading"
+  >
+    <ng-form-radio
+      buttonsGap="40px"
+      formControlName="accept"
+      label="C2B payments will be accepted by"
+      labelDirection="column"
+      class="c2b-settlements-form-accept"
+      [options]="acceptRadioOptions"
+      (ngModelChange)="changeAcceptType($event)"
+    ></ng-form-radio>
+
+    <span class="c2b-settlements-form-currency-title">
+      Choose a preferable currency merchant needs to accept settlements:
+    </span>
+
+    @if (isShowCurrency) {
+      <div
+        animate.enter="slide-down-fade-enter"
+        animate.leave="slide-down-fade-leave"
+        class="c2b-settlements-form-currency"
+      >
+        <ng-form-select
+          formControlName="currency"
+          label="Currency"
+          [clearValidatorsBeforeDestroy]="true"
+          [clearValueBeforeDestroy]="true"
+          [options]="currencyOptions"
+          [required]="true"
+          (ngModelChange)="changeCurrency($event)"
+        ></ng-form-select>
+      </div>
+    }
+
+    @if (isShowAccount) {
+      <div
+        animate.enter="slide-down-fade-enter"
+        animate.leave="slide-down-fade-leave"
+        formGroupName="account"
+        class="c2b-settlements-form-account"
+      >
+        <ng-form-select
+          formControlName="currency"
+          label="Currency"
+          [clearValidatorsBeforeDestroy]="true"
+          [clearValueBeforeDestroy]="true"
+          [options]="currencyOptions"
+          [required]="true"
+          (ngModelChange)="changeCurrency($event)"
+        ></ng-form-select>
+        @for (field of formFields$ | async; track field.id) {
+          <ng-form-input
+            animate.enter="scale-enter"
+            [clearValidatorsBeforeDestroy]="true"
+            [clearValueBeforeDestroy]="true"
+            [errors]="
+              pickControlsErrors(field.params.asyncValidation, field.params.asyncControls, field.id)
+                | async
+            "
+            [formControlName]="field.id"
+            [hideLoader]="field.params.hideLoader"
+            [hintMessages]="field.params.hintMessages"
+            [label]="field.params.label"
+            [loading]="loading"
+            [maskitoOptions]="field.params.maskitoOptions"
+            [maskType]="field.params.maskType"
+            [placeholder]="field.params.placeholder"
+            [required]="field.params.required"
+            [validators]="field.params.validators ?? []"
+          ></ng-form-input>
+        }
+      </div>
+    }
+
+    <div class="c2b-settlements-form-actions">
+      @if (mode | equal: 'edit') {
+        <ng-button
+          appearance="stroke"
+          size="small"
+          text="Cancel"
+          class="c2b-settlements-form-actions-cancel-button"
+          [disabled]="loading"
+          [fullWidth]="true"
+          (action)="cancel()"
+        ></ng-button>
+      }
+      <ng-button
+        size="small"
+        text="Save"
+        class="c2b-settlements-form-actions-submit-button"
+        [disabled]="isDisabledSaveBtn"
+        [fullWidth]="true"
+        [loading]="loading"
+        (action)="save()"
+      ></ng-button>
+    </div>
+  </form>
+</div>

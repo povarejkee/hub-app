@@ -1,0 +1,20 @@
+<div class="checkbox-group">
+  @for (option of options(); track option.controlName) {
+    <div class="checkbox-group__item assets-text-body-l">
+      <input
+        tuiSwitch
+        type="checkbox"
+        [attr.data-locator]="option.label"
+        [ngModel]="value()[option.controlName] || false"
+        [showIcons]="false"
+        (blur)="onTouched()"
+        (change)="toggle(option.controlName)"
+      />
+      {{ option.label }}
+    </div>
+
+    @if (value()[option.controlName] && extraTemplates()[option.controlName]) {
+      <ng-container *ngTemplateOutlet="extraTemplates()[option.controlName]" />
+    }
+  }
+</div>

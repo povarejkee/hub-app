@@ -1,0 +1,36 @@
+:host {
+  display: inline-block;
+  width: fit-content;
+  height: fit-content;
+
+  --color: var(--assets-color-icon-brand-default);
+}
+
+.btn {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  background-color: inherit;
+
+  &__text {
+    color: var(--assets-color-text-neutral-secondary);
+  }
+
+  &__icon {
+    color: var(--color);
+  }
+}
+
+.hidden-icon {
+
+  @media (hover: hover) {
+    .btn__icon {
+      display: none;
+    }
+
+    &:hover .btn__icon {
+      display: inline;
+    }
+  }
+}

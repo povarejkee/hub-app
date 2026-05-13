@@ -1,0 +1,43 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 40px 40px;
+  background-color: variables.$whiteLilac;
+  border-radius: 16px;
+
+  .close-icon {
+    cursor: pointer;
+    align-self: flex-end;
+    color: variables.$cadetBlue;
+    transform: translateX(150%);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      &-title {
+        @include fonts-mixins.font($fw: 500);
+      }
+
+      &-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        .form-control {
+          flex-grow: 1;
+        }
+      }
+    }
+  }
+}

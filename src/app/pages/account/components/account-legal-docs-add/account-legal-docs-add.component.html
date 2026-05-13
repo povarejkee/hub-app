@@ -1,0 +1,57 @@
+<div class="modal">
+  <ng-icon class="close-icon" icon="close" (click)="close()"></ng-icon>
+  <h6 class="header">Add document</h6>
+
+  <div class="content">
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <ng-form-input
+        class="form-control"
+        formControlName="name"
+        label="Name"
+        [required]="true"
+      ></ng-form-input>
+
+      <ng-form-textarea
+        class="form-control"
+        formControlName="description"
+        label="Description"
+      ></ng-form-textarea>
+
+      <ng-upload-file
+        class="full-width"
+        payload="img"
+        viewMode="big"
+        [fullWidth]="true"
+        [upload]="true"
+        [remove]="true"
+        (changeFile)="changeFile($event)"
+      ></ng-upload-file>
+
+      <ng-form-textarea
+        class="form-control"
+        formControlName="comment"
+        label="Type comment (optional)"
+      ></ng-form-textarea>
+    </form>
+
+    <div class="actions">
+      <button
+        mat-button
+        class="button stroke small action-btn"
+        type="button"
+        (click)="close()"
+      >
+        Cancel
+      </button>
+      <ng-button
+        class="submit-btn action-btn"
+        text="Add"
+        size="small"
+        [fullWidth]="true"
+        [disabled]="disabled"
+        [loading]="loading"
+        (action)="submit()"
+      ></ng-button>
+    </div>
+  </div>
+</div>

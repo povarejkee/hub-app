@@ -1,0 +1,44 @@
+<tui-combo-box
+  [disabled]="disabled()"
+  [ngModel]="internalValue()"
+  [stringify]="stringify()"
+  [tuiTextfieldCustomContent]="customTemplate()"
+  [valueContent]="activeOptionTemplate() ?? optionTemplate() ?? selectedOption"
+  (ngModelChange)="onModelChange($event)"
+>
+  <ng-content />
+
+  <tui-data-list-wrapper
+    *tuiDataList
+    [disabledItemHandler]="disabledHandler"
+    [itemContent]="optionTemplate() ?? option"
+    [items]="options() | tuiFilterByInput"
+  />
+
+  <input
+    tuiTextfieldLegacy
+    [attr.data-locator]="locator"
+    [maskito]="mask()"
+    (blur)="onBlur()"
+  />
+</tui-combo-box>
+
+<ng-template
+  #selectedOption
+  let-item
+>
+  <div class="option archivo">
+    <span class="assets-text-body-l-medium">
+      {{ item | map: stringify() }}
+    </span>
+  </div>
+</ng-template>
+
+<ng-template
+  #option
+  let-item
+>
+  <span class="assets-text-body-m">
+    {{ item | map: stringify() }}
+  </span>
+</ng-template>

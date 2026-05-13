@@ -1,0 +1,25 @@
+.settlement {
+  padding: 26px;
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+
+    &-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shops-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    &-nav {
+      padding: 20px 0;
+    }
+  }
+}

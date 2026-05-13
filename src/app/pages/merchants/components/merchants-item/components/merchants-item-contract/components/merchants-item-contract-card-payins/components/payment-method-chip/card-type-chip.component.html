@@ -1,0 +1,17 @@
+<assets-chip
+  size="s"
+  [checked]="checked()"
+  [disabled]="disabled()"
+  [text]="cardChip().option"
+  (change)="onCheckboxChange($event)"
+>
+  @if (cardChip().icon) {
+    <div>
+      <img
+        class="icon"
+        [alt]="cardChip().option"
+        [src]="cardChip().icon"
+      />
+    </div>
+  }
+</assets-chip>

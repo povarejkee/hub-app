@@ -1,0 +1,41 @@
+.manager {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+
+  &__content {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.additional {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__name {
+    width: 123px;
+    color: var(--assets-color-text-neutral);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    --assets-icon-component-size: 16px;
+  }
+}

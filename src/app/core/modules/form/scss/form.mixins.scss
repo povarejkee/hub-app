@@ -1,0 +1,444 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+@use 'animations';
+@use './form.variables' as form-variables;
+
+@mixin form-field {
+  .form-control {
+    width: 100%;
+    font-family: variables.$mainFont;
+
+    // *Mode  DEFAULT
+
+    &[data-mode='default'] {
+      &.active-label {
+        ::ng-deep {
+          .mat-form-field-label {
+            transform: translateY(-10px) scale(0.75);
+          }
+        }
+      }
+    }
+
+    // *Mode  THEME
+
+    &[data-mode='theme'] {
+      .email-icon {
+        font-size: 25px;
+      }
+
+      .currency-icon {
+        color: variables.$cadetBlue;
+        font-size: 25px;
+        font-weight: 500;
+        animation: scale variables.$g-anime;
+      }
+
+      .maxlength {
+        white-space: nowrap;
+      }
+
+      &.mat-form-field-invalid {
+        ::ng-deep {
+          .mat-form-field-outline {
+            border: form-variables.$controlBorderWidth solid form-variables.$errorControlColor;
+          }
+        }
+      }
+
+      &.errors {
+        ::ng-deep {
+          .mat-form-field-outline {
+            border: form-variables.$controlBorderWidth solid form-variables.$errorControlColor;
+          }
+        }
+      }
+
+      &.warning {
+        ::ng-deep {
+          .mat-form-field-outline {
+            border: form-variables.$controlBorderWidth solid variables.$warning-color;
+          }
+
+          .mat-form-field-label {
+            color: variables.$warning-color;
+          }
+        }
+      }
+
+      &.active-label {
+        ::ng-deep {
+          .mat-form-field-label {
+            transform: translateY(-19px) scale(0.75);
+          }
+        }
+      }
+
+      &.mat-form-field-disabled {
+        ::ng-deep {
+          .mat-form-field-outline {
+            background-color: variables.$solitude;
+          }
+        }
+      }
+
+      &.mat-focused {
+        ::ng-deep {
+          .mat-form-field-label {
+            color: variables.$purpleHeart;
+          }
+
+          .mat-form-field-outline {
+            border: form-variables.$controlBorderWidth solid variables.$purpleHeart;
+          }
+        }
+      }
+
+      &.mat-focused,
+      &.mat-form-field-can-float.mat-form-field-should-float {
+        ::ng-deep {
+          .mat-form-field-label {
+            transform: translateY(-16px) scale(0.75);
+          }
+        }
+      }
+
+      ::ng-deep {
+        .mat-form-field-infix {
+          padding-right: 12px;
+        }
+
+        .mat-form-field-wrapper {
+          padding-bottom: 0;
+          background-color: transparent;
+        }
+
+        .mat-form-field-outline {
+          .mat-form-field-outline-start,
+          .mat-form-field-outline-gap,
+          .mat-form-field-outline-end {
+            border: none;
+          }
+        }
+
+        .mat-form-field-subscript-wrapper {
+          position: static;
+        }
+
+        .mat-form-field-suffix {
+          color: variables.$cadetBlue;
+          transition: color variables.$g-anime;
+        }
+
+        .icon-btn {
+          height: auto !important;
+          width: auto !important;
+          margin: 0 4px;
+        }
+
+        .icon-btn:not(:disabled) {
+          color: gray;
+          transition: color variables.$g-anime;
+          &:hover {
+            color: variables.$purpleHeart;
+          }
+        }
+
+        .mat-form-field-outline {
+          background-color: variables.$white;
+          border-radius: form-variables.$controlBorderRadius;
+          box-shadow: 0px 10px 20px rgb(41 48 77 / 5%);
+          transition:
+            background-color variables.$g-anime,
+            border-color variables.$g-anime;
+        }
+
+        .mat-hint {
+          @include fonts-mixins.font(11px, variables.$cadetBlue, 500);
+        }
+
+        .mat-form-field-flex {
+          max-height: 64px;
+        }
+
+        .mat-form-field-suffix {
+          display: flex;
+          align-items: center;
+          align-self: center;
+          gap: 5px;
+        }
+
+        .mat-select-value-text {
+          @include control-value;
+        }
+
+        .mat-form-field-label {
+          @include control-label;
+        }
+      }
+    }
+
+    // *Mode  TABLE
+
+    &[data-mode='table'] {
+      $tableControlHeight: 34px;
+
+      ::ng-deep {
+        .mat-form-field-outline,
+        .mat-form-field-label-wrapper {
+          display: none;
+        }
+        .mat-form-field-wrapper {
+          padding: 0;
+          margin: 0;
+          height: $tableControlHeight;
+        }
+
+        .mat-form-field-flex {
+          display: flex;
+          align-items: center;
+          height: $tableControlHeight;
+          border: form-variables.$controlBorderWidth solid form-variables.$filterControlBorderColor;
+          border-radius: form-variables.$controlBorderRadius;
+          transition: border-color variables.$g-anime;
+        }
+
+        .mat-form-field-infix {
+          padding: 0;
+        }
+
+        .mat-form-field-suffix {
+          display: flex;
+          align-items: center;
+          // height: 30px;
+        }
+      }
+
+      input {
+        font-size: 12px;
+        transform: translateY(-3px);
+
+        &::placeholder {
+          font-size: 0px;
+        }
+      }
+
+      .reset-icon {
+        display: block;
+        color: variables.$cadetBlue;
+        font-size: 15px;
+        font-weight: 800;
+        width: 10px;
+        cursor: pointer;
+        transform: translateY(-2px);
+
+        ::ng-deep {
+          .icon-btn {
+            height: auto;
+            width: 10px;
+          }
+        }
+      }
+
+      &.mat-focused {
+        ::ng-deep {
+          .mat-form-field-flex {
+            border-color: variables.$purpleHeart;
+          }
+        }
+      }
+
+      &.form-date-range-picker {
+        ::ng-deep {
+          .mat-form-field-infix {
+            width: auto;
+            min-width: 0px;
+          }
+
+          .mat-date-range-input-start-wrapper,
+          .mat-date-range-input-end-wrapper {
+            overflow: initial;
+            max-width: 100%;
+          }
+
+          .mat-date-range-input-container {
+            display: flex;
+            flex-direction: column;
+          }
+
+          .mat-form-field-suffix {
+            transform: translateY(-3px);
+          }
+
+          .mat-date-range-input-separator {
+            display: none;
+          }
+        }
+
+        .reset-icon {
+          transform: translateY(0px);
+        }
+      }
+
+      &.form-select {
+        ::ng-deep {
+          .mat-select-value {
+            transform: translateY(-3px);
+          }
+        }
+      }
+    }
+
+    // * Shared
+
+    mat-error {
+      @include fonts-mixins.font(12px, form-variables.$errorControlColor);
+    }
+
+    input {
+      &:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 30px variables.$white inset;
+      }
+
+      &[disabled] {
+        &:-webkit-autofill {
+          -webkit-box-shadow: 0 0 0 30px variables.$solitude inset;
+        }
+      }
+    }
+
+    .prefixes,
+    .suffixes {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .prefixes:not(:empty) {
+      padding-right: 7px;
+    }
+
+    &.form-select {
+      ::ng-deep {
+        .mat-select-value-text {
+          font-family: variables.$mainFont;
+        }
+      }
+    }
+
+    &.invalid-control:not(.disabled) {
+      ::ng-deep {
+        .mat-form-field-label,
+        .mat-focus-indicator {
+          color: form-variables.$errorControlColor;
+        }
+      }
+    }
+  }
+}
+
+@mixin textarea {
+  .form-control {
+    width: 100%;
+
+    &.mat-form-field-invalid {
+      ::ng-deep {
+        .mat-form-field-flex {
+          border: form-variables.$controlBorderRadius solid form-variables.$errorControlColor;
+        }
+
+        .mat-form-field-label,
+        .error-hint {
+          color: form-variables.$errorControlColor;
+        }
+      }
+    }
+
+    &.disabled {
+      ::ng-deep {
+        .mat-form-field-flex {
+          background-color: variables.$solitude;
+        }
+      }
+    }
+
+    &.readonly {
+      pointer-events: none;
+    }
+
+    &.mat-form-field-should-float,
+    &.mat-focused {
+      ::ng-deep {
+        .mat-form-field-label {
+          transform: translateY(-19px) scale(0.75);
+        }
+      }
+    }
+
+    ::ng-deep {
+      .mat-form-field-wrapper {
+        box-shadow: none;
+        background-color: transparent;
+        padding-bottom: 0;
+      }
+
+      .mat-form-field-flex {
+        border: form-variables.$controlBorderWidth solid transparent;
+        transition: border-color variables.$g-anime;
+      }
+
+      .mat-form-field-flex {
+        background-color: variables.$white;
+        border-radius: form-variables.$controlBorderRadius;
+        box-shadow: 0px 10px 20px rgb(41 48 77 / 5%);
+        transition:
+          background-color variables.$g-anime,
+          border-color variables.$g-anime;
+      }
+
+      .mat-form-field-outline {
+        .mat-form-field-outline-start,
+        .mat-form-field-outline-gap,
+        .mat-form-field-outline-end {
+          border: none;
+        }
+      }
+
+      .mat-input-element {
+        @include control-value;
+      }
+
+      .mat-form-field-label {
+        @include control-label;
+      }
+
+      .mat-form-field-subscript-wrapper {
+        position: static;
+      }
+    }
+
+    &.mat-focused {
+      ::ng-deep {
+        .mat-form-field-flex {
+          border: form-variables.$controlBorderWidth solid variables.$purpleHeart;
+        }
+
+        .mat-form-field-label {
+          color: variables.$purpleHeart;
+        }
+      }
+    }
+  }
+}
+
+@mixin control-label {
+  @include fonts-mixins.font(15px, variables.$cadetBlue, 400);
+}
+
+@mixin control-placeholder {
+  @include fonts-mixins.font(15px, variables.$sambucus, 400);
+}
+
+@mixin control-value {
+  @include fonts-mixins.font(15px, variables.$pickledBluewood, 400);
+}

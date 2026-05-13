@@ -1,0 +1,31 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.comments {
+  .comment-item {
+    display: block;
+    margin-top: 20px;
+  }
+}
+
+.no-comments {
+  @include fonts-mixins.font-description(15px);
+
+  margin-top: 20px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+
+  .action-btn {
+    flex-basis: 50%;
+    padding: 0;
+  }
+}
+
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+}

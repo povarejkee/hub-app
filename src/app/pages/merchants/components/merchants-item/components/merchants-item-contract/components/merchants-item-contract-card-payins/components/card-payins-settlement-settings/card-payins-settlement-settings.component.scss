@@ -1,0 +1,23 @@
+.settlement-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__form {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+
+    .settlement-currencies {
+      grid-column: span 3;
+    }
+  }
+
+  &__control {
+    min-width: 0;
+  }
+}
+
+.hint-wrapper {
+  pointer-events: auto;
+}

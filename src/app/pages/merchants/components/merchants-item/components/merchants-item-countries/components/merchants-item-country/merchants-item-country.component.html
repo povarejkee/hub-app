@@ -1,0 +1,17 @@
+<li
+  class="country"
+  [attr.data-type]="type()"
+  (click)="select.emit(country())"
+>
+  <ng-flag
+    class="country-flag"
+    [country]="country().code"
+  />
+  <span class="country-title">
+    {{ country().name }}
+  </span>
+  <ng-icon
+    icon="arrow_forward_ios"
+    class="country-icon"
+  />
+</li>

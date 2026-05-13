@@ -1,0 +1,53 @@
+.description {
+  color: var(--assets-color-text-neutral-secondary);
+  margin-bottom: 24px;
+}
+
+.threshold-form {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__controls {
+    display: grid;
+    column-gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    span {
+      color: var(--assets-color-text-neutral-secondary);
+    }
+  }
+
+  &__range-error {
+    grid-column: span 2;
+    color: var(--assets-color-text-red-default);
+  }
+
+  &__schemes {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__btn {
+    width: fit-content;
+  }
+
+  &__actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+}
+
+.upper-threshold-input {
+  --assets-textfield-label-color: var(--assets-color-text-neutral-main);
+}

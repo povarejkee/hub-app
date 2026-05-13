@@ -1,0 +1,57 @@
+<ng-modal
+  class="modal"
+  [hideActions]="true"
+  [loading]="loading"
+  [header]="headerTitle"
+  (close)="close()"
+>
+  <div>
+    There are some issues found during parsing your file, you may correct them
+    now or later.
+  </div>
+
+  <div class="errors">
+    @for (error of importResponse.parsingErrors; track $index) {
+      <div class="error">
+        <div class="error-description">
+          <i>{{ error.error }}</i><strong>—{{ error.count }} issues:</strong>
+        </div>
+        <div class="error-examples">
+          {{ error.examples[0] }}
+        </div>
+      </div>
+    }
+  </div>
+
+  <h4 class="subheader">What do you want to do now?</h4>
+  <div class="actions">
+    <div class="action">
+      <p>I would <strong>cancel uploading</strong> and correct issues.</p>
+      <p>Then try upload document again.</p>
+
+      <button
+        mat-button
+        class="button stroke small action-btn cancel-btn"
+        type="button"
+        [disabled]="loading"
+        (click)="close()"
+      >
+        Cancel Uploading
+      </button>
+    </div>
+    <div class="delimiter"></div>
+    <div class="action">
+      <p>I would <strong>upload document</strong> ignoring found issues.</p>
+      <p>If I need — I will correct issues and upload file later.</p>
+
+      <ng-button
+        class="action-btn submit-btn"
+        [text]="'Upload and Ignore Issues'"
+        [size]="'small'"
+        [fullWidth]="true"
+        [loading]="loading"
+        (action)="submit()"
+      ></ng-button>
+    </div>
+  </div>
+</ng-modal>

@@ -1,0 +1,30 @@
+<section class="section integration-container archivo">
+  <div class="integration">
+    <div class="integration__header">
+      <h1 class="integration__title-wrapper">
+        <assets-icon
+          icon="integration"
+          [size]="40"
+        />
+        <span class="integration__title assets-text-service-h1">Integration</span>
+      </h1>
+      <a
+        data-size="l"
+        data-underline="solid"
+        href="https://noda.live/"
+        target="_blank"
+        tuiLink
+      >
+        Noda website
+        <assets-icon
+          icon="external-link"
+          [size]="16"
+        />
+      </a>
+    </div>
+
+    <div class="cards">
+      <ng-content />
+    </div>
+  </div>
+</section>

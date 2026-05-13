@@ -1,0 +1,67 @@
+<div
+  class="countries"
+  [ngDeactivate]="isDisabledDeactivate"
+  #ngDeactivateRef
+  *ngLoader="countries$ | async as countries"
+>
+  <div class="countries-cards">
+    <div class="countries-cards-item available">
+      <div class="header">
+        <ng-status-circle status="success"></ng-status-circle>
+        <h6 class="header-title">Available countries</h6>
+      </div>
+      <div class="list">
+        <ng-form-input
+          class="list-control"
+          label="Search country"
+          placeholder="Country name"
+          [(ngModel)]="searchValue"
+        ></ng-form-input>
+        <ng-merchants-item-countries-list
+          type="available"
+          class="list-item"
+          [emptyMessage]="
+            searchValue
+              | condition
+                : getDefaultMessage('not-found')
+                : getDefaultMessage('empty')
+          "
+          [countries]="countries.available | filter : 'name' : searchValue"
+          (selectCountry)="selectCountry('available', $event)"
+        ></ng-merchants-item-countries-list>
+      </div>
+    </div>
+    <div class="countries-cards-item blacklist">
+      <div class="header">
+        <ng-status-circle status="error"></ng-status-circle>
+        <h6 class="header-title">
+          Blacklisted countries ({{ countries.excluded.length }})
+        </h6>
+      </div>
+      <div class="list">
+        <ng-merchants-item-countries-list
+          class="list-item"
+          type="excluded"
+          [emptyMessage]="getDefaultMessage('empty')"
+          [countries]="countries.excluded"
+          (selectCountry)="selectCountry('excluded', $event)"
+        ></ng-merchants-item-countries-list>
+      </div>
+    </div>
+  </div>
+  <div class="countries-actions">
+    <ng-button
+      text="Reset"
+      appearance="stroke"
+      [disabled]="isDisabledReset"
+      (action)="reset()"
+    ></ng-button>
+    <ng-button
+      text="Save changes"
+      appearance="raised"
+      [disabled]="isDisabledUpdate"
+      [loading]="dataFlags.isUpdatedCountries"
+      (action)="updateCountries()"
+    ></ng-button>
+  </div>
+</div>

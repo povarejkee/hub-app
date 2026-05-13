@@ -1,0 +1,20 @@
+<ng-modal class="modal" (close)="close()">
+  <div class="pdf">
+    <embed
+      class="pdf-document"
+      type="application/pdf"
+      menu="false"
+      [attr.src]="
+        'instruction/Refill the Payout Account.pdf'
+          | url: 'cdn'
+          | sanitize: 'resource-url'
+      "
+    />
+  </div>
+
+  <div #actionsRef class="actions" ngProjectAs="actions">
+    <button mat-button class="button raised small" (click)="close()">
+      Ok, thanks
+    </button>
+  </div>
+</ng-modal>

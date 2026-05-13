@@ -1,0 +1,47 @@
+<div class="modal">
+  <ng-icon
+    icon="close"
+    class="close-icon"
+    (click)="close()"
+  ></ng-icon>
+  <h6 class="header">{{ header }}</h6>
+  <div class="content">
+    <ng-content />
+  </div>
+
+  @if (!hideActions) {
+    @if (actionsRef) {
+      <div
+        class="actions"
+      >
+        <ng-container *ngTemplateOutlet="actionsRef"></ng-container>
+      </div>
+    } @else {
+      <div
+        class="actions"
+        [ngClass]="{
+          'actions-row': actionsDirection === 'row',
+          'actions-row-reverse': actionsDirection === 'row-reverse'
+        }"
+      >
+        <ng-button
+          class="action-btn submit-btn"
+          [disabled]="disabled"
+          [fullWidth]="true"
+          [loading]="loading"
+          [text]="actionText"
+          (action)="save()"
+        ></ng-button>
+        <button
+          mat-button
+          type="button"
+          class="button stroke medium full-width action-btn"
+          [disabled]="loading"
+          (click)="close()"
+        >
+          Cancel
+        </button>
+      </div>
+    }
+  }
+</div>

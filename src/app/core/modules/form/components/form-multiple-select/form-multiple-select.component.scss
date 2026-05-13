@@ -1,0 +1,38 @@
+@use 'variables';
+@use '../../scss/form.mixins' as form-mixins;
+@use '../../scss/form.variables' as form-variables;
+
+:host {
+  @include form-mixins.form-field;
+}
+
+.option {
+  flex-direction: row-reverse;
+  transition: background-color variables.$g-anime;
+
+  &-title--center {
+    margin: auto 0;
+  }
+
+  &.active {
+    background-color: rgb(211 200 241 / 30%) !important;
+  }
+}
+
+.currency-icon {
+  width: 25px;
+  color: variables.$cadetBlue;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+::ng-deep .form-select__select-panel {
+  min-width: 108.5% !important;
+  margin: 50.8px 0 0 29px;
+}
+
+::ng-deep .mat-option-text {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}

@@ -1,0 +1,35 @@
+<h3 class="fees-data__header">Refill and netting fees</h3>
+<form
+  class="fees-data__form"
+  [formGroup]="form"
+>
+  <ng-form-input-number
+    label="Refill fee"
+    class="fees-data__form-control"
+    [errorStrategy]="errorStrategy()"
+    [float]="2"
+    [formControl]="refillContractData"
+    [required]="true"
+  >
+    <ng-icon
+      icon="percent"
+      ngProjectAs="suffixes"
+      class="fees-data__percent-icon"
+    />
+  </ng-form-input-number>
+
+  <ng-form-input-number
+    label="Netting fee"
+    class="fees-data__form-control"
+    [errorStrategy]="errorStrategy()"
+    [float]="2"
+    [formControl]="nettingContractData"
+    [required]="true"
+  >
+    <ng-icon
+      icon="percent"
+      ngProjectAs="suffixes"
+      class="fees-data__percent-icon"
+    />
+  </ng-form-input-number>
+</form>

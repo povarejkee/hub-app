@@ -1,0 +1,172 @@
+<div class="control archivo">
+  <div class="control__heading pt-16">
+    <button
+      appearance="flat"
+      data-locator="Back button"
+      routerLink="/onboarding/application"
+      size="xs"
+      tuiButton
+      type="button"
+      class="control__heading-btn"
+    >
+      <assets-icon
+        icon="arrow_back"
+        position="left"
+      />
+      Back
+    </button>
+    <h2 class="assets-text-service-h1">Control</h2>
+  </div>
+
+  <ng-container *ngLoader="dataFlags.isLoadingControlData()">
+    <div class="control__content">
+      <div>
+        <div class="control__subheading">
+          <h4 class="assets-text-service-h2 pt-16">Directors and business owners</h4>
+          <p class="assets-text-body-l">
+            List all directors, UBOs (Ultimate Beneficial Owner) and legal entities owning 25% of
+            the company or more.
+          </p>
+          <p class="assets-text-body-m control__description-hint">
+            Add at least one natural person owning 25% and one natural person director. This can be
+            the same person.
+          </p>
+        </div>
+        <assets-control
+          errorsComponentModule="controlEntityList"
+          class="control-entities-control"
+        >
+          <input
+            readonly
+            class="hidden-control"
+            [formControl]="controlEntitiesControl"
+          />
+        </assets-control>
+      </div>
+
+      @if (notificationConfig()) {
+        <tui-notification
+          animate.enter="fade-enter"
+          animate.leave="fade-leave"
+          appearance="error"
+          icon=""
+          class="notification"
+        >
+          <p>{{ notificationConfig() }}</p>
+        </tui-notification>
+      }
+
+      <div class="control__list">
+        @for (controlEntity of controlEntities(); track controlEntity.id) {
+          <ng-onboarding-control-list-item
+            [controlEntity]="controlEntity"
+            (delete)="deleteControlEntity($event)"
+            (edit)="editControlEntity($event)"
+          />
+        }
+      </div>
+      <div>
+        <button
+          appearance="outline"
+          data-locator="Add director or owner button"
+          size="s"
+          tuiButton
+          type="button"
+          [tuiDropdown]="dropdownContent"
+          [tuiDropdownManual]="dropdownOpen()"
+          [tuiDropdownOffset]="1"
+          (click)="onAddControlClick()"
+          (tuiActiveZoneChange)="onDropdownActiveZone($event)"
+        >
+          <assets-icon
+            icon="add"
+            position="left"
+          />
+          Add director or owner
+        </button>
+      </div>
+    </div>
+    <div class="control__actions">
+      <button
+        data-locator="Control Next button"
+        size="m"
+        tuiButton
+        type="button"
+        [disabled]="isLoadingState()"
+        [loading]="isLoadingState()"
+        (click)="next()"
+      >
+        Next
+        <assets-icon
+          icon="arrow_forward"
+          position="right"
+        />
+      </button>
+    </div>
+  </ng-container>
+</div>
+
+<ng-template #dropdownContent>
+  <tui-data-list
+    size="m"
+    class="control-list"
+  >
+    <button
+      data-locator="Add person button"
+      tuiOption
+      type="button"
+      class="control-list__item"
+      (click)="openNewControlForm('Person')"
+    >
+      <assets-icon
+        icon="profile"
+        position="left"
+      />
+      Add person
+    </button>
+    <button
+      data-locator="Add company button"
+      tuiOption
+      type="button"
+      class="control-list__item"
+      (click)="openNewControlForm('Company')"
+    >
+      <assets-icon
+        icon="account_balance"
+        position="left"
+      />
+      Add company
+    </button>
+  </tui-data-list>
+</ng-template>
+
+<ng-modal-v2
+  #modal
+  size="l"
+  [handleClose]="closeModal"
+  [heading]="formHeaders[activeFormType()]"
+  [isClosableByOutsideClick]="true"
+>
+  <div class="control-modal pt-16">
+    @switch (activeFormType()) {
+      @case ('Person') {
+        <ng-onboarding-individual-information
+          class="control-modal__form"
+          [controlEntity]="activeEntity()"
+          [loading]="dataFlags.isSendingControlEntity()"
+          (close)="closeModal()"
+          (save)="saveControlEntity($event)"
+        />
+      }
+      @case ('Company') {
+        <ng-onboarding-control-company
+          class="control-modal__form"
+          [controlEntity]="activeEntity()"
+          [loading]="dataFlags.isSendingControlEntity()"
+          (close)="closeModal()"
+          (save)="saveControlEntity($event)"
+        />
+      }
+    }
+  </div>
+</ng-modal-v2>

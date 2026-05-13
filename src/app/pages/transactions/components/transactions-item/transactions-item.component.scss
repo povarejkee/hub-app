@@ -1,0 +1,29 @@
+@use 'variables';
+@use 'decoration';
+@use 'fonts.mixins' as fonts-mixins;
+
+.transaction {
+  @include decoration.readonly-form-modal();
+
+  .header {
+    .header-close-icon {
+      margin-left: auto;
+    }
+  }
+
+  .common-container {
+    display: flex;
+    gap: 34px;
+
+    .content {
+      flex-grow: 1;
+      align-self: flex-start;
+
+      &__title {
+        @include fonts-mixins.font(24px, variables.$pickledBluewood, 700);
+        line-height: 110%;
+        order: 1;
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<ng-horizontal-card
+  [dropdownContent]="settlementCurrency().isDefault ? defaultDropdownContent : dropdownContent"
+  [editable]="editable()"
+  [index]="index()"
+  (edit)="edit.emit(index())"
+>
+  <div class="currency-card">
+    @let currencyName = settlementCurrency().currency | enum: 'currency';
+    @if (settlementCurrency().isDefault) {
+      <h4 class="assets-text-body-xl-bold">Default settlement currency — {{ currencyName }}</h4>
+    } @else {
+      <h4 class="assets-text-body-xl-bold">Additional settlement currency — {{ currencyName }}</h4>
+    }
+
+    @if (settlementCurrency().processingCurrencies?.length) {
+      <span class="text-neutral-secondary">
+        <span class="assets-text-body-m-bold">Processing currencies:&nbsp;</span>
+        <span class="assets-text-body-m">
+          @for (
+            processingCurrency of settlementCurrency().processingCurrencies;
+            track processingCurrency;
+            let parentLast = $last
+          ) {
+            @for (
+              currency of processingCurrency.currencies;
+              track currency;
+              let childLast = $last
+            ) {
+              <span>{{ currency }}</span>
+              <span>{{ childLast | condition: '' : ', ' }}</span>
+            }
+            <span>{{ parentLast | condition: '' : ', ' }}</span>
+          }
+        </span>
+      </span>
+    }
+  </div>
+</ng-horizontal-card>
+
+<ng-template #dropdownContent>
+  <tui-data-list
+    size="s"
+    class="action-list"
+  >
+    <button
+      data-locator="Edit settlement currency"
+      new
+      tuiOption
+      type="button"
+      (click)="edit.emit(index())"
+    >
+      <assets-icon
+        icon="edit"
+        position="left"
+      />
+      Edit
+    </button>
+    <button
+      data-locator="Delete settlement currency"
+      new
+      tuiOption
+      type="button"
+      class="delete"
+      (click)="delete.emit(index())"
+    >
+      <assets-icon
+        icon="delete"
+        position="left"
+      />
+      Delete
+    </button>
+  </tui-data-list>
+</ng-template>
+
+<ng-template #defaultDropdownContent>
+  <tui-data-list
+    size="s"
+    class="action-list"
+  >
+    <button
+      data-locator="Edit settlement currency"
+      new
+      tuiOption
+      type="button"
+      (click)="edit.emit(index())"
+    >
+      <assets-icon
+        icon="edit"
+        position="left"
+      />
+      Edit
+    </button>
+  </tui-data-list>
+</ng-template>

@@ -1,0 +1,78 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+@use '../../scss/form.mixins' as form-mixins;
+
+:host {
+  @include form-mixins.form-field;
+
+  .control-box {
+    position: relative;
+  }
+
+  .input-wrapper {
+    display: flex;
+  }
+
+  .input {
+    @include form-mixins.control-value;
+  }
+}
+
+input {
+  &:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 30px variables.$white inset;
+  }
+
+  &[disabled] {
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 30px variables.$cloud inset;
+    }
+  }
+}
+
+ng-spinner {
+  position: absolute;
+  inset: 45% 0 auto auto;
+  translate: -45% -45%;
+}
+
+.input-with-spinner {
+  width: 95%;
+}
+
+.form-autocomplete-options {
+  transform: translateY(-10px);
+  width: 100%;
+  max-height: 240px;
+  background-color: variables.$white;
+  border-radius: 4px;
+  overflow-y: auto;
+  box-shadow:
+    0px 12px 32px 0px rgba(31, 17, 118, 0.08),
+    0px 4px 16px 0px rgba(38, 17, 71, 0.16);
+  box-sizing: border-box;
+  list-style: none;
+  padding: 0;
+
+  &-item {
+    cursor: pointer;
+    font-family: variables.$mainFont;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 16px;
+    transition: background-color variables.$g-anime;
+
+    &.active,
+    &:hover {
+      background-color: rgba(148, 122, 255, 0.1);
+
+      .ndb-form-autocomplete-options-item-tags-tag {
+        background-color: variables.$white;
+      }
+    }
+
+    &-title {
+      @include fonts-mixins.font($fz: 15px, $fw: 600);
+    }
+  }
+}

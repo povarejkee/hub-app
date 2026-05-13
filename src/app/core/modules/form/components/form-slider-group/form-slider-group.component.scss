@@ -1,0 +1,17 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.control-box {
+  display: flex;
+  flex-wrap: wrap;
+
+  &[data-direcction="column"] {
+    flex-direction: column;
+  }
+
+  .form-control {
+    &-label {
+      @include fonts-mixins.font(15px);
+    }
+  }
+}

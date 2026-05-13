@@ -1,0 +1,61 @@
+<ng-modal
+  class="modal"
+  (close)="close()"
+  [header]="isEnableAddComment | condition: 'Add comment':'Comments'"
+  [hideActions]="true"
+>
+  @if (isEnableAddComment) {
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <ng-form-textarea
+        class="form-control"
+        formControlName="comment"
+        label="Type comment"
+      />
+    </form>
+  }
+
+  @if (isEnableAddComment) {
+    <div class="actions">
+      <button
+        mat-button
+        class="button stroke small action-btn"
+        type="button"
+        (click)="close()"
+      >
+        Cancel
+      </button>
+      <ng-button
+        class="submit-btn action-btn"
+        text="Add"
+        size="small"
+        [fullWidth]="true"
+        [loading]="dataFlags.isSendingComment"
+        [disabled]="disabled"
+        (action)="submit()"
+      />
+    </div>
+  }
+
+  @if (comments()) {
+    @if (comments().length | boolean) {
+      <div class="comments">
+        @for (
+          comment of comments();
+          track $index;
+        ) {
+          <ng-comments-item
+            [comment]="comment"
+            [isLast]="$last"
+            class="comment-item"
+          />
+        }
+      </div>
+    } @else {
+      <p class="no-comments">No comments yet</p>
+    }
+  } @else {
+    <div class="spinner-wrapper">
+      <ng-spinner />
+    </div>
+  }
+</ng-modal>

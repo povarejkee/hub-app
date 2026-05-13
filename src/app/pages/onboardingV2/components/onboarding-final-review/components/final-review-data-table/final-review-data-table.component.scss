@@ -1,0 +1,29 @@
+[tuiTable] {
+  inline-size: 100%;
+
+  [tuiTd] {
+    background: transparent;
+    block-size: 44px;
+    font: var(--assets-font-text-m);
+    color: var(--assets-color-text-neutral-main);
+    padding: 12px 4px;
+    border: 0;
+    border-bottom: 1px solid var(--assets-color-border-default);
+    inline-size: 50%;
+    vertical-align: top;
+
+    .flex-cell {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .missed-value {
+      color: var(--assets-color-text-red-default);
+    }
+  }
+}
+
+ng-flag ::ng-deep .flag {
+  --size: 18px !important;
+}

@@ -1,0 +1,26 @@
+<article>
+  <p class="helpful-topics__title assets-text-service-h2">Helpful topics</p>
+  <ul class="helpful-topics__list">
+    @for (topic of helpfulTopics; track topic.title) {
+      <li class="helpful-topics__list-item">
+        <p class="helpful-topics__content">
+          <a
+            appearance="grey"
+            data-underline="dashed"
+            tuiLink
+            target="_blank"
+            class="helpful-topics__link assets-text-body-l"
+            [href]="topic.link"
+          >
+            {{ topic.title }}
+            @if (topic.titleBold) {
+              <span class="helpful-topics__link--bold">
+                {{ topic.titleBold }}
+              </span>
+            }
+          </a>
+        </p>
+      </li>
+    }
+  </ul>
+</article>

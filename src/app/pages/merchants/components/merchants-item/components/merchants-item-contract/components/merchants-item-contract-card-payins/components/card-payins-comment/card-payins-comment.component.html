@@ -1,0 +1,18 @@
+<div class="comment-section__header">
+  <h3 class="pt-16 assets-text-service-h3">Add a comment</h3>
+  <p class="assets-text-body-l">
+    Include notes, contract clarifications or anything else your colleagues might need to know to
+    work with this merchant. Do not add passwords or any other private information.
+  </p>
+</div>
+
+<assets-control>
+  <tui-textarea
+    data-locator="comment"
+    tuiTextfieldSize="l"
+    [formControlName]="controlKey()"
+    [maxLength]="commentMaxLength"
+  >
+    Comment
+  </tui-textarea>
+</assets-control>

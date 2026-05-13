@@ -1,0 +1,20 @@
+<div
+  class="refills-and-nettings"
+>
+  @switch (viewState.formMode) {
+    @case (null) {
+      <ng-settlement-refills-and-nettings-table
+      ></ng-settlement-refills-and-nettings-table>
+    }
+    @case ('create') {
+      <ng-container *ngTemplateOutlet="editForm"></ng-container>
+    }
+    @case ('edit') {
+      <ng-container *ngTemplateOutlet="editForm"></ng-container>
+    }
+  }
+</div>
+
+<ng-template #editForm>
+  <ng-settlement-refills-and-nettings-form></ng-settlement-refills-and-nettings-form>
+</ng-template>

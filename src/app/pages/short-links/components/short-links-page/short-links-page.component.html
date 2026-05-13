@@ -1,0 +1,53 @@
+<section
+  #ngDeactivateRef
+  class="section short-links"
+  [ngDeactivate]="isDisabledDeactivate"
+>
+  <div class="content">
+    <ng-short-links-table
+      [openPanel]="openPanel"
+      (rowClick)="showDetails($event)"
+    />
+
+    <!-- EMPTY LIST -->
+    @if (isEmptyListShown) {
+      <div class="empty-list">
+        <p>No payment links yet. Ready to create one?</p>
+        <button
+          type="button"
+          class="btn-create-link"
+          (click)="openPanel('create')"
+        >
+          <ng-icon
+            icon="add"
+            mode="material"
+            type="filled"
+            class="navigation-item-icon"
+          ></ng-icon>
+          <span>Create link & Qr code</span>
+        </button>
+      </div>
+    }
+    <!-- EMPTY LIST END-->
+  </div>
+</section>
+
+<ng-modal-v2
+  [handleClose]="closeModal"
+  [heading]="modalHeading$ | async"
+>
+  @switch (panelContentType$ | async) {
+    @case ('create') {
+      <ng-short-link-create
+        [showDetails]="showDetails"
+        (cancel)="closeModal()"
+      />
+    }
+    @case ('details') {
+      <ng-short-link-details
+        [details]="details$ | async"
+        [item]="selectedItem$ | async"
+      />
+    }
+  }
+</ng-modal-v2>

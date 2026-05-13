@@ -1,0 +1,116 @@
+<div
+  class="wrapper"
+  [attr.data-id]="id"
+>
+  <mat-form-field
+    class="form-control form-input-select"
+    [appearance]="appearance"
+    [attr.data-mode]="mode"
+    [class.active-label]="activeLabel"
+    [class.disabled]="isDisabled()"
+    [class.errors]="errors?.length | boolean"
+    [class.invalid-control]="errorMatcher.isErrorState()"
+    [class.warning]="isShowWarning"
+  >
+    <mat-label>{{ label }}</mat-label>
+    <input
+      #inputRef
+      id="input"
+      autocomplete="off"
+      matInput
+      class="input"
+      [attr.data-locator]="locator || formControlName"
+      [errorStateMatcher]="errorMatcher"
+      [mask]="mask"
+      [maxlength]="maxlength"
+      [minlength]="minlength"
+      [ngDisabled]="disabled || readonly"
+      [ngModel]="value"
+      [placeholder]="placeholder"
+      [prefix]="prefix | defaultValue : ''"
+      [readonly]="readonly"
+      [required]="required"
+      [showMaskTyped]="showMaskTyped"
+      [validation]="false"
+      (focus)="focus()"
+      (input)="search(inputRef.value)"
+      (paste)="paste($event)"
+    />
+    @if (maxlength | isJSType : 'number') {
+      <mat-hint
+        align="end"
+      >
+        <span class="hint maxlength">{{ inputRef.value.length }} / {{ maxlength }}</span>
+      </mat-hint>
+    }
+    <ng-container matPrefix>
+      <ng-content select="prefixes" />
+    </ng-container>
+    <ng-container matSuffix>
+      <ng-content select="suffixes" />
+    </ng-container>
+    @if (copy) {
+      <button
+        mat-icon-button
+        matSuffix
+        matTooltip="Copy"
+        type="button"
+        class="button icon small"
+        [disabled]="disabled"
+        (click)="copyValue()"
+      >
+        <ng-icon icon="content_copy"></ng-icon>
+      </button>
+    }
+    @for (errorMessage of getErrorsMessages(); track $index) {
+      <mat-error>
+        {{ errorMessage }}
+      </mat-error>
+    }
+  </mat-form-field>
+  <div class="after-content">
+    @if (isShowWarning) {
+      <div
+        animate.enter="show-warning-enter"
+        animate.leave="show-warning-leave"
+      >
+        <span class="font fz-12 warning-text">Type the text and select a value from the list</span>
+      </div>
+    }
+
+    <ng-content select="after-content" />
+  </div>
+
+  @if (isShowOptionsList) {
+    <ul
+      class="options"
+      animate.enter="show-options-enter"
+      animate.leave="show-options-leave"
+    >
+      @if (!options?.length) {
+        <li
+          class="empty-item"
+        >
+          {{ emptyMessage }}
+        </li>
+      } @else {
+        @for (option of options | map : parseTemplateOptions; track $index) {
+          <li
+            class="options-item"
+            [class.active]="getValue() | equal : option.value"
+            (click)="selectOption(option)"
+          >
+            {{ option.title }}
+          </li>
+        }
+      }
+      @if (isLoadingOptions) {
+        <li
+          class="loading-option"
+        >
+          <ng-spinner class="spinner"></ng-spinner>
+        </li>
+      }
+    </ul>
+  }
+</div>

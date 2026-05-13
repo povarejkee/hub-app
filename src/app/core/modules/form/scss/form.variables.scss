@@ -1,0 +1,7 @@
+@use 'variables';
+
+$errorControlColor: variables.$ember;
+$disabledControlColor: variables.$solitude;
+$filterControlBorderColor: variables.$cloud;
+$controlBorderWidth: 2px;
+$controlBorderRadius: 4px;

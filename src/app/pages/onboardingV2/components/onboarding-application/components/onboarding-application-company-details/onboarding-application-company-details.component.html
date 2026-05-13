@@ -1,0 +1,122 @@
+<div class="company-details">
+  <h4 class="pt-16 assets-text-service-h2">Company details</h4>
+
+  <fieldset
+    class="company-details__form"
+    [formGroupName]="controlKey()"
+    [ngDependentValidators]="validationRules"
+  >
+    <assets-control
+      label="Company legal name"
+      tuiTextfieldSize="m"
+      class="company-details__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="Company legal name"
+        formControlName="legalName"
+      >
+        Your company name
+      </tui-input>
+    </assets-control>
+    <assets-control
+      label="Type of business"
+      tuiTextfieldSize="m"
+      class="company-details__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <ng-form-autocomplete
+        data-locator="Type of business"
+        formControlName="typeOfBusiness"
+        [options]="businessTypes"
+      >
+        Choose type of business
+      </ng-form-autocomplete>
+    </assets-control>
+
+    <assets-control
+      label="Country of incorporation"
+      tuiTextfieldSize="m"
+      class="company-details__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <ng-form-autocomplete-country
+        data-locator="Country of incorporation"
+        formControlName="countryOfIncorporation"
+        [countries]="countriesSignal()"
+      >
+        Select country of incorporation
+      </ng-form-autocomplete-country>
+    </assets-control>
+    <assets-control
+      label="Company registration number"
+      tuiTextfieldSize="m"
+      class="company-details__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="Company registration number"
+        formControlName="registrationNumber"
+      >
+        Enter registration number
+      </tui-input>
+    </assets-control>
+    <assets-control
+      label="Date of incorporation"
+      tuiTextfieldSize="m"
+      class="company-details__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input-date
+        data-locator="Date of incorporation"
+        formControlName="incorporationDate"
+        [max]="maxDate"
+      >
+        DD-MM-YYYY
+      </tui-input-date>
+    </assets-control>
+    <div class="company-details__control">
+      <assets-control
+        label="Full registered business address"
+        tuiTextfieldSize="m"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="Full registered business address"
+          formControlName="fullRegisteredBusinessAddress"
+        >
+          Street, house number, unit number, city, postal code, country
+        </tui-input>
+      </assets-control>
+      <assets-control
+        label="Physical address is the same as registered address"
+        class="checkbox-label"
+      >
+        <input
+          data-locator="Physical address is the same as registered address"
+          formControlName="physicalAddressIsTheSameAsRegisteredAddress"
+          tuiSwitch
+          type="checkbox"
+          [showIcons]="false"
+        />
+      </assets-control>
+    </div>
+    @if (!isSameAddress.value) {
+      <assets-control
+        animate.enter="slide-down-fade-enter"
+        animate.leave="slide-down-fade-leave"
+        label="Full physical address"
+        tuiTextfieldSize="m"
+        class="company-details__control"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="Full physical address"
+          formControlName="fullPhysicalAddress"
+        >
+          Street, house number, unit number, city, postal code, country
+        </tui-input>
+      </assets-control>
+    }
+  </fieldset>
+</div>

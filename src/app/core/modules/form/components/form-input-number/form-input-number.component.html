@@ -1,0 +1,102 @@
+<mat-form-field
+  class="form-control form-input-number"
+  [appearance]="appearance"
+  [attr.data-mode]="mode"
+  [class.disabled]="disabled || readonly"
+  [class.errors]="errors?.length | boolean"
+  [class.invalid-control]="errorMatcher.isErrorState()"
+>
+  <mat-label>{{ label }}</mat-label>
+  <input
+    #inputRef
+    id="input"
+    autocomplete="off"
+    matInput
+    class="input"
+    [allowNegativeNumbers]="allowNegativeNumbers"
+    [attr.data-locator]="locator || formControlName"
+    [disabled]="disabled || readonly"
+    [dropSpecialCharacters]="false"
+    [errorStateMatcher]="errorMatcher"
+    [mask]="formControl.control.dirty | condition: mask : null"
+    [max]="max"
+    [min]="min"
+    [ngModel]="value"
+    [placeholder]="placeholder"
+    [readonly]="readonly"
+    [required]="required"
+    [separatorLimit]="maxlength"
+    [step]="step"
+    [thousandSeparator]="thousandSeparator"
+    (blur)="blur()"
+    (ngModelChange)="setValue($event)"
+  />
+  @if (min || max) {
+    <mat-hint align="end">
+      <span class="hint maxlength">
+        @if (min | defined) {
+          <span>min: {{ min }} /</span>
+        }
+        @if (max | defined) {
+          <span>max: {{ max | numberTransform }}</span>
+        }
+      </span>
+    </mat-hint>
+  }
+  <ng-container matPrefix>
+    <ng-content select="prefixes" />
+  </ng-container>
+  <ng-container matSuffix>
+    <ng-content select="suffixes" />
+  </ng-container>
+  <!-- <div class="steps" matSuffix>
+    <button
+      mat-icon-button
+      matTooltip="Increment"
+      class="button icon medium step-btn"
+      [disabled]="disabled || readonly || isDisabledStep('inc')"
+      (click)="setValueByStep('inc')"
+    >
+      <ng-icon class="step-icon">expand_less</ng-icon>
+    </button>
+    <button
+      mat-icon-button
+      matTooltip="Decrement"
+      class="button icon medium step-btn"
+      [disabled]="disabled || readonly || isDisabledStep('dec')"
+      (click)="setValueByStep('dec')"
+    >
+      <ng-icon class="step-icon">expand_more</ng-icon>
+    </button>
+  </div> -->
+  @if (currency) {
+    <span
+      animate.enter="scale-enter"
+      animate.leave="scale-leave"
+      matSuffix
+      class="currency-icon"
+    >
+      {{ currency | currencySymbol }}
+    </span>
+  }
+
+  @if (isShowResetIcon) {
+    <ng-icon
+      animate.enter="ans-reset-icon-enter"
+      animate.leave="ans-reset-icon-leave"
+      icon="close"
+      matSuffix
+      class="reset-icon"
+      (click)="resetValue($event)"
+    />
+  }
+
+  @for (errorMessage of getErrorsMessages(); track $index) {
+    <mat-error>
+      {{ errorMessage }}
+    </mat-error>
+  }
+</mat-form-field>
+<div class="after-content">
+  <ng-content select="after-content" />
+</div>

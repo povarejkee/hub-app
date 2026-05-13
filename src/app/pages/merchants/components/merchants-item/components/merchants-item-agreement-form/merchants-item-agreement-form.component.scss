@@ -1,0 +1,19 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 400px;
+  margin-top: 80px;
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+}

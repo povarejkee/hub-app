@@ -1,0 +1,149 @@
+<mat-form-field
+  class="form-control form-input"
+  [appearance]="appearance"
+  [attr.data-mode]="mode"
+  [attr.data-strategy]="errorStrategy"
+  [class.active-label]="activeLabel"
+  [class.disabled]="disabled || readonly"
+  [class.errors]="errors?.length | boolean"
+  [class.invalid-control]="errorMatcher?.isErrorState()"
+  [floatLabel]="floatLabel"
+>
+  <mat-label>{{ label }}</mat-label>
+  <input
+    #inputRef
+    matInput
+    class="input"
+    [allowNegativeNumbers]="allowNegativeNumbers"
+    [attr.autocomplete]="autocomplete | defaultValue: 'off'"
+    [attr.data-locator]="locator || formControlName"
+    [class.input-with-spinner]="loading && !hideLoader && mode | equal: 'theme'"
+    [disabled]="disabled || readonly"
+    [dropSpecialCharacters]="dropSpecialCharacters"
+    [errorStateMatcher]="errorMatcher"
+    [mask]="mask"
+    [maskito]="maskitoOptions"
+    [max]="max"
+    [maxlength]="maxlength"
+    [min]="min"
+    [minlength]="minlength"
+    [ngModel]="value | encrypt: encrypt"
+    [patterns]="maskPatterns"
+    [placeholder]="placeholder"
+    [placeHolderCharacter]="placeHolderCharacter | defaultValue: ''"
+    [prefix]="prefix | defaultValue: ''"
+    [readonly]="readonly"
+    [required]="required"
+    [showMaskTyped]="showMaskTyped"
+    [step]="step"
+    [thousandSeparator]="thousandSeparator"
+    [type]="type"
+    [validation]="false"
+    (blur)="blur(inputRef)"
+    (ngModelChange)="setValue($event)"
+    (paste)="paste($event)"
+  />
+
+  @if (loading && !hideLoader && mode | equal: 'theme') {
+    <ng-spinner [diameter]="20"></ng-spinner>
+  }
+  @if (maxlength | isJSType: 'number') {
+    <mat-hint align="end">
+      <span class="hint maxlength">{{ inputRef.value.length }} / {{ maxlength }}</span>
+    </mat-hint>
+  }
+  @if (min || max) {
+    <mat-hint align="end">
+      <span class="hint maxlength">
+        min: {{ min ?? 0 }}
+        @if (max) {
+          <span>/ max: {{ max | numberTransform }}</span>
+        }
+      </span>
+    </mat-hint>
+  }
+  <div
+    matPrefix
+    class="prefixes"
+  >
+    @if (country) {
+      <ng-flag [country]="country"></ng-flag>
+    }
+    <ng-content select="prefixes" />
+  </div>
+  <div
+    matSuffix
+    class="suffixes"
+  >
+    @if (currency) {
+      <span
+        animate.enter="scale-enter"
+        animate.leave="scale-leave"
+        class="currency-icon"
+      >
+        {{ currency | currencySymbol }}
+      </span>
+    }
+
+    @if (isShowResetIcon) {
+      <ng-icon
+        animate.enter="ans-reset-icon-enter"
+        animate.leave="ans-reset-icon-leave"
+        icon="close"
+        class="reset-icon"
+        (click)="resetValue($event)"
+      ></ng-icon>
+    }
+
+    @if (copy) {
+      <button
+        mat-icon-button
+        matTooltip="Copy"
+        type="button"
+        class="button icon small"
+        [disabled]="disabled"
+        (click)="copyValue()"
+      >
+        <ng-icon icon="content_copy"></ng-icon>
+      </button>
+    }
+
+    @if (email) {
+      <ng-icon
+        icon="alternate_email"
+        class="email-icon"
+      ></ng-icon>
+    }
+
+    @if (hint) {
+      <ng-icon
+        icon="info"
+        matTooltipClass="tooltip-box"
+        type="outlined"
+        class="info-badge"
+        [matTooltip]="hint"
+      ></ng-icon>
+    }
+
+    <ng-content select="suffixes" />
+  </div>
+
+  @for (errorMessage of getErrorsMessages(); track $index) {
+    <mat-error>
+      {{ errorMessage }}
+    </mat-error>
+  }
+
+  @if (!errors) {
+    <mat-hint>
+      <ul class="hint-list">
+        @for (hintMessage of hintMessages; track $index) {
+          <li>{{ hintMessage }}</li>
+        }
+      </ul>
+    </mat-hint>
+  }
+</mat-form-field>
+<div class="after-content">
+  <ng-content select="after-content" />
+</div>

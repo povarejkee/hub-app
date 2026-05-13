@@ -1,0 +1,11 @@
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}

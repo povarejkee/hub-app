@@ -1,0 +1,24 @@
+@use 'variables';
+
+.c2b {
+  &-loaded {
+    display: grid;
+    grid-template-columns: 1fr 357px;
+    gap: 32px;
+  }
+}
+
+@keyframes show-step {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.show-step-enter {
+  animation: show-step 100ms ease-out;
+}

@@ -1,0 +1,108 @@
+@use 'variables';
+@use 'mixins';
+@use 'media.mixins' as media-mixins;
+
+.system {
+  --opened-nav-width: 256px;
+  --closed-nav-width: 64px;
+
+  background:
+    mixins.cdn-url($path: 'images/noise.webp') repeat 0 0,
+    mixins.cdn-url($path: 'images/lines-right.svg') no-repeat top right fixed,
+    variables.$baseDark;
+
+  .navbar,
+  .content {
+    transition: width 0.3s linear;
+  }
+
+  .navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    overflow: hidden;
+    transition: width 0.3s linear;
+
+    &:not(.open) {
+      width: var(--closed-nav-width);
+    }
+
+    &.open {
+      width: var(--opened-nav-width);
+    }
+
+    @include media-mixins.xxl-min {
+      position: relative;
+    }
+  }
+
+  .content {
+    width: calc(100% - var(--closed-nav-width));
+    margin-left: auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    header {
+      position: sticky;
+      top: 0;
+      padding: 17px 0;
+      font-size: 0;
+
+      a {
+        display: inline-block;
+
+        width: 130px;
+        height: 30px;
+        background-color: variables.$mistyCloud;
+        mask-image: mixins.cdn-url($path: 'auth/images/noda-hub-logo.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        transition: background-color variables.$g-anime;
+
+        &:hover {
+          background-color: variables.$violetGlow;
+        }
+      }
+    }
+
+    main {
+      border-top-left-radius: 4px;
+      background-color: var(--assets-base-02);
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    &:not(.open) {
+      ::ng-deep .ngx-datatable {
+        @include media-mixins.lg-xxl {
+          --nav-width: var(--closed-nav-width);
+        }
+      }
+    }
+
+    &.open {
+      ::ng-deep .ngx-datatable {
+        @include media-mixins.lg-xxl {
+          --nav-width: var(--opened-nav-width);
+        }
+      }
+    }
+
+    &.mobile {
+      @include mixins.mobile {
+        margin: 0;
+        width: 100%;
+      }
+    }
+
+    @include media-mixins.lg-min {
+      &.open {
+        width: calc(100% - var(--opened-nav-width));
+      }
+    }
+  }
+}

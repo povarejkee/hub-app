@@ -1,0 +1,15 @@
+@use 'variables';
+
+:host {
+  display: block;
+  line-height: 0;
+
+  i {
+    font-size: inherit;
+    font-weight: inherit;
+    user-select: none;
+    height: inherit;
+    width: inherit;
+    transition: color variables.$g-anime;
+  }
+}

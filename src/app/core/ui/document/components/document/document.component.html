@@ -1,0 +1,50 @@
+<article class="document assets-text-body-l">
+  <p class="assets-text-service-h2-mob">{{ document().title }}</p>
+  <p class="document__description">{{ document().description }}</p>
+
+  @if (document().contacts; as contacts) {
+    <ul class="document__info">
+      @for (contact of contacts; track contact.title) {
+        <li class="document__contact">
+          <div class="document__platform">
+            <assets-icon
+              [icon]="contact.icon"
+              [size]="16"
+            />
+            <p class="assets-text-body-m">{{ contact.name }}:</p>
+          </div>
+
+          <div class="document__link assets-text-body-m">
+            <a
+              appearance="grey"
+              data-underline="dashed"
+              target="_blank"
+              tuiLink
+              [attr.href]="contact.link"
+            >
+              {{ contact.title }}
+            </a>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (document().link) {
+    <div class="document__explore-link">
+      <a
+        data-underline="solid"
+        target="_blank"
+        tuiLink
+        [href]="document().link"
+      >
+        Explore
+        <assets-icon
+          icon="external-link"
+          class="document__icon"
+          [size]="16"
+        />
+      </a>
+    </div>
+  }
+</article>

@@ -1,0 +1,49 @@
+<div class="merchants">
+  <ng-table
+    mode="filtered"
+    headerTitle="My Merchants"
+    emptyMessage="No merchants yet"
+    [columns]="columns"
+    [clickableRow]="false"
+    [rowsRequest]="merchants$"
+  >
+    <ng-button
+      class="add-merchant-btn block"
+      ngProjectAs="after-actions"
+      appearance="stroke"
+      size="small"
+      text="Add Merchant"
+      ngPopupOffsetX="-20px"
+      [ngPopup]="addBtnTpl"
+    />
+  </ng-table>
+</div>
+
+@if (viewFlags.isShowInviteMerchantModal) {
+  <ng-shadow
+    (close)="viewService.showInviteMerchantModal(false)"
+  >
+    <ng-my-merchants-invite
+      class="invite-merchant-modal"
+      [link]="inviteLink$ | async"
+      [pickErrorsCb]="pickFormControlErrors"
+      [loading]="dataFlags.isSavedReseller"
+      (close)="viewService.showInviteMerchantModal(false)"
+      (save)="inviteMerchant($event)"
+    />
+  </ng-shadow>
+}
+
+<ng-template #addBtnTpl>
+  <ul class="add-menu">
+    <li class="add-menu-item" (click)="manualRegistration()">
+      Manual merchant registration
+    </li>
+    <li
+      class="add-menu-item"
+      (click)="viewService.showInviteMerchantModal(true)"
+    >
+      Invite via link
+    </li>
+  </ul>
+</ng-template>

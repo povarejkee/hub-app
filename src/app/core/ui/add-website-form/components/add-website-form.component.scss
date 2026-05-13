@@ -1,0 +1,25 @@
+@use 'media.mixins' as media-mixins;
+
+.form {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+
+  width: 100%;
+
+  @include media-mixins.lg-min {
+    max-width: 609px;
+  }
+
+  &__heading {
+    margin-bottom: 16px;
+  }
+
+  &__input {
+    flex-grow: 1;
+  }
+
+  &__button {
+    margin-top: 22.2px;
+  }
+}

@@ -1,0 +1,101 @@
+<div class="section">
+  <div
+    class="section__status"
+    [ngClass]="{ first, pending: pendingStep }"
+  >
+    <ng-picture
+      alt=""
+      class="section__status-icon"
+      [url]="urlIcon"
+    />
+
+    <div
+      class="section__status-title"
+      (click)="openSteps()"
+    >
+      <div class="status">
+        <div
+          class="status__text"
+          [ngClass]="{
+            failed,
+            pending: pendingStep,
+            completed: !pendingStep && !currentStep,
+          }"
+        >
+          {{ status }}
+        </div>
+
+        @if (lastStepStatus?.createdAt) {
+          <div
+            class="status__date"
+            [class.currentStep]="currentStep"
+            [class.failed]="failed"
+          >
+            {{ lastStepStatus?.createdAt | date: 'dd/MM/yyyy • hh:mm:ss a' : 'UTC' }}
+          </div>
+        }
+      </div>
+
+      @if (isVisibleArrow) {
+        <ng-picture
+          alt=""
+          url="icons/expand_more.svg"
+          [class.open]="open"
+        />
+      }
+    </div>
+  </div>
+
+  @if (statusData.statusChanges.length > 0) {
+    <div
+      class="section__steps"
+      [class.collapsed]="!open"
+      [class.expanded]="open"
+      [ngClass]="{
+        currentStep,
+        done,
+        failed,
+        open,
+      }"
+      (transitionend)="doneHandler()"
+    >
+      @if (isVisibleList) {
+        @for (step of statusData.statusChanges; track step.status) {
+          <ng-timeline-section-step
+            [currentStep]="currentStep"
+            [dateStep]="step.createdAt"
+            [error]="$last && failed"
+            [last]="$last"
+            [statusStep]="step.status"
+          />
+        }
+        @if (isVisiblePicture) {
+          <ng-picture
+            alt=""
+            class="section__steps-arrow"
+            [url]="urlIcon"
+          />
+        }
+      }
+    </div>
+  }
+
+  @if (isVisibleOutsideSection) {
+    <div class="section__outside">
+      <ng-timeline-section-step
+        [currentStep]="currentStep"
+        [dateStep]="lastStepStatus?.createdAt"
+        [error]="failed"
+        [outside]="true"
+        [statusStep]="lastStepStatus?.status"
+      />
+      @if (!done && !failed) {
+        <ng-picture
+          alt=""
+          url="icons/arrow_downward.svg"
+          class="section__status-icon"
+        />
+      }
+    </div>
+  }
+</div>

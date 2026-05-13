@@ -1,0 +1,62 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.data-to-match {
+  .header {
+    @include fonts-mixins.font-bold-title(24px);
+  }
+
+  form {
+    margin-top: 11px;
+
+    .parts {
+      display: flex;
+      gap: 20px;
+
+      .part {
+        width: 50%;
+      }
+
+      .part:nth-child(2) {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        .status-guide {
+          padding: 16px;
+          background-color: variables.$solitude;
+          border-radius: 8px;
+
+          &-header {
+            @include fonts-mixins.font-bold-title(18px);
+          }
+
+          &-list {
+            margin-top: 15px;
+            @include fonts-mixins.font(15px);
+
+            &-item {
+              span:nth-child(2) {
+                @include fonts-mixins.font-description(15px);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.status-title {
+  &[data-status='success'] {
+    color: variables.$success-color;
+  }
+
+  &[data-status='warning'] {
+    color: variables.$warning-color;
+  }
+
+  &[data-status='error'] {
+    color: variables.$error-color;
+  }
+}

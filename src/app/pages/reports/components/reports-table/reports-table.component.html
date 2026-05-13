@@ -1,0 +1,108 @@
+<div class="reports">
+  <ng-table
+    #tableRef
+    emptyMessage="No reports yet"
+    headerTitle="Reports"
+    mode="filtered"
+    [columns]="columns"
+    [fixedLayout]="true"
+    [rowsRequest]="reports$"
+  >
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.columnDef); context: { row: row, column: column }"
+      />
+    </ng-template>
+  </ng-table>
+</div>
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span
+    data-cell-content
+    class="row-cell-text"
+  >
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #typeCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <div class="type-cell">
+    <assets-icon
+      type="outlined"
+      class="icon"
+      [icon]="row.type | map: getTypeIcon"
+      [size]="24"
+    />
+    <span class="text">{{ row.type | enum: 'report-type' }}</span>
+  </div>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span
+    class="report-status"
+    [attr.data-report-status]="column.cell(row)"
+  >
+    {{ column.cell(row) }}
+  </span>
+</ng-template>
+
+<ng-template
+  #actionsCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <div class="actions">
+    <div class="download">
+      @if (row.status | enum: 'report-status' | equal: 'Processing') {
+        <ng-icon
+          icon="downloading"
+          class="font-primary fz-24 loading-icon"
+        />
+      }
+
+      @if (row.status | enum: 'report-status' | equal: 'Done') {
+        <button
+          mat-icon-button
+          matSuffix
+          matTooltip="Download"
+          ngDownloadType="url"
+          type="button"
+          class="button icon medium save-icon"
+          [ngDownload]="row.url"
+        >
+          <ng-icon icon="save_alt" />
+        </button>
+      }
+    </div>
+
+    @if (!(row.type | map: isSettlementType)) {
+      <button
+        mat-icon-button
+        matSuffix
+        matTooltip="Remove"
+        type="button"
+        class="button icon medium reset-icon"
+        [disabled]="isBlockedRemoveReport(row)"
+        (click)="removeReport(row)"
+      >
+        <ng-icon icon="delete_outline" />
+      </button>
+    }
+  </div>
+</ng-template>

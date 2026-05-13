@@ -1,0 +1,54 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.comment-icon {
+  position: relative;
+  font-size: 24px;
+  cursor: pointer;
+  color: variables.$purpleHeart;
+
+  &::before {
+    content: attr(data-counter);
+    font-size: 11px;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.status-title {
+  @include fonts-mixins.font($fw: 600, $fz: 12px);
+
+  &[data-status='default'] {
+    color: variables.$default-color;
+  }
+
+  &[data-status='success'] {
+    color: variables.$success-color;
+  }
+
+  &[data-status^='warning'] {
+    color: variables.$warning-color;
+  }
+
+  &[data-status='error'] {
+    color: variables.$error-color;
+  }
+}
+
+.actions {
+  cursor: pointer;
+  color: variables.$purpleHeart;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.request-modal {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+}

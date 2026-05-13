@@ -1,0 +1,89 @@
+<div class="merchants">
+  <ng-table
+    emptyMessage="No merchants yet"
+    headerTitle="Merchants"
+    mode="filtered"
+    [clickableRow]="true"
+    [columns]="columns"
+    [errorCb]="afterFetchMerchantsError"
+    [rowsRequest]="merchants$"
+    (rowClick)="navigateToDetails($event)"
+  >
+    <ng-button
+      appearance="stroke"
+      ngProjectAs="after-actions"
+      size="small"
+      text="Add Merchant"
+      class="add-merchant-btn"
+      (action)="showAddMerchantModal(true)"
+    ></ng-button>
+
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.columnDef); context: { row: row, column: column }"
+      ></ng-container>
+    </ng-template>
+  </ng-table>
+</div>
+
+@if (viewFlags.isShowAddMerchantModal) {
+  <ng-shadow
+    (close)="showAddMerchantModal(false)"
+  >
+    <ng-merchants-table-add-merchant
+      class="add-merchant-modal"
+      [loading]="dataFlags.isSavedMerchant"
+      [pickErrorsCb]="pickFormControlErrors"
+      (close)="showAddMerchantModal(false)"
+      (save)="addMerchant($event)"
+    ></ng-merchants-table-add-merchant>
+  </ng-shadow>
+}
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <ng-container *ngValue="column.cell(row) | defaultValue : '-' as value">
+    <span
+      data-cell-content
+      class="row-cell-text"
+      [class.default]="value | equal : '-'"
+    >
+      {{ value }}
+    </span>
+  </ng-container>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <ng-container *ngValue="column.cell(row) | defaultValue : '-' as value">
+    <span
+      data-cell-content
+      [attr.data-merchant-status]="row.status | enum : 'merchant-status'"
+      [class.default]="value | equal : '-'"
+    >
+      {{ value }}
+    </span>
+  </ng-container>
+</ng-template>
+
+<ng-template
+  #isActiveCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <ng-icon
+    class="is-active-cell-text fz-32"
+    [class.active]="row.isActive"
+    [icon]="row.isActive | condition : 'task_alt' : 'remove_circle_outline'"
+  ></ng-icon>
+</ng-template>

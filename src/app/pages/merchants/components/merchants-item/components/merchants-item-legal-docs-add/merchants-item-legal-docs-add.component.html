@@ -1,0 +1,25 @@
+<ng-modal
+  header="Add request"
+  actionText="Save"
+  [disabled]="form.invalid"
+  [loading]="loading"
+  (close)="close()"
+  (save)="save()"
+>
+  <form class="form" [formGroup]="form">
+    <ng-form-input
+      class="form-control"
+      formControlName="name"
+      fieldName="Name"
+      label="Name"
+      autocomplete="name"
+      [required]="true"
+    ></ng-form-input>
+    <ng-form-textarea
+      class="form-control"
+      formControlName="description"
+      fieldName="Description"
+      label="Description"
+    ></ng-form-textarea>
+  </form>
+</ng-modal>

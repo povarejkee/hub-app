@@ -1,0 +1,39 @@
+assets-file-input {
+  max-width: 100%;
+  flex-grow: 0;
+
+  ::ng-deep {
+    .wrapper {
+      &__title {
+        font-family: var(--assets-font-family-archivo)
+      }
+  
+      &__subtitle {
+        white-space: pre-line;
+      }
+  
+      label[tuiInputFiles], .t-text  {
+        * {
+          font: var(--assets-font-text-m);
+        }
+      }
+      
+      .t-text {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+      }
+  
+      .badge-text {
+        font: var(--assets-font-text-m);
+      }
+    }
+  }
+}
+
+.form-group {
+  &__controls {
+    display: flex;
+    gap: 16px;
+    flex-direction: column;
+  }
+}

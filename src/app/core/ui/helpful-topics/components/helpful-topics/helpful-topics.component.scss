@@ -1,0 +1,48 @@
+@use 'variables';
+
+:host {
+  padding: variables.$paddings-semantic-groups;
+  border-radius: variables.$border-radius-large;
+  border: 1px solid var(--assets-base-05);
+  background-color: variables.$white;
+}
+
+.helpful-topics {
+  &__title {
+    margin-bottom: 20px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: variables.$padding-inputs;
+
+    @media (min-width: 1440px) {
+      grid-template-columns: 1fr;
+    }
+
+    &-item {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__link {
+    white-space: nowrap;
+    display: inline-block;
+
+    &--bold {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 130%;
+    }
+  }
+}
+
+:host-context(.outer-integration-page) {
+  .helpful-topics__list {
+    @media (min-width: 1024px) and (max-width: 1440px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<div
+  class="form-control"
+  [class.columns]="direction | equal : 'column'"
+  [class.invalid-control]="isInvalidControl"
+  [class.label-column]="labelDirection | equal : 'column'"
+>
+  @if (label) {
+    <span
+      data-control-label
+      class="label"
+    >
+      {{ label }}
+      <ng-content select="after-label" />
+    </span>
+  }
+  <div class="control-box">
+    <mat-radio-group
+      aria-label="Select an option"
+      class="radio-group"
+      [attr.data-locator]="locator || formControlName"
+      [class.columns]="direction | equal : 'column'"
+      [disabled]="disabled"
+      [labelPosition]="labelPosition"
+      [ngModel]="value"
+      [required]="required"
+      [style.gap]="buttonsGap"
+      (ngModelChange)="setValue($event)"
+    >
+      @for (option of options; track option.id) {
+        <div
+          data-radio-button-box
+          class="radio-button-box"
+          [class.checked-option]="option.value | equal : value"
+          [class.disabled-option]="isDisabledOption(option)"
+          [ngClass]="isCheckedOption(option.value | equal : value)"
+        >
+          <mat-radio-button
+            data-radio-button
+            class="radio-button"
+            [attr.data-locator]="option.params?.locator"
+            [checked]="option.value | equal : value"
+            [disabled]="isDisabledOption(option)"
+            [value]="option.value"
+          >
+            <div class="radio-button-content">
+              <span
+                data-radio-option-label
+                class="radio-button-content-label"
+                [innerHTML]="option.label | sanitize : 'html'"
+              ></span>
+              @if (option.params?.description | boolean) {
+                <p
+                  class="radio-button-content-description"
+                >
+                  {{ option.params?.description }}
+                </p>
+              }
+            </div>
+          </mat-radio-button>
+          <ng-container
+            *ngTemplateOutlet="
+              radioBtnAfterDetailsTpl;
+              context: {
+                $implicit: option,
+                checked: option.value | equal : value,
+                disabled: isDisabledOption(option)
+              }
+            "
+          ></ng-container>
+        </div>
+      }
+    </mat-radio-group>
+    @if (isInvalidControl) {
+      <ul
+        class="errors"
+      >
+        @for (error of getErrorsMessages(); track $index) {
+          <li
+            class="errors-item font-error"
+          >
+            {{ error }}
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

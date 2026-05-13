@@ -1,0 +1,42 @@
+<div class="final-review archivo">
+  <div class="final-review__heading pt-16">
+    <button
+      appearance="flat"
+      data-locator="Back button"
+      routerLink="/onboarding/websites"
+      size="xs"
+      tuiButton
+      type="button"
+      class="final-review__heading-btn"
+    >
+      <assets-icon
+        icon="arrow_back"
+        position="left"
+      />
+      Back
+    </button>
+    <h2 class="assets-text-service-h1">Final review</h2>
+    <p class="assets-text-body-l">Preview the application before signing.</p>
+  </div>
+
+  <ng-container *ngLoader="dataFlags.isLoadingFinalReview()">
+    <ng-final-review-details [data]="finalReviewData()" />
+
+    <div class="final-review__actions">
+      <button
+        appearance="outline"
+        data-locator="Back to Application form button"
+        routerLink="/onboarding/application"
+        size="m"
+        tuiButton
+        type="button"
+      >
+        <assets-icon
+          icon="arrow_back"
+          position="left"
+        />
+        Back to Application form
+      </button>
+    </div>
+  </ng-container>
+</div>

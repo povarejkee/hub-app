@@ -1,0 +1,54 @@
+<article
+  *ngLoader="displayableTransaction"
+  class="transaction readonly-modal"
+>
+  <div class="header">
+    <ng-icon
+      icon="close"
+      matTooltip="Close"
+      class="header-close-icon"
+      (click)="close()"
+    ></ng-icon>
+  </div>
+
+  <div class="common-container">
+    <ng-transaction-time-line></ng-transaction-time-line>
+
+    <div class="content">
+      <h6 class="content__title">Transaction Details</h6>
+      @for (part of displayableTransaction | keyvalue; track $index) {
+        <div
+          class="part"
+        >
+          @if (part.value | boolean) {
+            <h6
+              class="part-title"
+            >
+              {{ getPartTitle(part.key) }}
+            </h6>
+          }
+          <div class="part-controls">
+            @for (field of $any(part.value) | keyvalue; track field) {
+              <ng-form-input
+                class="form-control"
+                [copy]="field.key | exist : ['referenceId']"
+                [country]="
+                  field.key
+                    | exist : ['bank']
+                    | condition : displayableTransaction.paymentInfo.country : null
+                "
+                [hint]="getFieldHint($any(field.key))"
+                [label]="getFieldLabel(part.key, $any(field.key))"
+                [ngModel]="getFieldValue($any(field.value), $any(field.key))"
+                [readonly]="true"
+              ></ng-form-input>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="footer">
+    <ng-content select="after-parts" />
+  </div>
+</article>

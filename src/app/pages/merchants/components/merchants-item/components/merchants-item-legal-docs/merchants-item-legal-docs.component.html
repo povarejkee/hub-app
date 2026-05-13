@@ -1,0 +1,204 @@
+<ng-container *hideForRoles="'Sale'">
+  @if (columns) {
+    <div class="documents">
+      <ng-table
+        #tableRef
+        emptyMessage="No documents are requested"
+        mode="transparent"
+        class="table"
+        [columns]="columns"
+        [rowsRequest]="documents$"
+      >
+        <ng-template
+          #TableCellTemplate
+          let-column="column"
+          let-row="row"
+        >
+          <ng-container
+            *ngTemplateOutlet="
+              getCellTemplate(column.columnDef);
+              context: { row: row, column: column }
+            "
+          />
+        </ng-template>
+        <ng-template
+          #defaultCellTpl
+          let-column="column"
+          let-row="row"
+        >
+          <span
+            data-cell-content
+            class="row-cell-text"
+          >
+            {{ column.cell(row) | defaultValue: '-' }}
+          </span>
+        </ng-template>
+        <ng-template
+          #TableDetailsTemplate
+          let-row="row"
+        >
+          @if (row.status | enum: 'document-status' | equal: 'Rejected') {
+            <div class="reason">
+              <span class="reason-title">Reason:</span>
+              <span class="reason-value">{{ row.rejectReason }}</span>
+            </div>
+          }
+          @if (row.description) {
+            <p data-table-details-text>
+              {{ row.description }}
+            </p>
+          }
+        </ng-template>
+      </ng-table>
+    </div>
+  }
+
+  <ng-template
+    #commentCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <ng-icon
+      icon="chat_bubble_outline"
+      class="comment-icon"
+      [attr.data-counter]="row.commentsCount | condition: row.commentsCount : null"
+      (click)="showCommentModal(row)"
+    />
+  </ng-template>
+
+  <ng-template
+    #fileCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <ng-upload-file
+      [payloadData]="row"
+      [url]="row.url"
+    />
+  </ng-template>
+
+  <ng-template
+    #statusCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <ng-custom-select
+      bindTitle="title"
+      bindValue="value"
+      data-locator="merchant-legal-doc-status"
+      mode="table"
+      valueField="status"
+      class="status-select"
+      [loading]="isLoading('any', row.id)"
+      [ngModel]="row"
+      [options]="column.payload"
+      [updateByCode]="true"
+      (ngModelChange)="setDocumentStatus($event, row)"
+    >
+      <ng-template
+        #customTemplate
+        let-option
+      >
+        <span
+          class="status-title"
+          [attr.data-status]="
+            option?.value | enum: 'document-status' | enum: 'document-status-type'
+          "
+        >
+          {{ option?.title }}
+        </span>
+      </ng-template>
+    </ng-custom-select>
+  </ng-template>
+
+  <ng-template
+    #actionsCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <div
+      *hideForRoles="'Sale'"
+      class="actions"
+    >
+      <ng-icon
+        icon="edit"
+        type="outlined"
+        class="delete-icon"
+        (click)="showEditModal(row)"
+      />
+      @if (row.status | enum: 'document-status' | notEqual: 'Done') {
+        <ng-icon
+          icon="delete"
+          class="delete-icon"
+          (click)="confirmRemoveDocument(row)"
+        />
+      }
+    </div>
+  </ng-template>
+
+  @if (viewState.showModalType() | boolean) {
+    <ng-shadow (close)="closeModal()">
+      @let document = document$ | async;
+
+      @switch (viewState.showModalType()) {
+        @case ('add') {
+          <ng-merchants-item-legal-docs-add
+            animate.enter="modal-enter"
+            animate.leave="modal-leave"
+            class="request-modal"
+            [loading]="dataFlags.isAddedDocument()"
+            (close)="closeModal()"
+            (save)="addDocument($event)"
+          />
+        }
+        @case ('edit') {
+          @if (document) {
+            <ng-merchants-item-legal-docs-edit
+              animate.enter="modal-enter"
+              animate.leave="modal-leave"
+              class="request-modal"
+              [document]="document"
+              [loading]="dataFlags.isEditedDocument()"
+              (close)="closeModal()"
+              (save)="editDocument($event)"
+            />
+          }
+        }
+        @case ('decline') {
+          @if (document) {
+            <ng-merchants-item-legal-docs-decline
+              animate.enter="modal-enter"
+              animate.leave="modal-leave"
+              class="request-modal"
+              [document]="document"
+              [loading]="isLoading('decline', document.id)"
+              (close)="closeModal()"
+              (save)="declineDocument($event)"
+            />
+          }
+        }
+        @case ('comments') {
+          @if (document) {
+            <ng-comments-modal
+              animate.enter="modal-enter"
+              animate.leave="modal-leave"
+              from="merchant-item"
+              mode="view-only"
+              class="request-modal"
+              [currentDocument]="document"
+              (close)="closeModal()"
+            />
+          }
+        }
+      }
+    </ng-shadow>
+  }
+</ng-container>
+
+<!-- TODO рефактор (вынесити legal-docs отдельным модулем в core) -->
+<ng-account-legal-docs
+  *showForRoles="'Sale'"
+  from="merchant-item"
+  [documents$]="documents$"
+  [merchant]="merchant"
+/>

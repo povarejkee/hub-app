@@ -1,0 +1,71 @@
+@use 'mixins';
+@use 'variables.scss';
+
+.modal {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 20px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: 100%;
+  padding: 20px 32px;
+  box-shadow: var(--assets-shadow-medium);
+  z-index: variables.$max-z-index - 1;
+  background-color: var(--assets-color-bg-main-default);
+
+  &--size {
+    &-s {
+      max-width: 405px;
+    }
+
+    &-m {
+      max-width: 468px;
+    }
+
+    &-l {
+      max-width: 584px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+
+    h2 {
+      @include mixins.text-ellipsis-multiple-lines(3);
+    }
+
+    &-btn {
+      background: transparent;
+      border-radius: 50%;
+      --assets-icon-component-size: 24px;
+    }
+  }
+
+  &__content {
+    overflow: auto;
+    flex-grow: 1;
+  }
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.icon-close {
+  color: var(--assets-color-icon-neutral-tertiary);
+}
+
+::ng-deep {
+  body:has(ng-confirm) {
+    .modal-overlay {
+      z-index: -1;
+    }
+  }
+}

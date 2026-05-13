@@ -1,0 +1,34 @@
+.card-payins {
+  gap: 32px;
+
+  &,
+  &__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__form {
+    max-width: 699px;
+    gap: 16px;
+
+    & > * {
+      margin-bottom: 16px;
+    }
+  }
+}
+
+.dialog {
+  &__content,
+  &__description {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__content {
+    gap: 16px;
+  }
+
+  &__description {
+    gap: 12px;
+  }
+}

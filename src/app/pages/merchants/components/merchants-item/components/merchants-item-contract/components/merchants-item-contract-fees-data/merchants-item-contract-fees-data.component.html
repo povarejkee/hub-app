@@ -1,0 +1,47 @@
+<h3 class="fees-data__header">Gateway and minimum fees</h3>
+<form
+  class="fees-data__form"
+  [formGroup]="form"
+>
+  <ng-form-select
+    formControlName="integrationType"
+    label="Integration type"
+    class="fees-data__form-control"
+    [errorStrategy]="errorStrategy()"
+    [options]="integrationOptionsCache.value()"
+    [loading]="integrationOptionsCache.loading()"
+    [required]="true"
+  />
+
+  <ng-form-input-number
+    formControlName="gatewayFee"
+    label="Gateway fee"
+    class="fees-data__form-control"
+    [errorStrategy]="errorStrategy()"
+    [float]="2"
+    [required]="true"
+  >
+    <ng-icon
+      icon="percent"
+      ngProjectAs="suffixes"
+      class="fees-data__percent-icon"
+    />
+  </ng-form-input-number>
+
+  <ng-form-input-number
+    formControlName="minimumMonthlyFee"
+    label="Minimum monthly fee"
+    class="fees-data__form-control"
+    [errorStrategy]="errorStrategy()"
+    [float]="2"
+    [required]="true"
+  />
+
+  <ng-form-input-number
+    formControlName="feeExemptionPeriod"
+    label="Fee exemption period (months)"
+    class="fees-data__form-control"
+    [errorStrategy]="errorStrategy()"
+    [required]="true"
+  />
+</form>

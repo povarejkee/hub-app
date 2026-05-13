@@ -1,0 +1,38 @@
+@use 'variables';
+
+@mixin symbol($content) {
+  content: $content;
+  position: absolute;
+  right: -18px;
+  top: 25px;
+}
+
+.threshold-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  column-gap: 20px;
+
+  .form-array-control {
+    position: relative;
+
+    &:first-child:after {
+      @include symbol('—');
+    }
+
+    &:nth-child(2):after {
+      @include symbol('→');
+    }
+
+    .percent-icon {
+      font-size: 25px;
+      color: variables.$pickledBluewood;
+    }
+  }
+
+  .delete-icon {
+    color: variables.$purpleHeart;
+    font-size: 24px;
+    cursor: pointer;
+    padding-top: 20px;
+  }
+}

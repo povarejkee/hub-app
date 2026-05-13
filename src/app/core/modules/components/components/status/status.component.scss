@@ -1,0 +1,41 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.status {
+  display: flex;
+  align-items: center;
+
+  .status-icon {
+    font-size: 24px;
+  }
+
+  .title {
+    text-transform: uppercase;
+    margin-left: 8px;
+
+    @include fonts-mixins.font(14px, $fw: 400);
+    color: inherit;
+  }
+}
+
+.status {
+  &[data-type="default"] {
+    color: variables.$disabledFont;
+
+    .title {
+      color: variables.$default-color;
+    }
+  }
+
+  &[data-type="success"] {
+    color: variables.$success-color;
+  }
+
+  &[data-type^="warning"] {
+    color: variables.$warning-color;
+  }
+
+  &[data-type="error"] {
+    color: variables.$error-color;
+  }
+}

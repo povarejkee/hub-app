@@ -1,0 +1,85 @@
+@use 'variables';
+
+@mixin xxl {
+  @media (max-width: variables.$screen-xxl - 0.2) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media (max-width: variables.$screen-xl - 0.2) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (max-width: variables.$screen-lg - 0.2) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (max-width: variables.$screen-md) {
+    @content;
+  }
+}
+
+@mixin xxl-min {
+  @media (min-width: variables.$screen-xxl) {
+    @content;
+  }
+}
+
+@mixin xl-min {
+  @media (min-width: variables.$screen-xl) {
+    @content;
+  }
+}
+
+@mixin lg-min {
+  @media (min-width: variables.$screen-lg) {
+    @content;
+  }
+}
+
+@mixin md-min {
+  @media (min-width: variables.$screen-md) {
+    @content;
+  }
+}
+
+@mixin xl-xxl {
+  @media (min-width: variables.$screen-xl) and (max-width: variables.$screen-xxl - 0.2) {
+    @content;
+  }
+}
+
+@mixin lg-xxl {
+  @media (min-width: variables.$screen-lg) and (max-width: variables.$screen-xxl - 0.2) {
+    @content;
+  }
+}
+
+@mixin lg-xl {
+  @media (min-width: variables.$screen-lg) and (max-width: variables.$screen-xl - 0.2) {
+    @content;
+  }
+}
+
+@mixin md-xxl {
+  @media (min-width: variables.$screen-md) and (max-width: variables.$screen-xxl - 0.2) {
+    @content;
+  }
+}
+
+@mixin md-xl {
+  @media (min-width: variables.$screen-md) and (max-width: variables.$screen-xl - 0.2) {
+    @content;
+  }
+}
+
+@mixin md-lg {
+  @media (min-width: variables.$screen-md) and (max-width: variables.$screen-lg - 0.2) {
+    @content;
+  }
+}

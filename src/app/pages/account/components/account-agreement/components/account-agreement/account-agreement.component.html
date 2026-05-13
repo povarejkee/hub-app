@@ -1,0 +1,36 @@
+<section
+  *ngLoader="agreement$ | async as agreement"
+  data-locator="agreement"
+>
+  <ng-container *ngLoader="maf$ | async">
+    @let status = agreement.document.status | enum : 'document-status';
+    <ng-account-header
+      header="Agreement"
+      unlockFillingHint="⚠️ Agreement not available until MAF is confirmed"
+      [isBadgeVisible]="agreement.document | map : isAgreementFileExists"
+      [isFillingBlocked]="disabled"
+      [rejectReason]="agreement.document.rejectReason"
+      [status]="status"
+    />
+
+    <ng-document-sign-form
+      formDataLocator="agreement-forms"
+      [changeFileHandler]="changeFile"
+      [disabled]="disabled"
+      [documentFormConfig]="agreement.document | map : getAgreementFormConfig"
+      [signedDocumentConfig]="agreement.document | map : getSignedAgreementConfig"
+      [status]="status"
+    >
+      <ng-template #documentAcceptedTpl>
+        <ng-upload-file
+          mode="new"
+          viewMode="medium"
+          class="file"
+          [downloadIndicator]="true"
+          [payloadData]="agreement.document"
+          [url]="agreement.document.url"
+        />
+      </ng-template>
+    </ng-document-sign-form>
+  </ng-container>
+</section>

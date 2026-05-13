@@ -1,0 +1,15 @@
+@use 'variables';
+@use '../../scss/form.mixins' as form-mixins;
+@use '../../scss/form.variables' as form-variables;
+
+:host {
+  @include form-mixins.form-field;
+}
+
+.option {
+  transition: background-color variables.$g-anime;
+
+  &.active {
+    background-color: rgb(211 200 241 / 30%) !important;
+  }
+}

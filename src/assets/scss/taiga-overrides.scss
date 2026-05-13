@@ -1,0 +1,362 @@
+@use 'variables';
+@use 'mixins';
+
+.t-bar_horizontal,
+.t-bar-vertical {
+  border-radius: 6px;
+  background-color: var(--noda-color-bg-000);
+}
+
+.t-bar_vertical {
+  width: var(--scroll-bar-width) !important;
+  transform: translateX(1px);
+}
+
+.t-bar_horizontal {
+  height: var(--scroll-bar-width) !important;
+
+  .t-thumb {
+    height: 100% !important;
+  }
+}
+
+.t-thumb {
+  width: 100% !important;
+  border: 0 !important;
+  background-color: var(--noda-color-elements-500) !important;
+  border-radius: 6px !important;
+  opacity: 1 !important;
+  cursor: auto !important;
+
+  &:hover {
+    opacity: 1 !important;
+  }
+}
+
+// Hint
+tui-hints {
+  z-index: variables.$max-z-index + 1;
+
+  tui-hint {
+    line-height: 1.25rem !important;
+    font: var(--assets-font-text-s) !important;
+
+    * {
+      font: inherit !important;
+    }
+
+    .list li {
+      list-style: disc;
+      margin-left: 16px;
+    }
+  }
+}
+
+// Dropdown
+tui-dropdown {
+  z-index: variables.$max-z-index;
+
+  tui-scrollbar {
+    border: 1px solid var(--assets-base-04) !important;
+    background-color: var(--assets-base-01) !important;
+    border-radius: inherit;
+  }
+
+  .t-bar_vertical {
+    --scroll-bar-width: 4px;
+
+    .t-thumb {
+      border: none;
+      background: var(--assets-base-05);
+      opacity: 1;
+      inline-size: var(--scroll-bar-width) !important;
+      right: -1px !important;
+    }
+  }
+
+  .t-search {
+    margin: 8px 8px 0 !important;
+    top: 8px !important;
+    caret-color: var(--assets-info-fill);
+
+    &:before {
+      inline-size: 20px;
+      margin-inline-end: 4px;
+      color: var(--assets-text-03);
+    }
+
+    [tuiTextfield] {
+      --tui-background-base: var(--assets-base-01);
+      font-size: 16px;
+      line-height: 140%;
+    }
+  }
+
+  tui-data-list {
+    gap: 2px;
+
+    &[data-size='s'] [tuiOption] {
+      gap: 8px;
+    }
+
+    &[data-size='m'] [tuiOption] {
+      gap: 10px;
+    }
+
+    [tuiOption] {
+      width: 100%;
+      padding: 10px 8px;
+      margin: 0;
+      line-height: normal !important;
+      min-block-size: unset !important;
+
+      &:hover {
+        background-color: var(--assets-base-03);
+      }
+
+      .t-flag {
+        inline-size: 24px;
+        block-size: 24px;
+      }
+
+      .t-name {
+        margin-left: 10px;
+        color: var(--assets-text-01);
+      }
+
+      .t-code {
+        margin-inline-end: 0;
+        color: var(--assets-text-02);
+      }
+
+      &[disabled] {
+        opacity: 50%;
+
+        &:hover {
+          background-color: transparent !important;
+        }
+      }
+    }
+  }
+}
+
+tui-data-list[data-size='l'] {
+  padding: 8px;
+  gap: 4px;
+}
+
+tui-data-list[data-size='l'] [tuiOption] {
+  padding: 10px 8px;
+  width: 100%;
+  margin: 0;
+
+  &:hover {
+    background-color: var(--assets-base-03);
+  }
+}
+
+[data-control-status='default'] {
+  [tuiWrapper][data-appearance='textfield']:hover [tuiWrapper][data-appearance='icon'] {
+    color: var(--assets-text-02);
+    opacity: 1;
+  }
+
+  [tuiWrapper][data-appearance='textfield']:focus-within [tuiWrapper][data-appearance='icon'] {
+    color: var(--assets-primary);
+    opacity: 1;
+  }
+}
+
+tui-input-date {
+  tui-icon {
+    --t-icon: #{mixins.cdn-url($project: 'assets-lib', $path: 'icons/calendar_month.svg')} !important;
+
+    font-size: 20px;
+
+    &::after {
+      color: var(--assets-textfield-label-color, var(--assets-text-01)) !important;
+    }
+  }
+
+  .t-filler {
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+}
+
+tui-combo-box {
+  tui-primitive-textfield {
+    &[data-size='m'][data-size='m'] {
+      // repeating for specificity
+      --tui-height: 48px;
+    }
+  }
+}
+
+tui-stepper[tuiConnected] {
+  gap: 71px;
+
+  &:not([data-orientation='vertical']) {
+    [tuiStep][tuiStep] {
+      margin-right: 0 !important;
+
+      &:not(:is(._active, :disabled)) {
+        &[data-state='normal'] {
+          color: var(--assets-text-01);
+
+          .t-marker_index {
+            background: transparent !important;
+            color: var(--assets-link) !important;
+            border: 1px solid var(--assets-link);
+            border-radius: 50%;
+          }
+
+          &:hover {
+            color: var(--assets-link);
+
+            .t-marker_index {
+              background: var(--assets-info-bg) !important;
+            }
+          }
+        }
+
+        &[data-state='pass'],
+        &[data-state='error'] {
+          color: var(--assets-text-01);
+
+          .t-marker {
+            --t-icon: #{mixins.cdn-url($project: 'assets-lib', $path: 'icons/check.svg')} !important;
+
+            border-width: 4px !important;
+            background: var(--assets-link) !important;
+            color: var(--assets-base-stable-white) !important;
+          }
+
+          &:hover {
+            color: var(--assets-link);
+          }
+        }
+      }
+
+      &[data-state='error'] {
+        &:after {
+          content: '';
+          pointer-events: none;
+          background-size: cover;
+          mask-image: mixins.cdn-url($project: 'assets-lib', $path: 'icons/warning-triangle.svg');
+          mask-position: center;
+          mask-repeat: no-repeat;
+          mask-size: contain;
+          width: 20px;
+          height: 20px;
+          background-color: var(--assets-warning-fill);
+          margin-left: 4px;
+        }
+      }
+
+      &:disabled {
+        color: var(--assets-text-02);
+
+        .t-marker_index {
+          background: transparent !important;
+          color: var(--assets-text-02) !important;
+          border: 1px solid var(--assets-text-02);
+          border-radius: 50%;
+        }
+
+        &:not([data-state='normal'], ._active) {
+          .t-marker_pass,
+          .t-marker_error,
+          &:after {
+            display: none;
+          }
+
+          .t-marker_index.t-marker_index {
+            display: flex;
+          }
+        }
+      }
+
+      &._active {
+        font: var(--assets-font-text-m-bold);
+        color: var(--assets-accent);
+
+        .t-marker_index {
+          background: var(--assets-accent) !important;
+          border: 0;
+          color: var(--assets-base-stable-white) !important;
+        }
+
+        &:hover {
+          color: var(--assets-accent-active);
+
+          .t-marker_index {
+            background: var(--assets-accent-active) !important;
+          }
+        }
+      }
+
+      &[tuiStep]:not(:last-of-type):before {
+        top: 50%;
+        left: calc(100% + 16px);
+        block-size: 1px;
+        inline-size: 39px;
+        color: var(--assets-base-06);
+        background-clip: border-box;
+        background: var(--assets-color-border-default);
+      }
+    }
+
+    .t-marker {
+      margin-right: 4px !important;
+      inline-size: 20px !important;
+      block-size: 20px !important;
+    }
+
+    .t-marker_index {
+      font: var(--assets-font-text-s-bold);
+    }
+  }
+}
+
+// checkbox
+.assets-content [tuiCheckbox]::before {
+  top: 0 !important;
+  left: 0 !important;
+  inline-size: 90% !important;
+  block-size: 90% !important;
+}
+
+tui-radio-list {
+  gap: 8px !important;
+
+  & > .t-item {
+    align-items: center;
+    gap: 8px;
+
+    span {
+      font: var(--assets-font-text-l);
+    }
+  }
+}
+
+tui-data-list.action-list {
+  min-width: 157px;
+
+  [tuiOption] {
+    justify-content: flex-start !important;
+  }
+
+  .delete[tuiOption] {
+    color: var(--assets-negative) !important;
+  }
+}
+
+// TODO: remove after assets 6.0.9
+.assets-content tui-dialog .t-content {
+  box-shadow: none !important;
+}
+.assets-content tui-dialog > .t-content {
+  box-shadow: var(--assets-shadow-large);
+}
+// -----------------------

@@ -1,0 +1,26 @@
+<div
+  #ngDeactivateRef="ngDeactivateRef"
+  class="c2b-payments"
+  [ngDeactivate]="isDisabledDeactivate"
+>
+  <ng-back
+    [disabled]="currenciesFormRef.loading"
+    (back)="back()"
+  ></ng-back>
+  <ng-c2b-header
+    description="Please indicate what kind of accounts do you have (feel free to check several variants in case you have more than one account)"
+    class="c2b-payments-header"
+  ></ng-c2b-header>
+  <div class="c2b-payments-forms">
+    <ng-c2b-currency-forms
+      #currenciesFormRef
+      [merchant]="merchant"
+      [mode]="mode"
+      [saveRequestCb$]="saveRequestCb$"
+      [settings]="settings"
+      [verifyRequestCb$]="verifyRequestCb$"
+      (afterSave)="afterSave($event)"
+      (cancel)="back()"
+    ></ng-c2b-currency-forms>
+  </div>
+</div>

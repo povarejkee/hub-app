@@ -1,0 +1,28 @@
+<button
+  mat-button
+  class="button"
+  [attr.data-locator]="locator | defaultValue: text"
+  [disabled]="disabledBtn"
+  [ngClass]="getClasses()"
+  [type]="type"
+  (click)="action()"
+>
+  @if (icon) {
+    <ng-icon
+      class="before-text-icon"
+      [icon]="icon"
+      [type]="iconType"
+    />
+  }
+  <span>{{ text }}</span>
+  <ng-content />
+  @if (loading) {
+    <ng-spinner
+      animate.enter="spinner-enter"
+      animate.leave="spinner-leave"
+      diameter="20"
+      class="spinner"
+      [class.raised]="appearance | equal: 'raised'"
+    />
+  }
+</button>

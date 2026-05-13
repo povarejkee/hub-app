@@ -1,0 +1,49 @@
+@use 'media.mixins' as media-mixins;
+@use 'mixins';
+
+.merchant-blocked {
+  margin-bottom: 32px;
+}
+
+.table {
+  @include media-mixins.xl-min {
+    --padding-left: 64px;
+  }
+  @include media-mixins.lg-xl {
+    --padding-left: 48px;
+  }
+  @include media-mixins.lg {
+    --padding-left: 32px;
+  }
+}
+
+.cell {
+  &-link {
+    display: inline-flex;
+    align-items: center;
+    max-width: fit-content;
+    gap: 4px;
+    color: var(--assets-color-text-neutral-main);
+
+    span {
+      display: inline-block;
+      max-width: 100%;
+      @include mixins.text-ellipsis;
+    }
+  }
+
+  &-id {
+    width: fit-content;
+    @include mixins.text-ellipsis;
+  }
+
+  &-comment {
+    @include mixins.text-ellipsis-multiple-lines(2);
+  }
+
+  &-action-btn {
+    background: transparent;
+    display: flex;
+    justify-content: center;
+  }
+}

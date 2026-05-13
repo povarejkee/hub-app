@@ -1,0 +1,145 @@
+<form
+  ngNoLeadingSpaces
+  class="company"
+  [errorsFormGroupStrategy]="isShowErrors"
+  [formGroup]="form"
+  (submit)="submit()"
+>
+  <fieldset
+    formGroupName="details"
+    class="company__info"
+  >
+    <assets-control
+      label="Company legal name"
+      tuiTextfieldSize="m"
+      class="company__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="Company legal name"
+        formControlName="legalName"
+      >
+        Enter company name
+      </tui-input>
+    </assets-control>
+    <assets-control
+      label="Country of incorporation"
+      tuiTextfieldSize="m"
+      class="company__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <ng-form-autocomplete-country
+        data-locator="Country of incorporation"
+        formControlName="countryOfIncorporation"
+        [countries]="countriesSignal()"
+      >
+        Select from the list
+      </ng-form-autocomplete-country>
+    </assets-control>
+    <assets-control
+      label="Date of incorporation"
+      tuiTextfieldSize="m"
+      class="company__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input-date
+        data-locator="Date of incorporation"
+        formControlName="dateOfIncorporation"
+        [max]="maxDate"
+      >
+        DD-MM-YYYY
+      </tui-input-date>
+    </assets-control>
+    <assets-control
+      label="Company registration number"
+      tuiTextfieldSize="m"
+      class="company__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="Company registration number"
+        formControlName="registrationNumber"
+      >
+        Enter registration number
+      </tui-input>
+    </assets-control>
+    <assets-control
+      label="Full registered business address"
+      tuiTextfieldSize="m"
+      class="company__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="Full registered business address"
+        formControlName="fullRegisteredBusinessAddress"
+      >
+        Street, house number, unit number, city, postal code, country
+      </tui-input>
+    </assets-control>
+  </fieldset>
+
+  <fieldset
+    formGroupName="roles"
+    class="company__role"
+  >
+    <h4 class="assets-text-h5 pt-16">Role</h4>
+
+    <assets-control>
+      <ng-form-checkbox-group
+        formControlName="roleCheckboxes"
+        [extraTemplates]="{ isShareholderRole: ownership }"
+        [options]="checkboxOptions"
+      />
+    </assets-control>
+
+    <ng-template #ownership>
+      <assets-control
+        animate.enter="slide-down-fade-enter"
+        animate.leave="slide-down-fade-leave"
+        label="Percentage of ownership"
+        tuiTextfieldSize="m"
+        class="company__control control-percentage"
+        [tuiTextfieldIconLeft]="percentIcon"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="Percentage of ownership"
+          formControlName="ownershipPercentage"
+          [maskito]="ownershipMask"
+        >
+          Minimum 25
+        </tui-input>
+      </assets-control>
+    </ng-template>
+  </fieldset>
+
+  <div class="company__actions">
+    <button
+      appearance="outline"
+      data-locator="Cancel"
+      size="m"
+      tuiButton
+      type="button"
+      [disabled]="loading()"
+      (click)="close.emit()"
+    >
+      Cancel
+    </button>
+    <button
+      data-locator="Save"
+      size="m"
+      tuiButton
+      type="submit"
+      [loading]="loading()"
+    >
+      Save
+    </button>
+  </div>
+</form>
+
+<ng-template #percentIcon>
+  <assets-icon
+    icon="percent"
+    class="assets-control-status-icon"
+  />
+</ng-template>

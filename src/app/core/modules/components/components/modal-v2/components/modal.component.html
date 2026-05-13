@@ -1,0 +1,40 @@
+<ng-template cdkPortal>
+  @if (isClosableByOutsideClick()) {
+    <div
+      class="modal-overlay"
+      (click)="handleClose()()"
+    ></div>
+  }
+  <div
+    animate.enter="modal-enter"
+    animate.leave="modal-leave"
+    class="modal"
+    [ngClass]="['modal--size-' + size()]"
+  >
+    <div class="modal__header">
+      <h2
+        #autoHintRef="autoHint"
+        class="assets-text-service-h2"
+        [ngAutoHint]="heading()"
+        [tuiHint]="autoHintRef.hint()"
+      >
+        {{ heading() }}
+      </h2>
+      <button
+        data-locator="Close"
+        type="button"
+        class="modal__header-btn"
+        (click)="handleClose()()"
+      >
+        <assets-icon
+          icon="close"
+          class="icon-close"
+        />
+      </button>
+    </div>
+
+    <div class="modal__content">
+      <ng-content />
+    </div>
+  </div>
+</ng-template>

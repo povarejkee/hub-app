@@ -1,0 +1,16 @@
+@use 'variables';
+
+:host {
+  display: block;
+}
+
+[data-mode="fixed"] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+::ng-deep .mat-spinner circle {
+  stroke: variables.$purpleHeart !important;
+}

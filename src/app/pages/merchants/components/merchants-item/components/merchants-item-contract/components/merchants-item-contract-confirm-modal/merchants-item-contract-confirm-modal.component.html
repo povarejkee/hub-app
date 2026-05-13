@@ -1,0 +1,44 @@
+<div class="modal">
+  <ng-icon
+    icon="close"
+    class="close-icon"
+    (click)="close()"
+  />
+  <h6 class="header">Warning!</h6>
+  <p class="description">
+    You are going to save the form with changed values. Please confirm that you understand all the
+    changed fields need to be signed off by Noda and Merchant as a new contract or additional
+    agreement.
+  </p>
+  <p class="description">
+    Also provide a comment that briefly describes changes you’ve made. Please note that all the
+    changes and your comment below are being automatically logged and will be visible in the system.
+  </p>
+
+  <ng-form-textarea
+    label="Comment"
+    class="form-control"
+    [required]="true"
+    [(ngModel)]="comment"
+  />
+
+  <div class="actions">
+    <button
+      mat-button
+      type="button"
+      class="button stroke action-btn"
+      [disabled]="loading()"
+      (click)="close()"
+    >
+      Cancel
+    </button>
+    <ng-button
+      text="Save"
+      class="action-btn submit-btn"
+      [disabled]="!comment"
+      [fullWidth]="true"
+      [loading]="loading()"
+      (action)="save()"
+    />
+  </div>
+</div>

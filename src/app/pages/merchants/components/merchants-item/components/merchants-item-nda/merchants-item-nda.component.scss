@@ -1,0 +1,14 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.main {
+  .table {
+    .status-text {
+      @include fonts-mixins.font(14px, $fw: 400);
+
+      &.disabled {
+        color: variables.$cadetBlue;
+      }
+    }
+  }
+}

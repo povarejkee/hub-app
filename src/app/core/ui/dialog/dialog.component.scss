@@ -1,0 +1,8 @@
+.dialog {
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+  }
+}

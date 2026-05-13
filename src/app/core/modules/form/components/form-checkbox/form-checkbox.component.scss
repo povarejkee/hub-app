@@ -1,0 +1,14 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.form-control {
+  .label {
+    @include fonts-mixins.font(15px);
+  }
+
+  ::ng-deep {
+    .mat-ripple-element {
+      background-color: variables.$purpleHeart !important;
+    }
+  }
+}

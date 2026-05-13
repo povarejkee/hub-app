@@ -1,0 +1,75 @@
+<mat-form-field
+  class="form-control form-select"
+  [appearance]="appearance"
+  [attr.data-mode]="mode"
+  [class.disabled]="disabled || loading"
+  [class.errors]="errors?.length | boolean"
+  [class.invalid-control]="errorMatcher.isErrorState()"
+>
+  <mat-label>{{ label }}</mat-label>
+  <mat-select
+    [attr.data-locator]="locator || formControlName"
+    [disabled]="disabled || !options?.length | boolean"
+    [errorStateMatcher]="errorMatcher"
+    [ngModel]="value"
+    [required]="required"
+    (ngModelChange)="setValue($event)"
+  >
+    @if (triggerTpl && activeOpt) {
+      <mat-select-trigger>
+        <ng-container *ngTemplateOutlet="triggerTpl; context: { $implicit: activeOpt }" />
+      </mat-select-trigger>
+    }
+
+    @if (isShowEmptyOption) {
+      <mat-option [value]="null">None</mat-option>
+    }
+    @for (opt of options; track opt.value) {
+      <mat-option
+        class="option"
+        [class.active]="activeOptionCb(opt)"
+        [disabled]="isDisabledOption(opt)"
+        [value]="opt.value"
+      >
+        <ng-container
+          *ngTemplateOutlet="optionTpl || defaultOptionTpl; context: { $implicit: opt }"
+        />
+      </mat-option>
+    }
+
+    <ng-template
+      #defaultOptionTpl
+      let-option
+    >
+      <span
+        class="option-title font"
+        [class.fz-12]="mode | equal: 'table'"
+      >
+        {{ option.title }}
+      </span>
+    </ng-template>
+  </mat-select>
+  @if (loading) {
+    <ng-spinner
+      animate.enter="spinner-enter"
+      animate.leave="spinner-leave"
+      matSuffix
+      [diameter]="20"
+    />
+  }
+  @if (isShowResetIcon) {
+    <ng-icon
+      icon="close"
+      matSuffix
+      class="reset-icon"
+      animate.enter="ans-reset-icon-enter"
+      animate.leave="ans-reset-icon-leave"
+      (click)="resetValue($event)"
+    />
+  }
+  @for (errorMessage of getErrorsMessages(); track $index) {
+    <mat-error>
+      {{ errorMessage }}
+    </mat-error>
+  }
+</mat-form-field>

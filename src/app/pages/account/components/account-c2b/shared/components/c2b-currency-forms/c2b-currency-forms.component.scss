@@ -1,0 +1,38 @@
+@use 'variables';
+
+.c2b-form-container {
+  .c2b-form {
+    max-width: 440px;
+
+    &__selector {
+      width: 70%;
+    }
+
+    &-sliders {
+      display: flex;
+      gap: 20px;
+    }
+
+    &-currency {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    &-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 40px;
+
+      &-btn-cancel {
+        min-width: 115px;
+      }
+
+      &-btn-submit {
+        width: 115px;
+      }
+    }
+  }
+}

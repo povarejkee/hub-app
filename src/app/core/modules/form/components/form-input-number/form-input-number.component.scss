@@ -1,0 +1,44 @@
+@use 'variables';
+@use '../../scss/form.mixins' as form-mixins;
+
+:host {
+  @include form-mixins.form-field;
+
+  .input {
+    @include form-mixins.control-value;
+  }
+
+  .currency-icon {
+    padding-right: 5px;
+  }
+
+  .maxlength {
+    white-space: nowrap;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .step-icon {
+      font-weight: bold;
+    }
+  }
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+input {
+  &:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 30px variables.$white inset;
+  }
+
+  &[disabled] {
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 30px variables.$cloud inset;
+    }
+  }
+}

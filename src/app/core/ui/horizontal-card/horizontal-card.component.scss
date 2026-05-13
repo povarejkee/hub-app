@@ -1,0 +1,52 @@
+:host-context(.active) {
+  .card {
+    border-color: var(--assets-color-border-active);
+    width: 100%;
+  }
+}
+
+:host-context(.enabled) {
+  .card {
+    background-color: var(--assets-color-bg-main-default);
+  }
+}
+
+.card {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 8px;
+  border: 1px solid var(--assets-color-border-default);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  min-height: 69px;
+
+  &:not([disabled]) {
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(assets-color-border-hover);
+    }
+
+    &:active {
+      border-color: var(--assets-color-border-active);
+    }
+  }
+
+  &__icon {
+    align-self: flex-start;
+    padding-top: 10px;
+  }
+
+  &__content {
+    padding-left: 8px;
+    flex: 1 1 auto;
+  }
+
+  &__action {
+    button {
+      width: 24px;
+    }
+  }
+}

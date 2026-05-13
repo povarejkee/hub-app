@@ -1,0 +1,105 @@
+<li class="welcome-step" [attr.data-type]="step.params.type">
+  <ng-status-circle
+    class="welcome-step-status-circle"
+    [status]="step.params.type"
+  />
+
+  <div class="welcome-step-main">
+    <div class="header" [attr.data-type]="step.params.type">
+      <span class="header-title">{{ step.params.title }}</span>
+      @if (isShowTags(step)) {
+        <ul class="header-tags">
+          <ng-container
+            *ngTemplateOutlet="tagsTpl; context: { $implicit: step.params.tags }"
+          />
+        </ul>
+      }
+    </div>
+    @if (isShowDescription(step)) {
+      <p
+        class="description"
+        [attr.data-type]="step.params.type"
+      >
+        {{
+          step.params.type
+            | equal : "success"
+            | condition : "DONE" : getWarnDescriptionText(step)
+        }}
+      </p>
+    }
+    @if (step.params.type | equal : 'warning') {
+      <div class="actions">
+        <ng-container
+          *ngTemplateOutlet="actionsTpl; context: { $implicit: step }"
+        />
+      </div>
+    }
+  </div>
+
+  @if (isShowNavigationIcon(step)) {
+    <ng-icon-btn
+      class="welcome-step-nav-arrow"
+      (action)="navigate(step)"
+    >
+      arrow_forward_ios
+    </ng-icon-btn>
+  }
+</li>
+
+<ng-template #tagsTpl let-tags>
+  @for (tag of tags; track tag.id) {
+    <li class="header-tags-item">
+      <ng-icon class="header-tags-item-icon" [icon]="tag.params.icon" />
+      <span class="header-tags-item-title">{{ tag.params.title }}</span>
+    </li>
+  }
+</ng-template>
+
+<ng-template #actionsTpl let-step>
+  <ng-container
+    [ngTemplateOutlet]="isMafStep | condition : mafStepTpl : simpleStepTpl"
+  />
+
+  <ng-template #mafStepTpl>
+    @if (isShowMafActionButton(step)) {
+      <ng-button
+        class="actions-btn"
+        size="small"
+        [fullWidth]="true"
+        [text]="getMafActionButtonText(step)"
+        (action)="navigate(step)"
+      />
+    }
+    @if (isShowMafActionWaiting(step)) {
+      <div
+        class="actions-waiting-tablet actions-btn"
+      >
+        <span class="actions-waiting-tablet-text">
+          {{ getMafActionWaitingText(step) }}
+        </span>
+      </div>
+    }
+  </ng-template>
+
+  <ng-template #simpleStepTpl>
+    @let status = step.params.item.status | enum : 'welcome-step-status';
+    @if (status | equal : 'InProgress') {
+      <ng-button
+        class="actions-btn"
+        size="small"
+        [fullWidth]="true"
+        [text]="step.params.actionTitle"
+        (action)="navigate(step)"
+      />
+    }
+    @if (status | equal : 'InReview') {
+      <div
+        class="actions-waiting-tablet actions-btn"
+      >
+        <span class="actions-waiting-tablet-text">
+          Please wait while we review document (MAF)
+        </span>
+      </div>
+    }
+  </ng-template>
+</ng-template>

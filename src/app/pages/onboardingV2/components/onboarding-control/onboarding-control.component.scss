@@ -1,0 +1,81 @@
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  &__heading,
+  &__subheading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__heading-btn {
+    width: fit-content;
+
+    &[tuiButton][data-size='xs'] {
+      padding-inline: 0 4px !important;
+    }
+  }
+
+  &__description-hint {
+    color: var(--assets-color-text-neutral-secondary);
+  }
+
+  &__loader {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__content {
+    max-width: 699px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__actions {
+    padding: 16px 0 32px;
+  }
+
+  .control-entities-control {
+    margin-top: 3px;
+    display: block;
+  }
+}
+
+.control-list {
+  min-width: 170px;
+
+  &__item {
+    justify-content: flex-start !important;
+  }
+}
+
+.control-modal {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__form {
+    flex-grow: 1;
+  }
+}
+
+.hidden-control {
+  height: 0;
+  pointer-events: none;
+}

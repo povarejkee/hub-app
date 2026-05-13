@@ -1,0 +1,22 @@
+<div
+  class="step"
+  [class.error]="error"
+  [class.outside]="outside"
+>
+  <div
+    class="step__status"
+    [class.error]="error"
+    [class.success]="success"
+  >
+    {{ status }}
+  </div>
+
+  @if (!outside) {
+    <div
+      class="step__date"
+      [class.success]="success"
+    >
+      {{ dateStep | date : 'hh:mm:ss a' : 'UTC' }}
+    </div>
+  }
+</div>

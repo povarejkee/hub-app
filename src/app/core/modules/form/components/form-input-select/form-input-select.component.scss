@@ -1,0 +1,135 @@
+@use 'variables';
+@use '../../scss/form.mixins' as form-mixins;
+@use 'animations';
+
+:host {
+  position: relative;
+  @include form-mixins.form-field;
+
+  .input {
+    @include form-mixins.control-value;
+  }
+
+  .email-icon {
+    font-size: 25px;
+  }
+
+  .maxlength {
+    white-space: nowrap;
+  }
+
+  input {
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 30px variables.$white inset;
+    }
+
+    &[disabled] {
+      &:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 30px variables.$cloud inset;
+      }
+    }
+  }
+
+  .warning-text {
+    display: block;
+    color: variables.$warning-color;
+    padding: 0 13px;
+  }
+
+  .options {
+    position: absolute;
+    z-index: 5;
+    width: 100%;
+    top: calc(100% - 5px);
+    background-color: variables.$white;
+    border-radius: 12px;
+    box-shadow: variables.$g-shadow;
+    max-height: 300px;
+    overflow: hidden auto;
+
+    .loading-option {
+      position: absolute;
+      display: flex;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.6);
+
+      .spinner {
+        margin: auto;
+      }
+    }
+
+    .empty-item {
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    &-item {
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background-color variables.$g-anime;
+
+      &.active {
+        background-color: rgb(211 200 241 / 30%);
+      }
+
+      &:nth-child(odd) {
+        animation: translate-x-left variables.$g-anime;
+      }
+
+      &:nth-child(even) {
+        animation: translate-x-right variables.$g-anime;
+      }
+
+      &:not(:last-child) {
+        border-bottom: 1px solid variables.$cloud;
+      }
+
+      &:hover {
+        background-color: variables.$cloud;
+      }
+    }
+  }
+}
+
+@keyframes show-options {
+  from {
+    transform: translateY(50%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.show-options-enter {
+  animation: show-options variables.$g-anime;
+}
+
+.show-options-leave {
+  animation: show-options reverse variables.$g-anime;
+}
+
+@keyframes show-warning {
+  from {
+    transform: translateY(-50%);
+    height: 0px;
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    max-height: 100px;
+    opacity: 1;
+  }
+}
+
+.show-warning-enter {
+  animation: show-warning variables.$g-anime;
+}
+
+.show-warning-leave {
+  animation: show-warning reverse variables.$g-anime;
+}

@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  background-color: var(--assets-base-02);
+  min-height: 100vh;
+}
+
+.document {
+  flex: 1 0 100%;
+
+  @media (min-width: 1024px) {
+    flex: 1 0 calc(33.33% - 16px);
+    min-height: 208px;
+  }
+}
+
+.helpful-topics {
+  flex: 1 0 100%;
+
+  @media (min-width: 1440px) {
+    flex: 1 0 calc(33.33% - 16px);
+  }
+}

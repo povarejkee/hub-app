@@ -1,0 +1,38 @@
+<div class="header-wrapper">
+  <h1 class="header">{{ header }}</h1>
+  @if (isBadgeVisible) {
+    <assets-badge
+      type="icon"
+      [appearance]="status | enum : 'document-status-appearance'"
+      [icon]="status | enum : 'document-status-icon'"
+      [value]="status"
+    />
+  }
+</div>
+
+@if (isFillingBlocked && unlockFillingHint) {
+  <div
+    class="tooltip"
+  >
+    <span>{{ unlockFillingHint }}</span>
+  </div>
+}
+
+@if (status | exist : ['Rejected']) {
+  <div
+    class="reject-reason"
+  >
+    <span>
+      <strong>🛑 Rejected reason:</strong>
+      {{ rejectReason }}
+    </span>
+  </div>
+}
+
+@if (note) {
+  <p
+    class="note"
+  >
+    {{ note }}
+  </p>
+}

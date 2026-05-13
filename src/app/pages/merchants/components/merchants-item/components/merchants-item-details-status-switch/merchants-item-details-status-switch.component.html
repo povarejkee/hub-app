@@ -1,0 +1,42 @@
+<button
+  appearance="gray-flat"
+  data-locator="Change-status"
+  size="xs"
+  tuiDropdownAlign="right"
+  tuiIconButton
+  type="button"
+  [loading]="isChangedStatus()"
+  [tuiDropdown]="dropdownContent"
+  [tuiDropdownOffset]="8"
+  [(tuiDropdownOpen)]="dropdownOpen"
+>
+  <assets-icon icon="more_vert" />
+</button>
+
+<ng-template #dropdownContent>
+  <tui-data-list
+    tuiDataListDropdownManager
+    class="status-list"
+  >
+    @for (status of statuses; track status) {
+      @if (status | notEqual: companyStatus()) {
+        <button
+          tuiOption
+          type="button"
+          class="status-list__item"
+          [attr.data-locator]="status"
+          [disabled]="isChangedStatus()"
+          (click)="setStatus(status)"
+        >
+          <assets-badge
+            size="l"
+            type="icon"
+            [appearance]="status | enum: 'company-status-appearance'"
+            [icon]="status | enum: 'company-status-icons'"
+            [value]="status | enum: 'company-status'"
+          />
+        </button>
+      }
+    }
+  </tui-data-list>
+</ng-template>

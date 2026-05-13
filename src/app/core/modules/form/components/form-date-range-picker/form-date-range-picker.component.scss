@@ -1,0 +1,31 @@
+@use 'fonts.mixins' as fonts;
+@use '../../scss/form.mixins' as form-mixins;
+
+:host {
+  @include form-mixins.form-field;
+
+  ::ng-deep {
+    .mat-form-field-infix {
+      min-width: 233px;
+    }
+
+    .mat-date-range-input-container {
+      align-items: initial;
+    }
+  }
+
+  .input {
+    flex-grow: 1;
+    @include form-mixins.control-value;
+  }
+}
+
+// todo ng-deep deprecated:
+::ng-deep .mat-datepicker-content::after {
+  content: 'Calendar follows UTC';
+  display: block;
+  text-align: right;
+  padding: 10px;
+
+  @include fonts.font-description($fz: 12px);
+}

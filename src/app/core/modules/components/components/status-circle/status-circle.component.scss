@@ -1,0 +1,21 @@
+@use 'variables';
+
+.status-icon {
+  font-size: 24px;
+
+  &[data-type="success"] {
+    color: variables.$success-color;
+  }
+  &[data-type="warning"] {
+    color: variables.$warning-color;
+  }
+  &[data-type="error"] {
+    color: variables.$error-color;
+  }
+  &[data-type="default"] {
+    color: variables.$cadetBlue;
+  }
+  &[data-type="primary"] {
+    color: variables.$primary-color;
+  }
+}

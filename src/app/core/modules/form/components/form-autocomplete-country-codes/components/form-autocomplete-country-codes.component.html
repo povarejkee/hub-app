@@ -1,0 +1,55 @@
+<assets-control [label]="label">
+  <tui-combo-box
+    [formControl]="control"
+    [maskito]="maskitoOptions"
+    [required]="required"
+    [stringify]="stringify"
+    [tuiTextfieldIconLeft]="icon()"
+    [tuiTextfieldLabelOutside]="true"
+    [valueContent]="countryCodeSelectedTpl"
+  >
+    {{ placeholder }}
+    <tui-data-list-wrapper
+      *tuiDataList
+      [itemContent]="countryCodeOptionTpl"
+      [items]="callingCodesOptions$ | async | tuiFilterByInput"
+    />
+    <input
+      tuiTextfieldLegacy
+      [attr.data-locator]="locator"
+      (blur)="toggleIcon()"
+      (focus)="toggleIcon()"
+    />
+  </tui-combo-box>
+</assets-control>
+
+<ng-template
+  #countryCodeSelectedTpl
+  let-country
+>
+  <div class="country">
+    <ng-flag
+      size="xs"
+      [country]="country.countryCode"
+    />
+    <span class="country__name assets-text-body-l-medium">
+      {{ country.name }} ({{ country.code }})
+    </span>
+  </div>
+</ng-template>
+
+<ng-template
+  #countryCodeOptionTpl
+  let-country
+>
+  <div class="country">
+    <ng-flag
+      size="xs"
+      [country]="country.countryCode"
+    />
+    <span class="country__name">
+      {{ country.name }}
+    </span>
+    <span class="country__code">{{ country.code }}</span>
+  </div>
+</ng-template>

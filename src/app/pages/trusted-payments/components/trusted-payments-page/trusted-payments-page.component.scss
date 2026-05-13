@@ -1,0 +1,39 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.trusted {
+  padding: 26px;
+
+  .trusted-form {
+    max-width: 455px;
+    margin-top: 39px;
+
+    .description {
+      @include fonts-mixins.font($fz: 15px);
+
+      p:nth-child(1) {
+        span {
+          font-weight: 600;
+        }
+      }
+
+      p:nth-child(2) {
+        margin-top: 16px;
+
+        .to-manager {
+          text-decoration: underline;
+          cursor: pointer;
+          color: variables.$purpleHeart;
+        }
+      }
+    }
+
+    .toggle {
+      margin-top: 16px;
+
+      ::ng-deep .mat-slide-toggle-content {
+        @include fonts-mixins.font($fz: 15px);
+      }
+    }
+  }
+}

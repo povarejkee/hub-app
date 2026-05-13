@@ -1,0 +1,24 @@
+<div class="dialog">
+  <div class="dialog__content">
+    <ng-content />
+  </div>
+
+  <div class="dialog__actions">
+    <button
+      appearance="outline"
+      size="l"
+      tuiButton
+      (click)="close.emit()"
+    >
+      {{ secondaryBtnName() }}
+    </button>
+
+    <button
+      size="l"
+      tuiButton
+      (click)="save.emit()"
+    >
+      {{ primaryBtnName() }}
+    </button>
+  </div>
+</div>

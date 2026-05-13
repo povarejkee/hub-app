@@ -1,0 +1,26 @@
+@use 'fonts.mixins' as fonts-mixins;
+
+.c2b-account-currency-form {
+  &-title {
+    @include fonts-mixins.font(20px, $fw: 700);
+  }
+
+  &-item {
+    margin-top: 20px;
+
+    &-dep-control {
+      display: block;
+      margin-bottom: 10px;
+    }
+  }
+
+  &-messages {
+    overflow: hidden;
+    &:not(:empty) {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 25px;
+    }
+  }
+}

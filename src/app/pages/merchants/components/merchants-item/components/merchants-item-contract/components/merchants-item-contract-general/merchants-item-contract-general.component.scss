@@ -1,0 +1,51 @@
+@use 'variables';
+
+.contract {
+  .back-action {
+    display: inline-block;
+    margin-top: 30px;
+  }
+
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+
+    .divider {
+      border: none;
+      height: 1px;
+      background-color: variables.$cloud;
+      margin-top: 10px;
+    }
+  }
+
+  .actions-wrapper {
+    box-shadow: 0px -4px 4px rgba(0, 0, 0, 0.04);
+    background-color: variables.$white;
+    padding: 20px;
+    margin-left: -30px;
+    margin-right: -30px;
+    position: sticky;
+    bottom: 0;
+
+    .actions {
+      display: flex;
+      max-width: 850px;
+      margin: 0 auto;
+      gap: 10px;
+
+      .button:nth-child(2) {
+        margin-left: auto;
+      }
+
+      .action-button {
+        width: 110px;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .mat-form-field-infix {
+    width: auto !important;
+  }
+}

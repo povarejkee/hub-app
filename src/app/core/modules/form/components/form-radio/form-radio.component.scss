@@ -1,0 +1,117 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.form-control {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  &.invalid-control {
+    ::ng-deep {
+      .mat-radio-outer-circle {
+        border-color: variables.$ember;
+      }
+    }
+  }
+
+  &.label-column {
+    flex-direction: column;
+  }
+
+  .control-box {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .label {
+    @include fonts-mixins.font();
+  }
+
+  &.columns {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .radio-group {
+    display: flex;
+
+    &.columns {
+      flex-direction: column;
+    }
+
+    .radio-button {
+      &-content {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        &-label {
+          @include fonts-mixins.font(15px, $fw: 400);
+        }
+
+        &-description {
+          @include fonts-mixins.font(12px, variables.$cadetBlue);
+        }
+      }
+
+      ::ng-deep {
+        .mat-radio-label {
+          display: flex;
+          align-items: flex-start;
+        }
+
+        .mat-ripple-element {
+          background-color: variables.$purpleHeart !important;
+        }
+      }
+
+      &.mat-radio-disabled {
+        .radio-button-label {
+          color: variables.$cadetBlue;
+        }
+        ::ng-deep {
+          .mat-radio-outer-circle {
+            border-color: variables.$cadetBlue;
+          }
+        }
+      }
+
+      &.mat-radio-checked {
+        &:not(.mat-radio-disabled) {
+          ::ng-deep {
+            .mat-radio-outer-circle {
+              border-color: variables.$purpleHeart;
+            }
+
+            .mat-radio-inner-circle,
+            .mat-radio-persistent-ripple {
+              background-color: variables.$purpleHeart;
+            }
+          }
+        }
+
+        &.mat-radio-disabled {
+          ::ng-deep {
+            .mat-radio-outer-circle {
+              border-color: variables.$cadetBlue;
+            }
+
+            .mat-radio-inner-circle {
+              background-color: variables.$cadetBlue;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .errors {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    &:not(:empty) {
+      margin-top: 8px;
+    }
+  }
+}

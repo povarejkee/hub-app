@@ -1,0 +1,130 @@
+<div
+  *ngLoader="details() as data"
+  class="details"
+  [class.overlay]="dataFlags.isLoadingLinkByID"
+>
+  <div class="d-content">
+    <header>
+      @if (data.isActive) {
+        <assets-control
+          label="Active link"
+          class="checkbox-label"
+        >
+          <input
+            data-locator="Active link"
+            tuiSwitch
+            type="checkbox"
+            [formControl]="activeLinkControl"
+            [showIcons]="false"
+            (click)="handleOpenModal($event)"
+          />
+        </assets-control>
+      }
+    </header>
+
+    <div class="details__content">
+      <div class="link-options">
+        @if (data.isActive) {
+          <div class="option">
+            <span class="option__label assets-text-body-l-bold">Payment Status:</span>
+            <assets-badge
+              type="status"
+              [appearance]="data.paymentStatus | map: getBadgeAppearance"
+              [value]="data.paymentStatus"
+            />
+          </div>
+        }
+        <div class="option">
+          <span class="option__label assets-text-body-l-bold">Amount:</span>
+          <span>{{ data.amount }} {{ data.currency }}</span>
+        </div>
+        @if (data.merchantName) {
+          <div class="option">
+            <span class="option__label assets-text-body-l-bold">Merchant:</span>
+            <span>{{ data.merchantName }}</span>
+          </div>
+        }
+        <div class="option">
+          <span class="option__label assets-text-body-l-bold">Purchase details:</span>
+          <span>{{ data.paymentDescription }}</span>
+        </div>
+        <div class="option">
+          <span class="option__label assets-text-body-l-bold">Date of creation:</span>
+          <span>{{ data.createdDate | date: 'dd.MM.yyyy' }}</span>
+        </div>
+      </div>
+
+      @if (data.isActive) {
+        <div class="share-info">
+          <h3 class="pt-16 assets-text-body-xl-bold">Share</h3>
+          <p class="assets-text-body-l">
+            <b class="assets-text-body-l-bold">To request payment:</b>
+            share the payment link / QR code directly with the customer.
+          </p>
+          <div class="share-info__links">
+            <div class="wrap">
+              <a
+                data-locator="shortLink"
+                data-underline="solid"
+                target="_blank"
+                tuiLink
+                class="link"
+                [href]="data.shortLinkUrls.shortLink"
+              >
+                <span>{{ data.shortLinkUrls.shortLink }}</span>
+                <assets-icon
+                  icon="external-link"
+                  class="link-icon"
+                />
+              </a>
+              <div class="actions">
+                <button
+                  appearance="outline"
+                  data-locator="Copy Link"
+                  size="s"
+                  tuiButton
+                  type="button"
+                  (click)="copyLink($event, data.shortLinkUrls.shortLink)"
+                >
+                  <assets-icon
+                    icon="content_copy"
+                    position="left"
+                  />
+                  Copy Link
+                </button>
+                <button
+                  appearance="outline"
+                  data-locator="Download QR"
+                  size="s"
+                  tuiButton
+                  type="button"
+                  (click)="downloadPDF(data.name)"
+                >
+                  <assets-icon
+                    icon="download"
+                    position="left"
+                  />
+                  Download QR
+                </button>
+              </div>
+            </div>
+            <div class="qr">
+              <qrcode
+                cssClass="qr__image"
+                [allowEmptyString]="true"
+                [colorDark]="'#000000ff'"
+                [colorLight]="'#ffffffff'"
+                [elementType]="'canvas'"
+                [margin]="0"
+                [qrdata]="data.shortLinkUrls.qrCodeLink"
+                [scale]="1"
+                [title]="'QR code for ' + data.name"
+                [width]="146"
+              />
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

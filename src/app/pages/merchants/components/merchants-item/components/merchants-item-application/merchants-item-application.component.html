@@ -1,0 +1,148 @@
+<h2 class="assets-text-service-h2">Application</h2>
+
+@if (tableConfig().columns) {
+  <ng-table-v2
+    #tableRef
+    cellSize="l"
+    class="table"
+    [columns]="tableConfig().columns"
+    [emptyMessage]="tableConfig().emptyMessage"
+    [hasPaging]="false"
+    [rows]="rows()"
+    [scrollBarH]="true"
+    [scrollBarV]="false"
+    [width]="780"
+  >
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.prop); context: { row: row, column: column }"
+      />
+    </ng-template>
+  </ng-table-v2>
+}
+
+@if (applicationItem()?.rejectReason) {
+  <div class="assets-text-body-m">
+    <span>
+      <strong>🛑 Rejected reason:</strong>
+      {{ applicationItem().rejectReason }}
+    </span>
+  </div>
+}
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span>
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <assets-badge
+    size="m"
+    type="status"
+    [appearance]="column.cell(row) | enum: 'application-status-appearance'"
+    [value]="column.cell(row) | enum: 'application-status'"
+  />
+</ng-template>
+
+<ng-template
+  #fileCellTpl
+  let-column="column"
+  let-row="row"
+>
+  @let documentInfo = column.cell(row);
+  @let documentInfoFile = documentInfo.file;
+  @let documentInfoJuro = documentInfo.juroUrl;
+
+  @if (documentInfoFile) {
+    <ng-download-file
+      locator="manual"
+      [payloadData]="{
+        fileName: documentInfoFile.name,
+        url: documentInfoFile.url,
+        size: documentInfoFile.size,
+      }"
+    />
+  }
+
+  @if (documentInfoJuro) {
+    <a
+      target="_blank"
+      [href]="documentInfoJuro"
+    >
+      <button
+        data-locator="juro"
+        iconEnd="@tui.external-link"
+        size="s"
+        tuiButton
+        class="juro-button"
+      >
+        Download in Juro
+      </button>
+    </a>
+  }
+</ng-template>
+
+<ng-template
+  #actionsCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <div
+    *showForRoles="'Administrator'"
+    class="actions"
+  >
+    @if (isReviewStatus()) {
+      <button
+        appearance="accent-outline"
+        size="s"
+        tuiButton
+        [loading]="declineLoading()"
+        (click)="toggleDeclineModal('application')"
+      >
+        Decline
+        <assets-icon
+          icon="close"
+          position="right"
+        />
+      </button>
+
+      <button
+        iconEnd="@tui.check"
+        size="s"
+        tuiButton
+        [loading]="dataFlags.isAcceptedApplication()"
+        (click)="approveApplication()"
+      >
+        Accept
+      </button>
+    }
+    @if (isRejectStatus()) {
+      <button
+        appearance="outline"
+        size="s"
+        tuiButton
+        [loading]="editLoading()"
+        (click)="toggleEditModal('application')"
+      >
+        Edit
+        <assets-icon
+          icon="edit"
+          position="right"
+        />
+      </button>
+    }
+  </div>
+</ng-template>

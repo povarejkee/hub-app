@@ -1,0 +1,77 @@
+<div class="settlement-fees">
+  <div class="settlement-fees__header">
+    <h3 class="settlement-fees__title pt-16 assets-text-service-h3">Settlement transaction fees</h3>
+    <p>
+      Make sure the merchant's entire revenue range is covered by these thresholds and there are no
+      gaps. Any transactions that fall outside the thresholds will be processed at default rates.
+    </p>
+  </div>
+
+  <fieldset
+    class="settlement-fees__form"
+    [formGroupName]="controlKey()"
+  >
+    @if (thresholdsControl.value?.length) {
+      <div class="settlement-fees__thresholds">
+        @for (threshold of thresholdsControl.value; track i; let i = $index) {
+          <ng-threshold-card
+            [class.active]="activeThreshold()?.index | equal: i"
+            [class.enabled]="!contractState.isCardPayinsFormDisabled()"
+            [editable]="!contractState.isCardPayinsFormDisabled()"
+            [index]="i"
+            [threshold]="threshold"
+            (delete)="onDeleteThreshold($event)"
+            (duplicate)="onDuplicateThreshold($event)"
+            (edit)="onEditThreshold($event)"
+          />
+        }
+      </div>
+    }
+
+    @if (!contractState.isCardPayinsFormDisabled()) {
+      <div>
+        <button
+          appearance="outline"
+          data-locator="Add Threshold"
+          size="s"
+          tuiButton
+          type="button"
+          class="settlement-fees__btn"
+          [disabled]="thresholdsControl.value?.length >= maxThresholdAmount"
+          (click)="addThreshold()"
+        >
+          <assets-icon
+            icon="add"
+            class="icon-close"
+          />
+          Add threshold
+        </button>
+
+        <assets-control>
+          <input
+            formControlName="thresholds"
+            readonly
+            class="hidden-control"
+          />
+        </assets-control>
+      </div>
+    }
+  </fieldset>
+</div>
+
+<ng-modal-v2
+  #modal
+  heading="Threshold details"
+  size="l"
+  [handleClose]="closeThresholdModal"
+  [isClosableByOutsideClick]="true"
+>
+  @if (modal.isOpen()) {
+    <ng-threshold-form
+      [activeThreshold]="activeThreshold()"
+      [validationErrors]="thresholdValidationsErrors()"
+      (close)="closeThresholdModal()"
+      (save)="saveThreshold($event)"
+    />
+  }
+</ng-modal-v2>

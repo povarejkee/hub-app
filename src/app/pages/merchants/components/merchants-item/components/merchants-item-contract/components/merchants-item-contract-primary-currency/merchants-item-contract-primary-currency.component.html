@@ -1,0 +1,19 @@
+<div class="form-item">
+  <div>
+    <h2 class="header">Primary Currency</h2>
+    <form [formGroup]="form">
+      <ng-form-select
+        formControlName="primaryCurrency"
+        label="Primary Currency"
+        class="input-controls-item"
+        [errorStrategy]="errorStrategy()"
+        [options]="currencies"
+        [required]="true"
+      />
+    </form>
+  </div>
+  <div class="hint">
+    The primary currency is used for general settlements calculations, as well as for payment fees.
+    Specify it here and it will be used throughout the services
+  </div>
+</div>

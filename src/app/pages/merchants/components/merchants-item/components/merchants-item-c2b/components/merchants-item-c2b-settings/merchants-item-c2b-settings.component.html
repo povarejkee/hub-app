@@ -1,0 +1,29 @@
+@if (notification) {
+  <ng-merchants-item-c2b-notification
+    ngProjectAs="before-content"
+    class="c2b-form-notification"
+    [notification]="null"
+  ></ng-merchants-item-c2b-notification>
+}
+
+<div class="c2b-settings">
+  <div class="c2b-settings-main">
+    <ng-c2b-header
+      class="c2b-settings-main-header"
+      [status]="getHeaderStatus(settings.state.value)"
+    ></ng-c2b-header>
+    <div class="c2b-settings-main-parts">
+      <ng-c2b-settings-options [parts]="settingsParts">
+        <div class="c2b-settings-main-parts-actions" ngProjectAs="actions">
+          <ng-button
+            class="c2b-settings-main-parts-actions-edit-btn"
+            text="Edit"
+            size="small"
+            [fullWidth]="true"
+            (action)="edit()"
+          ></ng-button>
+        </div>
+      </ng-c2b-settings-options>
+    </div>
+  </div>
+</div>

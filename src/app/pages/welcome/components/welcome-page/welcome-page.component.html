@@ -1,0 +1,11 @@
+<section class="welcome" *ngLoader="isAllLoading">
+  <ng-welcome-header [merchant]="merchant()" />
+  <div class="welcome-main">
+    <ng-welcome-steps class="steps" [steps]="steps$ | async" />
+    <ng-welcome-manager
+      class="manager"
+      [manager]="manager$ | async"
+      [merchant]="merchant()"
+    />
+  </div>
+</section>

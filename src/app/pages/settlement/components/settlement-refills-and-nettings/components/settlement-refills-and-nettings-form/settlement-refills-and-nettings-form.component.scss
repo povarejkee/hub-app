@@ -1,0 +1,51 @@
+@use 'fonts.mixins' as fonts-mixins;
+
+:host {
+  box-sizing: content-box;
+  display: block;
+  max-width: 440px;
+  padding-left: 24px;
+}
+
+.header {
+  @include fonts-mixins.font-bold-title(20px);
+  margin-top: 32px;
+}
+
+form {
+  margin-top: 24px;
+  .input-controls-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+
+    .input-controls-item {
+      flex-basis: 50%;
+
+      &[formcontrolname='date'] {
+        max-width: calc(50% - 12px);
+      }
+    }
+  }
+
+  // TODO: i know it's deprecated, but we are going to redesign it anyway, so ho cares?
+  ::ng-deep {
+    .mat-form-field-infix {
+      width: unset;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 15px;
+
+  .button {
+    width: 115px;
+
+    &:nth-child(2) {
+      margin-left: auto;
+    }
+  }
+}

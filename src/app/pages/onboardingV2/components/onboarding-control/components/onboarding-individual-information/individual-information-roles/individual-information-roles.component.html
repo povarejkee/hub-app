@@ -1,0 +1,43 @@
+<fieldset
+  class="form-group"
+  [formGroupName]="controlKey()"
+>
+  <h3 class="form-group__title assets-text-service-h3">Role</h3>
+
+  <ng-template #messagesContainer />
+
+  <assets-control [messagesContainer]="messagesContainerRef()">
+    <ng-form-checkbox-group
+      formControlName="roleCheckboxes"
+      [atLeastOneRequired]="true"
+      [extraTemplates]="{ isUboRole: ownership }"
+      [options]="checkboxOptions"
+    />
+  </assets-control>
+
+  <ng-template #ownership>
+    <assets-control
+      animate.enter="slide-down-fade-enter"
+      animate.leave="slide-down-fade-leave"
+      label="Percentage of ownership"
+      tuiTextfieldSize="m"
+      class="form-group__control"
+      [attr.data-locator]="'Percentage of ownership'"
+      [tuiTextfieldIconLeft]="iconLeft"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        formControlName="ownershipPercentage"
+        [maskito]="ownershipPercentageMask"
+      >
+        Minimum 25
+      </tui-input>
+      <ng-template #iconLeft>
+        <assets-icon
+          icon="percent"
+          class="assets-control-status-icon"
+        />
+      </ng-template>
+    </assets-control>
+  </ng-template>
+</fieldset>

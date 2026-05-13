@@ -1,0 +1,17 @@
+export interface IConfig {
+  APP_ALIAS_REG_LINK: string;
+  APP_AZURE_B2C_AUTHORITY: string;
+  APP_AZURE_B2C_CLIENT_ID: string;
+  APP_AZURE_B2C_KNOW_AUTHORITIES: string;
+  APP_AZURE_B2C_READ_SCOPE: string;
+  APP_AZURE_B2C_REDIRECT_URI: string;
+  APP_AZURE_B2C_STATE: string;
+  APP_AZURE_B2C_WRITE_SCOPE: string;
+  APP_CROSS_ANALYTICS_HOST: string;
+  APP_ENV: string;
+  APP_HOST: string;
+  APP_IMG: string;
+  APP_LOGGER_APPLICATION_ID?: string;
+  APP_LOGGER_CLIENT_TOKEN?: string;
+  APP_LOGGER_SERVICE?: string;
+}

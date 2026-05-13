@@ -1,0 +1,48 @@
+@use 'fonts.mixins' as fonts-mixins;
+
+.form-item {
+  margin-top: 30px;
+
+  .header {
+    @include fonts-mixins.font-bold-title();
+  }
+
+  .input-controls {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    width: 100%;
+    align-self: center;
+
+    &-item {
+      align-self: flex-start;
+    }
+
+    @media (max-width: 972px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .payouts {
+    margin-top: 10px;
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      h1 {
+        @include fonts-mixins.font-bold-title(14px);
+      }
+    }
+
+    .form-array {
+      margin-top: 20px;
+    }
+  }
+
+  .textarea-control {
+    margin-top: 10px;
+  }
+}

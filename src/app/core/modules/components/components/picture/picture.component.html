@@ -1,0 +1,15 @@
+<div class="img-container">
+  @if (upload) {
+    <div
+      class="upload-link"
+      matTooltip="Save as"
+      ngDownloadType="url"
+      [ngDownload]="url"
+    ></div>
+  }
+  <img
+    [style.objectFit]="fit"
+    [src]="from | equal: 'assets' | condition: (url | assetsImg):url"
+    [alt]="alt"
+  />
+</div>

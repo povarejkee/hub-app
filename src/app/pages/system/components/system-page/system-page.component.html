@@ -1,0 +1,23 @@
+<section class="section system">
+  <ng-system-navigation
+    class="navbar"
+    [class.open]="viewFlags.isShowMenu()"
+  />
+  <section
+    class="content"
+    [class.mobile]="viewFlags.isDisabledNav()"
+    [class.open]="viewFlags.isShowMenu()"
+  >
+    <header>
+      <a
+        tuiHintAppearance="light"
+        tuiHintDirection="bottom-right"
+        [routerLink]="shouldNavigate() ? '/' : null"
+        [tuiHint]="shouldNavigate() ? 'Go to dashboard' : null"
+      ></a>
+    </header>
+    <main>
+      <router-outlet />
+    </main>
+  </section>
+</section>

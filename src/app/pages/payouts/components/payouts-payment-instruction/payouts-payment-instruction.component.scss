@@ -1,0 +1,25 @@
+.modal {
+  .pdf {
+    position: relative;
+    // padding-top: 60%;
+    height: 885px;
+    box-shadow: 0px 0px 14px rgb(0 0 0 / 15%);
+
+    &-document {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+    }
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}

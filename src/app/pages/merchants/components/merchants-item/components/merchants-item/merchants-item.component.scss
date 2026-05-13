@@ -1,0 +1,47 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+@use 'media.mixins' as media-mixins;
+
+.merchant-item {
+  overflow-x: hidden;
+  @include media-mixins.xl-min {
+    padding: 40px 64px;
+  }
+  @include media-mixins.lg-xl {
+    padding: 40px 48px;
+  }
+  @include media-mixins.lg {
+    padding: 40px 32px;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+
+    &-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    &-actions {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      gap: 20px;
+    }
+
+    .documents-actions {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    &-nav {
+      padding: 8px 0;
+      margin: 8px 0 16px;
+    }
+  }
+}

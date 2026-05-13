@@ -1,0 +1,29 @@
+<section
+  *ngLoader="merchant() as merchant"
+  class="section account"
+>
+  <header class="header">
+    <div class="header-top archivo">
+      <h6 class="adaptive-header">My account</h6>
+      @let status = merchant.status | enum: 'merchant-status';
+
+      @if (['Pending approval', 'Blocked'] | includes: status) {
+        <assets-badge
+          size="xl"
+          type="icon"
+          [appearance]="status | enum: 'merchant-status-appearance'"
+          [icon]="status | enum: 'merchant-status-icons'"
+          [value]="status"
+        />
+      }
+    </div>
+    <ng-nav-tabs
+      class="header-nav"
+      [options]="getNavOptions()"
+    />
+  </header>
+
+  <div class="content">
+    <router-outlet />
+  </div>
+</section>

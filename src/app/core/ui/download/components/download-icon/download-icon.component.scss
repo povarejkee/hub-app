@@ -1,0 +1,28 @@
+@use 'variables';
+
+.download-icon {
+  color: variables.$purpleHeart;
+  font-size: 25px;
+  user-select: none;
+
+  span {
+    font-size: 35px;
+    transition: color variables.$g-anime;
+  }
+
+  &.disabled {
+    pointer-events: none;
+    cursor: default;
+
+    span {
+      color: variables.$disabledFont;
+    }
+  }
+
+  &:not(.disabled) {
+    cursor: pointer;
+    span:hover {
+      color: lighten($color: variables.$purpleHeart, $amount: 20);
+    }
+  }
+}

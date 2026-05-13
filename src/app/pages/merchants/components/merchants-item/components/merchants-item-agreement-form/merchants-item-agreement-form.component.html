@@ -1,0 +1,85 @@
+<div class="main">
+  <form
+    class="form"
+    [formGroup]="form"
+    [ngFormDisabled]="!viewFlags.isEditedAgreementForm()"
+  >
+    <div class="controls">
+      <ng-form-input-number
+        fieldName="Transaction cost"
+        formControlName="transactionCost"
+        label="Transaction cost"
+        [float]="1"
+        [max]="getLimit('TRANSACTION_COST_MAX')"
+        [min]="getLimit('TRANSACTION_COST_MIN')"
+        [required]="true"
+      />
+      @if (merchant.useNodaAccount) {
+        <ng-form-input
+          fieldName="Reversal"
+          formControlName="reversal"
+          label="Reversal"
+          [required]="true"
+        />
+        <ng-form-input
+          fieldName="Disputes processing"
+          formControlName="disputesProcessing"
+          label="Disputes processing"
+          [required]="true"
+        />
+      } @else {
+        <ng-form-input
+          fieldName="Monitoring fee"
+          formControlName="monitoringFee"
+          label="Monthly high-risk merchant monitoring fee"
+          [required]="true"
+        />
+        <ng-form-input
+          fieldName="Payment terms"
+          formControlName="paymentTerms"
+          label="Payment terms"
+          [required]="true"
+        />
+      }
+      <ng-form-input
+        fieldName="Onboarding Fee"
+        formControlName="onboardingFee"
+        label="Onboarding Fee"
+        [required]="true"
+      />
+      <ng-form-input
+        fieldName="Agreement number"
+        formControlName="agreementNumber"
+        label="Agreement number"
+        [required]="true"
+      />
+    </div>
+    <div
+      *showForRoles="'Administrator'"
+      class="actions"
+    >
+      @if (viewFlags.isEditedAgreementForm()) {
+        <ng-button
+          size="medium"
+          text="Cancel"
+          [disabled]="dataFlags.isSavedAgreement()"
+          (action)="cancel()"
+        />
+        <ng-button
+          size="medium"
+          text="Save"
+          [disabled]="isDisabledSave"
+          [loading]="dataFlags.isSavedAgreement()"
+          (action)="save()"
+        />
+      } @else {
+        <ng-button
+          size="medium"
+          text="Edit"
+          [disabled]="disabled"
+          (action)="toggleFormMode(true)"
+        />
+      }
+    </div>
+  </form>
+</div>

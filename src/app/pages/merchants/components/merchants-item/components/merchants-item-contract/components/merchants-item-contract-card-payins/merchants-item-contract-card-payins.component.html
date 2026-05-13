@@ -1,0 +1,91 @@
+<section
+  *ngLoader="cardPayinsContract$.loading()"
+  #ngDeactivateRef
+  class="card-payins archivo"
+  [ngDeactivate]="!form.pristine"
+>
+  <h2 class="assets-text-service-h2 pt-16">Card payins</h2>
+
+  <form
+    ngNoLeadingSpaces
+    class="card-payins__form"
+    [errorsFormGroupStrategy]="isShowErrors"
+    [formGroup]="form"
+    [ngFormDisabled]="contractState.isCardPayinsFormDisabled()"
+    (ngSubmit)="submit()"
+    (setDisabledState)="onSetDisabledState($event)"
+  >
+    <ng-card-payins-contract
+      controlKey="cardPayinsContract"
+      [asyncValidation]="asyncValidation"
+      (ready)="onChildReady()"
+    />
+
+    <ng-card-payins-settlement-settings
+      controlKey="settlementSettings"
+      [asyncValidation]="asyncValidation"
+      (ready)="onChildReady()"
+    />
+
+    <ng-card-payins-settlement-fees
+      controlKey="settlementFees"
+      [asyncValidation]="asyncValidation"
+      (ready)="onChildReady()"
+    />
+
+    <ng-card-payins-fixed-fees
+      controlKey="fixedFees"
+      [asyncValidation]="asyncValidation"
+      (ready)="onChildReady()"
+    />
+
+    <ng-card-payins-comment
+      controlKey="comment"
+      [asyncValidation]="asyncValidation"
+      (ready)="onChildReady()"
+    />
+
+    <ng-actions-block
+      class="pt-16"
+      [isDisabled]="contractState.isCardPayinsFormDisabled()"
+      [loading]="saveCardPayinsContract$.loading()"
+      (cancel)="onCancel()"
+      (edit)="onEdit()"
+    />
+  </form>
+</section>
+
+<ng-template
+  #dialogTemplate
+  let-observer
+>
+  <ng-dialog
+    (close)="onDialogClose(observer)"
+    (save)="onDialogSave(observer)"
+  >
+    <div class="dialog__content">
+      <div class="dialog__description">
+        <p class="assets-text-body-l">
+          Please summarise the updates you made. Other Admins and Sales role owners will see this
+          comment in the change history.
+        </p>
+        <p class="assets-text-body-l">
+          Note that all changes need to be included to the new contract or additional agreement and
+          signed off by both Noda and the merchant.
+        </p>
+      </div>
+
+      <assets-control
+        tuiTextfieldSize="l"
+        [errorsFormControlStrategy]="isShowErrors"
+      >
+        <tui-textarea
+          [formControl]="changesCommentControl"
+          [maxLength]="250"
+        >
+          Briefly describe your changes
+        </tui-textarea>
+      </assets-control>
+    </div>
+  </ng-dialog>
+</ng-template>

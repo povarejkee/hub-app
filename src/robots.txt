@@ -1,0 +1,89 @@
+User-agent: aboundexbot
+Disallow: /
+
+User-agent: ahrefsbot
+Disallow: /
+
+User-agent: backlinkcrawler
+Disallow: /
+
+User-agent: blekkobo
+Disallow: /
+
+User-agent: blexbot
+Disallow: /
+
+User-agent: dotbot
+Disallow: /
+
+User-agent: dsearch
+Disallow: /
+
+User-agent: exabot
+Disallow: /
+
+User-agent: ezooms
+Disallow: /
+
+User-agent: gigabot
+Disallow: /
+
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: linkdexbot
+Disallow: /
+
+User-agent: lipperhey
+Disallow: /
+
+User-agent: majestic-12
+Disallow: /
+
+User-agent: majestic-seo
+Disallow: /
+
+User-agent: meanpathbot
+Disallow: /
+
+User-agent: megaindex
+Disallow: /
+
+User-agent: mj12bot
+Disallow: /
+
+User-agent: ncbot
+Disallow: /
+
+User-agent: nutch
+Disallow: /
+
+User-agent: pagesinventory
+Disallow: /
+
+User-agent: rogerbot
+Disallow: /
+
+User-agent: scoutjet
+Disallow: /
+
+User-agent: searchmetricsbot
+Disallow: /
+
+User-agent: semrushbot
+Disallow: /
+
+User-agent: seokicks-robot
+Disallow: /
+
+User-agent: sistrix
+Disallow: /
+
+User-agent: sitebot
+Disallow: /
+
+User-agent: spbot
+Disallow: /
+
+User-agent: *
+Disallow: /

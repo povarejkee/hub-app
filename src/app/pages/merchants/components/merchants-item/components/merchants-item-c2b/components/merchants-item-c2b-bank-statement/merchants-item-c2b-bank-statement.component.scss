@@ -1,0 +1,92 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.c2b-bank-statement {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 333px;
+  padding: 32px;
+  background-color: white;
+  box-shadow: 0px 0px 20px rgba(41, 48, 77, 0.04);
+  border-radius: 4px;
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    @include fonts-mixins.font(20px, $fw: 700);
+  }
+
+  &-edit-icon {
+    cursor: pointer;
+    color: variables.$purpleHeart;
+    font-size: 24px;
+  }
+
+  &-description {
+    margin-top: 16px;
+    padding-right: 32px;
+    @include fonts-mixins.font-description();
+    color: variables.$grayElegant;
+  }
+
+  &-status {
+    margin-top: 16px;
+
+    &-title {
+      @include fonts-mixins.font($fw: 600, $fz: 12px);
+
+      &[data-status='default'] {
+        color: variables.$default-color;
+      }
+
+      &[data-status='success'] {
+        color: variables.$success-color;
+      }
+
+      &[data-status^='warning'] {
+        color: variables.$warning-color;
+      }
+
+      &[data-status='error'] {
+        color: variables.$error-color;
+      }
+    }
+  }
+
+  &-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto;
+  }
+
+  &-upload-file {
+    width: 100%;
+    min-width: 0;
+  }
+
+  &-comment-icon {
+    position: relative;
+    color: variables.$purpleHeart;
+    font-size: 24px;
+    cursor: pointer;
+
+    &::before {
+      content: attr(data-counter);
+      font-size: 11px;
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &-comment-modal {
+    width: 100%;
+    max-width: 450px;
+  }
+}

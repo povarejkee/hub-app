@@ -1,0 +1,9 @@
+.transactions-refunds-table {
+  .transactions-refunds-table-item {
+    ::ng-deep {
+      .table {
+        padding: 0;
+      }
+    }
+  }
+}

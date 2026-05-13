@@ -1,0 +1,9 @@
+<ng-integration>
+  <ng-helpful-topics class="helpful-topics outer-integration-page" />
+  @for (document of documents; track document.title) {
+    <ng-document
+      class="document"
+      [document]="document"
+    />
+  }
+</ng-integration>

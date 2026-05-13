@@ -1,0 +1,57 @@
+<form
+  ngNoLeadingSpaces
+  class="individual"
+  [errorsFormGroupStrategy]="isShowErrors"
+  [formGroup]="form"
+  [ngFormDisabled]="dataFlags.isSendingControlEntity()"
+  (ngSubmit)="submit()"
+>
+  <div class="individual-groups__wrapper">
+    <ng-individual-information-details
+      controlKey="details"
+      [asyncValidation]="asyncValidation"
+    />
+    <ng-individual-information-roles
+      controlKey="roles"
+      [asyncValidation]="asyncValidation"
+    />
+    <!-- HS-4174: будет раскоменчено -->
+    <!-- @if (dataFlags.isLoadingRequestedDocumentsList()) {
+      <div class="control__loader loader">
+        <assets-loader />
+      </div>
+    }
+    @if (isShowDocumentsSection() && !dataFlags.isLoadingRequestedDocumentsList()) {
+      <ng-individual-information-files
+        controlKey="documents"
+        [asyncValidation]="asyncValidation"
+        [documents]="controlEntity()?.documents || null"
+        [requestedDocumentsList]="requestedDocumentsList()"
+      />
+    } -->
+  </div>
+
+  <div class="individual__actions">
+    <button
+      appearance="outline"
+      data-locator="Cancel"
+      size="m"
+      tuiButton
+      type="button"
+      [disabled]="loading()"
+      (click)="close.emit()"
+    >
+      Cancel
+    </button>
+    <button
+      appearance="primary"
+      data-locator="Save"
+      size="m"
+      tuiButton
+      type="submit"
+      [loading]="loading()"
+    >
+      Save
+    </button>
+  </div>
+</form>

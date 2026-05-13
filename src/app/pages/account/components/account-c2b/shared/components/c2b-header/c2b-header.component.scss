@@ -1,0 +1,22 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.c2b-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    &-text {
+      @include fonts-mixins.font(20px, $fw: 700);
+    }
+  }
+
+  &-description {
+    @include fonts-mixins.font(15px);
+  }
+}

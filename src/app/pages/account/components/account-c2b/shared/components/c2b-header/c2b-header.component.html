@@ -1,0 +1,13 @@
+<div class="c2b-info">
+  <div class="c2b-info-header">
+    <h5 class="c2b-info-header-text">{{ header }}</h5>
+    @if (status) {
+      <ng-status-circle [status]="status"></ng-status-circle>
+    }
+  </div>
+  @if (description | boolean) {
+    <p class="c2b-info-description">
+      {{ description }}
+    </p>
+  }
+</div>

@@ -1,0 +1,71 @@
+<ng-horizontal-card
+  [dropdownContent]="dropdownContent"
+  [editable]="editable()"
+  [index]="index()"
+  (edit)="edit.emit(index())"
+>
+  <div class="threshold-card">
+    <h4 class="assets-text-body-xl-bold">
+      <span>{{ thresholdCardTitle() }}</span>
+    </h4>
+
+    <div class="text-neutral-secondary">
+      @for (item of schemes() | map: parseScheme; track item.cardTypes; let last = $last) {
+        <span class="assets-text-body-m-bold">{{ item.cardTypes }}:&nbsp;</span>
+        <span class="assets-text-body-m">{{ item.percentage }}</span>
+
+        @if (!last) {
+          <span>&nbsp;|&nbsp;</span>
+        }
+      }
+    </div>
+  </div>
+</ng-horizontal-card>
+
+<ng-template #dropdownContent>
+  <tui-data-list
+    size="s"
+    class="action-list"
+  >
+    <button
+      data-locator="Duplicate threshold"
+      new
+      tuiOption
+      type="button"
+      (click)="duplicate.emit(index())"
+    >
+      <assets-icon
+        icon="content_copy"
+        position="left"
+      />
+      Duplicate
+    </button>
+    <button
+      data-locator="Edit threshold"
+      new
+      tuiOption
+      type="button"
+      (click)="edit.emit(index())"
+    >
+      <assets-icon
+        icon="edit"
+        position="left"
+      />
+      Edit
+    </button>
+    <button
+      data-locator="Delete threshold"
+      new
+      tuiOption
+      type="button"
+      class="delete"
+      (click)="delete.emit(index())"
+    >
+      <assets-icon
+        icon="delete"
+        position="left"
+      />
+      Delete
+    </button>
+  </tui-data-list>
+</ng-template>

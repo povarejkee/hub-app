@@ -1,0 +1,46 @@
+@if (header()) {
+  <p class="form__heading assets-text-service-h2">{{ header() }}</p>
+}
+
+<form
+  ngNoLeadingSpaces
+  class="form"
+  [formGroup]="form"
+  [ngFormDisabled]="formDisabled() || loading()"
+  (ngSubmit)="submit()"
+>
+  <assets-control
+    label="Website URL"
+    tuiTextfieldSize="m"
+    class="form__input"
+    [errorsFormControlStrategy]="isShowErrors"
+    [messagesByValue]="warnings()"
+    [tuiTextfieldLabelOutside]="true"
+    (keyup)="onKeyUp($event)"
+  >
+    <tui-input
+      data-locator="Add website"
+      formControlName="url"
+      (focusedChange)="onFocusChange($event)"
+    >
+      example.com
+    </tui-input>
+  </assets-control>
+
+  <button
+    appearance="outline"
+    data-locator="Add site"
+    size="m"
+    tuiButton
+    type="submit"
+    class="form__button"
+    [disabled]="formDisabled() || loading()"
+    [loading]="loading()"
+  >
+    <assets-icon
+      icon="add"
+      position="left"
+    />
+    Add website
+  </button>
+</form>

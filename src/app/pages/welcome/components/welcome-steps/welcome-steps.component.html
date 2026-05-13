@@ -1,0 +1,16 @@
+<div class="steps">
+  <div class="header">
+    <span class="header-label">Welcome to Noda Pay!</span>
+    <h1 class="header-text">
+      Please check current status of your onboarding progress:
+    </h1>
+  </div>
+  <ul class="steps-list">
+    @for (step of steps; track step.id) {
+      <ng-welcome-step
+        [step]="step"
+        [attr.data-locator]="step.params.item.value | enum : 'welcome-step-value'"
+      ></ng-welcome-step>
+    }
+  </ul>
+</div>

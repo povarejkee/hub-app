@@ -1,0 +1,46 @@
+<mat-form-field
+  class="form-control form-textarea"
+  [appearance]="appearance"
+  [class.disabled]="disabled || readonly"
+  [class.invalid-control]="errorMatcher.isErrorState()"
+  [class.readonly]="readonly"
+>
+  <mat-label>{{ label }}</mat-label>
+  <textarea
+    #inputRef
+    matInput
+    [attr.data-locator]="locator || formControlName"
+    [cols]="cols"
+    [disabled]="disabled"
+    [errorStateMatcher]="errorMatcher"
+    [maxlength]="maxlength"
+    [minlength]="minlength"
+    [ngModel]="value"
+    [placeholder]="placeholder"
+    [readonly]="readonly"
+    [required]="required"
+    [rows]="rows"
+    (blur)="onTouched()"
+    (ngModelChange)="setValue($event)"
+  ></textarea>
+  @if (maxlength | isJSType : 'number') {
+    <mat-hint
+      align="end"
+    >
+      <span class="hint maxlength font-description fz-12">
+        {{ inputRef.value.length }} / {{ maxlength }}
+      </span>
+    </mat-hint>
+  }
+  <ng-container matPrefix>
+    <ng-content select="prefixes" />
+  </ng-container>
+  <ng-container matSuffix>
+    <ng-content select="suffixes" />
+  </ng-container>
+  @for (errorMessage of getErrorsMessages(); track errorMessage) {
+    <mat-error>
+      <span class="error-hint font fz-12">{{ errorMessage }}</span>
+    </mat-error>
+  }
+</mat-form-field>

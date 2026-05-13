@@ -1,0 +1,173 @@
+<section
+  #ngDeactivateRef
+  [ngDeactivate]="addWebsiteForm.isFormDirty"
+  [ngDeactivateOptions]="proceedWithoutChangesConfirmOptions"
+>
+  <button
+    appearance="flat"
+    data-locator="Back button"
+    routerLink="/onboarding/control"
+    size="xs"
+    tuiButton
+    type="button"
+    class="websites__heading-btn"
+  >
+    <assets-icon
+      icon="arrow_back"
+      position="left"
+    />
+    Back
+  </button>
+
+  <div class="websites__content">
+    <h2 class="assets-text-service-h1">Websites</h2>
+
+    <p class="archivo assets-text-body-l">
+      Add websites where you plan to integrate payments with Noda. You can update this list later.
+    </p>
+
+    <ng-add-website-form
+      #addWebsiteForm
+      ngNoLeadingSpaces
+      class="pt-16"
+      [formDisabled]="isBlockedMerchant()"
+      [loading]="dataFlags.isLoadingWebsite()"
+      (submitForm)="addWebsite($event)"
+    />
+  </div>
+
+  @if (tableConfig.columns) {
+    <ng-table-v2
+      #tableRef
+      defaultSortField="createdAt"
+      class="table"
+      [clickableRow]="true"
+      [columns]="tableConfig.columns"
+      [emptyMessage]="tableConfig.emptyMessage"
+      [header]="tableConfig.header"
+      [rowsRequest]="websites$"
+      [scrollBarH]="true"
+      [scrollBarV]="false"
+      [width]="1056"
+      (rowClick)="openModal($event)"
+    >
+      <ng-template
+        #TableCellTemplate
+        let-column="column"
+        let-row="row"
+      >
+        <ng-container
+          *ngTemplateOutlet="getCellTemplate(column.prop); context: { row: row, column: column }"
+        />
+      </ng-template>
+    </ng-table-v2>
+  }
+
+  <footer class="websites__footer">
+    <button
+      data-locator="Application Next button"
+      size="m"
+      tuiButton
+      type="submit"
+      [loading]="onboarding.loading() || dataFlags.isCompletingWebsiteStep()"
+      (click)="next()"
+    >
+      Next
+      <assets-icon
+        icon="arrow_forward"
+        position="right"
+      />
+    </button>
+  </footer>
+</section>
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span>
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #urlCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <a
+    appearance="grey"
+    data-underline="dashed"
+    target="_blank"
+    tuiHintDirection="top"
+    tuiLink
+    class="cell-link"
+    [href]="column.cell(row) | formatValue: 'link'"
+    [tuiHint]="getURLHint(urlContainer, column.cell(row))"
+    (click)="openWebsite($event)"
+  >
+    <span #urlContainer>
+      {{ column.cell(row) | defaultValue: '-' }}
+    </span>
+    <assets-icon
+      icon="external-link"
+      class="icon-visible-on-row-hover"
+    />
+  </a>
+</ng-template>
+
+<ng-template
+  #idCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span class="cell-id">
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  @let status = column.cell(row) | enum: 'websites-status';
+
+  @if (status | notExist: ['In review', 'Approved']) {
+    <assets-badge
+      size="m"
+      type="status"
+      [appearance]="column.cell(row) | enum: 'websites-status-appearance'"
+      [value]="status"
+    />
+  }
+</ng-template>
+
+<ng-template
+  #actionCellTpl
+  let-row="row"
+>
+  @if ((row.status | exist: ['InReview', 'ActionNeeded']) && !isBlockedMerchant()) {
+    <button
+      type="button"
+      class="cell-action-btn"
+      (click)="deleteWebsite($event, row)"
+    >
+      <assets-icon
+        icon="delete"
+        class="icon-visible-on-row-hover icon-visible-on-row-hover--unsupported-hover"
+      />
+    </button>
+  }
+</ng-template>
+
+<ng-modal-v2
+  #modal
+  heading="Website details"
+  size="l"
+  [handleClose]="closeModal"
+  [isClosableByOutsideClick]="true"
+>
+  <ng-site-details [activeSite]="activeSite()" />
+</ng-modal-v2>

@@ -1,0 +1,20 @@
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Noda/noda-pipelines
+
+trigger:
+  branches:
+    include:
+      - "*"
+
+variables:
+  - template: build/frontend/release-vars.yml@templates
+    parameters:
+      service_directory: "noda-hub-ng"
+      imageRepository: "nodahubng"
+      service_helm_values: "noda-hub-ng"
+
+stages:
+  - template: build/frontend/release-stages.yml@templates

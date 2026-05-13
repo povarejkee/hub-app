@@ -1,0 +1,20 @@
+<div class="form-item">
+  <h2 class="header">General Merchant Data</h2>
+
+  <form [formGroup]="form">
+    <ng-form-input
+      formControlName="fullRegisteredBusinessAddress"
+      label="Full registered business address"
+      class="input-controls-item"
+      [errorStrategy]="errorStrategy()"
+      [required]="true"
+    />
+    <ng-form-input
+      formControlName="reseller"
+      label="Reseller"
+      class="input-controls-item"
+      [errorStrategy]="errorStrategy()"
+      [readonly]="true"
+    />
+  </form>
+</div>

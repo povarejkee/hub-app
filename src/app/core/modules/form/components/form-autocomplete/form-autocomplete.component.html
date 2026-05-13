@@ -1,0 +1,108 @@
+<div
+  #controlBoxRef
+  class="control-box"
+  [attr.data-autocomplete]="id"
+>
+  <mat-form-field
+    #cdkOverlayOriginRef="cdkOverlayOrigin"
+    cdkOverlayOrigin
+    class="form-control form-autocomplete"
+    [appearance]="appearance"
+    [attr.data-mode]="mode"
+    [class.active-label]="activeLabel"
+    [class.disabled]="disabled || readonly"
+    [class.errors]="errors?.length | boolean"
+    [class.invalid-control]="errorMatcher?.isErrorState()"
+  >
+    <mat-label>{{ label }}</mat-label>
+
+    <div class="input-wrapper">
+      @if (prefixTpl && inputValue) {
+        <ng-container
+          *ngTemplateOutlet="prefixTpl; context: { $implicit: selectedOption }"
+          matPrefix
+        />
+      }
+
+      <input
+        #inputRef
+        autocomplete="off"
+        matInput
+        class="input"
+        [attr.data-locator]="locator || formControlName"
+        [class.input-with-spinner]="loading && !hideLoader"
+        [disabled]="disabled || readonly || loading"
+        [errorStateMatcher]="errorMatcher"
+        [mask]="mask"
+        [ngModel]="inputValue"
+        [placeholder]="placeholder"
+        [prefix]="prefix | defaultValue: ''"
+        [readonly]="readonly"
+        [required]="required"
+        [type]="inputType"
+        (focus)="toggleOptionsState(true)"
+      />
+
+      @if (loading && !hideLoader) {
+        <ng-spinner [diameter]="20" />
+      }
+    </div>
+
+    @if (copy) {
+      <button
+        mat-icon-button
+        matSuffix
+        matTooltip="Copy"
+        type="button"
+        class="button icon small"
+        [disabled]="value | notDefined"
+        (click)="copyValue()"
+      >
+        <ng-icon icon="content_copy" />
+      </button>
+    }
+    @for (errorMessage of getErrorsMessages(); track $index) {
+      <mat-error
+        animate.enter="height-zero-to-auto-enter"
+        animate.leave="height-zero-to-auto-leave"
+        class="block"
+      >
+        {{ errorMessage }}
+      </mat-error>
+    }
+  </mat-form-field>
+</div>
+
+<ng-template
+  #cdkConnectedOverlayRef
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOpen]="isShowOptions"
+  [cdkConnectedOverlayOrigin]="cdkOverlayOriginRef"
+>
+  <ul
+    animate.enter="options-enter"
+    animate.leave="options-leave"
+    class="form-autocomplete-options"
+    [style.width.px]="controlBoxRef.offsetWidth"
+  >
+    @for (option of options$ | async | filter: 'title' : inputRef.value; track option.title) {
+      <li
+        class="form-autocomplete-options-item"
+        [class.active]="option.title | equal: value"
+        [value]="option.title"
+        (click)="selectOption(option)"
+      >
+        <ng-container
+          *ngTemplateOutlet="optionTpl || defaultOptionTpl; context: { $implicit: option }"
+        />
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<ng-template
+  #defaultOptionTpl
+  let-option
+>
+  {{ option.title }}
+</ng-template>

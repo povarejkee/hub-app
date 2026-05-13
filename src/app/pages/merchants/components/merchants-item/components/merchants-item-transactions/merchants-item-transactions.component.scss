@@ -1,0 +1,36 @@
+@use 'variables';
+
+.transactions {
+  .method-icon {
+    color: variables.$pickledBluewood;
+    font-size: 22px;
+    font-weight: 100;
+  }
+
+  ::ng-deep {
+    .mat-column-amount {
+      span:first-child {
+        width: 100%;
+        text-align: right;
+      }
+    }
+
+    .mat-paginator-range-label {
+      display: none;
+    }
+  }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+
+  ::ng-deep {
+    .mat-slide-toggle-content {
+      font-size: 12px;
+      line-height: 130%;
+      letter-spacing: 0.01em;
+      color: #1d2445;
+    }
+  }
+}

@@ -1,0 +1,98 @@
+$mainFont: 'Poppins', Helvetica, Arial, sans-serif;
+$max-z-index: 1000;
+
+// Size
+$mainFontSize: 16px;
+$mainFontWeight: 400;
+$mainLineHeight: 1.5;
+
+// *Colors
+$baseDark: #10121A;
+$baseDark-02: #12141A;
+$baseDark-05: #343A45;
+$violetGlow: #9176FF;
+$mistyCloud: #EFF1F6F5;
+$softViolet: #9E91E2;
+$grey700: #969CB8;
+$brand600: #6033D3;
+
+// * Neutrals
+$sambucus: #171b2c;
+$pickledBluewood: #29304d;
+$grayElegant: #636b8a;
+$paleGray: #a3a7bd;
+$aura: #858ca4;
+$cadetBlue: #a5aabe;
+$cloud: #c9ccd8;
+$solitude: #e8eaf3;
+$whiteLilac: #f7f9fc;
+$white: white;
+
+// after that
+
+// * Primary
+$purpleHeart: #6936d3;
+$sagatPurple: rgba(105, 54, 211, 0.5);
+// * Secondary
+$primary-color: $purpleHeart;
+$success-color: #03af48;
+$warning-color: #ff8f27;
+$error-color: #eb001b;
+$default-color: $grayElegant;
+$ember: #f97777;
+$logo-orange: #ff6700;
+$additional-color: #3682DB;
+
+// *Gradients
+$vertical-gradient: linear-gradient(180.02deg, #6936d3 0.01%, #f16f6f 99.99%);
+$horizontal-gradient: linear-gradient(89.94deg, #6936d3 0.05%, #f16f6f 99.95%);
+
+// * Custom
+
+$disabledFont: $cadetBlue;
+$disabledBorder: $cadetBlue;
+
+$statuses-colors: (
+  main: $pickledBluewood,
+  success: $success-color,
+  warning: $warning-color,
+  error: $error-color,
+  default: $solitude,
+  primary: $primary-color,
+);
+
+//global anime
+$g-anime: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+//global shadow
+$g-shadow: 0px 12px 24px rgba(0, 0, 0, 0.06);
+$g-shadow-app: 0 10px 20px rgb(0 0 0 / 25%);
+
+//--------------------------------
+// Global breakpoints
+//--------------------------------
+$breakpoint-xsmall: 576px !default; // Phone landscape
+$breakpoint-small: 767px !default; // Phone landscape
+$breakpoint-medium: 992px !default; // Tablet Landscape
+$breakpoint-large: 1440px !default; // Desktop
+$breakpoint-xlarge: 1920px !default; // Large Screens
+
+// *Spaces
+// The variables are named according to design variable names
+
+$paddings-semantic-groups: 24px;
+$padding-inputs: 16px;
+$padding-inside: 8px;
+
+// *Borders
+// The variables are named according to design variable names
+
+$border-radius-large: 6px;
+$border-radius-xsmall: 2px;
+
+// screen resolutions
+
+$screen-xxl: 1440px;
+$screen-xl: 1200px;
+$screen-lg: 1024px;
+$screen-md: 768px;

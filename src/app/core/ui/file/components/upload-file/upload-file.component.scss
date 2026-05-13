@@ -1,0 +1,179 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+@use 'mixins';
+
+@mixin btn($fz: 15px) {
+  display: flex;
+  align-items: center;
+  border: 1px dashed;
+  border-radius: 4px;
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+
+  @include fonts-mixins.font($fz, $fw: 500);
+}
+
+.file {
+  display: flex;
+  width: 295px;
+
+  &.full-width {
+    width: 100%;
+  }
+
+  &[data-size='standard'] {
+    height: 40px;
+  }
+
+  &[data-size='medium'] {
+    height: 50px;
+  }
+
+  &[data-size='big'] {
+    height: 96px;
+  }
+
+  .upload,
+  .upload-btn,
+  .download,
+  .spinner-wrapper {
+    width: inherit;
+    height: inherit;
+  }
+
+  .upload {
+    position: relative;
+
+    &.disabled {
+      pointer-events: none;
+
+      .input {
+        cursor: default;
+      }
+
+      .upload-btn {
+        color: variables.$disabledFont;
+        border-color: variables.$disabledBorder;
+      }
+    }
+
+    .input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 1;
+      cursor: pointer;
+    }
+
+    .upload-btn {
+      @include btn;
+
+      justify-content: center;
+      background-color: transparent;
+      color: variables.$purpleHeart;
+      border-color: variables.$purpleHeart;
+
+      .upload-icon {
+        font-size: 30px;
+        margin-left: 10px;
+      }
+    }
+  }
+
+  .download {
+    .download-link {
+      @include btn(12px);
+
+      padding: 0 16px;
+      height: inherit;
+      gap: 16px;
+      border: 1px dashed variables.$sambucus;
+
+      &--download-indicator {
+        justify-content: space-between;
+      }
+
+      &--new {
+        border: 1px dashed variables.$purpleHeart;
+      }
+
+      .filename {
+        max-width: 220px;
+        @include mixins.text-ellipsis($nowrap: false);
+
+        &--new {
+          @include fonts-mixins.font(15px, variables.$sambucus);
+          line-height: 140%; /* 21px */
+          letter-spacing: 0.3px;
+        }
+      }
+
+      .remove-icon {
+        margin-left: auto;
+      }
+
+      .download-indicator {
+        font-size: 20px;
+        color: variables.$purpleHeart;
+      }
+
+      &.disabled {
+        border-color: variables.$disabledBorder;
+        color: variables.$disabledFont;
+        cursor: default;
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+.spinner-wrapper {
+  border: 1px dashed variables.$disabledBorder;
+  border-radius: 4px;
+  position: relative;
+}
+
+.empty-text {
+  display: flex;
+  align-items: center;
+}
+
+.remove-btn {
+  background: transparent;
+}
+
+:host {
+  &[role-disabled='true'] {
+    .upload {
+      pointer-events: none;
+
+      .input {
+        cursor: default;
+      }
+
+      .upload-btn {
+        color: variables.$disabledFont;
+        border-color: variables.$disabledBorder;
+      }
+    }
+  }
+}
+
+@keyframes show-load-block {
+  from {
+    opacity: 0.3;
+    transform: translateY(-60%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.load-block-enter {
+  animation: show-load-block variables.$g-anime;
+}

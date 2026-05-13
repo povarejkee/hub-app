@@ -1,0 +1,48 @@
+<div
+  class="control-box"
+  [attr.data-direction]="direction"
+  [style.gap.px]="gap"
+>
+  @if (label) {
+    <span
+      class="control-label"
+    >
+      {{ label }}
+    </span>
+  }
+  <div class="controls-group">
+    @for (option of options; track option.id) {
+      <mat-slide-toggle
+        class="form-control"
+        [checked]="isExistOptionValue(option.params.trueValue)"
+        [disabled]="isDisabledOption(option)"
+        [labelPosition]="labelPosition"
+        (change)="setValue(option.params.trueValue)"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            optionTpl | defaultValue : defaultTpl;
+            context: {
+              option: option,
+              disabled: isDisabledOption(option),
+              checked: value | equal : isExistOptionValue(option.params.trueValue)
+            }
+          "
+        ></ng-container>
+      </mat-slide-toggle>
+    }
+  </div>
+
+  <ng-template
+    #defaultTpl
+    let-option
+  >
+    <span
+      form-slider-label
+      class="form-control-label"
+      [class.fw-600]="option.bold || bold"
+    >
+      {{ option.params.label }}
+    </span>
+  </ng-template>
+</div>

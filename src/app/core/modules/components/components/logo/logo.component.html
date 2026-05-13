@@ -1,0 +1,17 @@
+<div
+  class="logo"
+  [class.default]="!(url | boolean)"
+  (click)="navigate()"
+>
+  <ng-picture
+    alt="logo"
+    url="system/logo.svg"
+    class="picture"
+  ></ng-picture>
+  <div
+    class="hub"
+    [attr.data-theme]="theme"
+  >
+    hub
+  </div>
+</div>

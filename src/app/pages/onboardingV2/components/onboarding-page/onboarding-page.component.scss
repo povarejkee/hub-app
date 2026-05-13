@@ -1,0 +1,24 @@
+.onboarding {
+  overflow-x: hidden;
+
+  &__description {
+    font: var(--assets-font-text-l-bold);
+  }
+}
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+
+  &__step {
+    position: relative;
+  }
+
+  &__button {
+    all: unset;
+    position: absolute;
+    inset: 0;
+  }
+}

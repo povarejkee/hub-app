@@ -1,0 +1,19 @@
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__form {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__long-field {
+    grid-column: span 2;
+  }
+}
+
+.icon {
+  color: var(--assets-color-icon-neutral-tertiary);
+}

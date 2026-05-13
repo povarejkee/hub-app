@@ -1,0 +1,10 @@
+<ng-integration>
+  <ng-helpful-topics class="helpful-topics" />
+  <ng-integration-credentials class="credentials" />
+  @for (document of documents; track document.title) {
+    <ng-document
+      class="document"
+      [document]="document"
+    />
+  }
+</ng-integration>

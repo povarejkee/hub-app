@@ -1,0 +1,127 @@
+<div
+  data-locator="contract-payins"
+  class="form-item"
+>
+  <h2 class="header">Payins Contract</h2>
+  <form [formGroup]="form">
+    <div class="input-controls">
+      <ng-form-input
+        formControlName="contractNumber"
+        label="Contract number"
+        class="input-controls-item"
+        [errorStrategy]="errorStrategy()"
+        [required]="true"
+      />
+
+      <ng-form-date-time-picker
+        formControlName="startDate"
+        label="Start date"
+        class="input-controls-item"
+        [errorStrategy]="errorStrategy()"
+        [required]="true"
+      />
+
+      <ng-merchants-item-contract-bank-account class="bank-account" />
+
+      <div class="payins-contact__fees">
+        <h3 class="payins-contact__fees-header">Settlement fees</h3>
+        <div class="input-controls">
+          <ng-form-select
+            formControlName="settlementFrequency"
+            label="Settlement frequency"
+            class="form-control"
+            [errorStrategy]="errorStrategy()"
+            [options]="frequencies"
+            [required]="true"
+          />
+
+          <ng-form-input-number
+            formControlName="bankSettlementFee"
+            label="Bank settlement fee"
+            [float]="2"
+          >
+            <ng-icon
+              icon="percent"
+              ngProjectAs="suffixes"
+              class="percent-icon"
+            />
+          </ng-form-input-number>
+
+          <ng-form-input-number
+            formControlName="cryptoSettlementFee"
+            label="Crypto settlement fee"
+            [float]="2"
+          >
+            <ng-icon
+              icon="percent"
+              ngProjectAs="suffixes"
+              class="percent-icon"
+            />
+          </ng-form-input-number>
+
+          <ng-form-input
+            formControlName="billingEmailAddresses"
+            label="Billing email address"
+            [errorStrategy]="errorStrategy()"
+            [required]="true"
+          />
+
+          <ng-form-input-number
+            formControlName="minimumSettlementAmount"
+            label="Min settlement amount"
+            class="input-controls-item"
+            [errorStrategy]="errorStrategy()"
+            [float]="2"
+            [required]="true"
+          />
+
+          <ng-form-input-number
+            formControlName="c2bAcceptanceFee"
+            label="C2B acceptance fee"
+            [float]="2"
+            [required]="true"
+          >
+            <ng-icon
+              icon="percent"
+              ngProjectAs="suffixes"
+              class="percent-icon"
+            />
+          </ng-form-input-number>
+
+          <ng-form-input-number
+            formControlName="minimalCommissionFeeAmount"
+            label="Min commission"
+            [currency]="primaryCurrency()"
+            [errorStrategy]="errorStrategy()"
+            [float]="2"
+            [required]="true"
+          />
+        </div>
+      </div>
+
+      <ng-merchants-item-contract-refill-netting
+        [errorStrategy]="errorStrategy()"
+        (initialize)="initChildForm($event)"
+      />
+
+      <ng-merchants-item-contract-fees-data
+        [errorStrategy]="errorStrategy()"
+        (initialize)="initChildForm($event)"
+      />
+    </div>
+
+    <ng-merchants-item-contract-fees
+      #feesRef
+      title="Payins Fees"
+      [errorStrategy]="errorStrategy()"
+      [fees]="fees"
+    />
+
+    <div class="textarea-control">
+      <ng-form-textarea
+        formControlName="comment"
+        label="Comments"
+      />
+    </div>
+  </form>
+</div>

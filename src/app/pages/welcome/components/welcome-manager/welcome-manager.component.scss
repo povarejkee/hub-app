@@ -1,0 +1,68 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.manager {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 22px;
+  background-color: white;
+  box-shadow: 0px 0px 20px rgba(41, 48, 77, 0.04);
+  border-radius: 4px;
+
+  &-logo {
+    height: 50px;
+    width: 50px;
+  }
+
+  &-name {
+    margin-top: 20px;
+    @include fonts-mixins.font(24px, variables.$purpleHeart, 700);
+  }
+
+  &-description {
+    margin-top: 12px;
+    @include fonts-mixins.font(10px, variables.$default-color, 400);
+
+    &-active {
+      @include fonts-mixins.font(12px, variables.$pickledBluewood, 700);
+    }
+  }
+
+  &-separator {
+    height: 1px;
+    background-color: variables.$cadetBlue;
+    margin-top: 14px;
+  }
+
+  &-contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+
+    &-item {
+      display: flex;
+      align-items: center;
+      width: 100%;
+
+      &-icon {
+        font-size: 22px;
+        color: variables.$cadetBlue;
+      }
+
+      &-title {
+        margin-left: 10px;
+        @include fonts-mixins.font(12px, variables.$cadetBlue, 700);
+      }
+
+      &-value {
+        margin-left: 4px;
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+        cursor: pointer;
+        @include fonts-mixins.font(12px, variables.$pickledBluewood);
+      }
+    }
+  }
+}

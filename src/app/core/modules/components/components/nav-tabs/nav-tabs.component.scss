@@ -1,0 +1,35 @@
+:host {
+  --tui-background-accent-1: var(--assets-color-border-brand-default);
+}
+
+.tab-item {
+  color: var(--assets-color-text-neutral-secondary);
+
+  // TODO: Assets - remove after font bug fixes in the lib
+  min-width: 0 !important;
+  font: var(--assets-font-text-l) !important;
+  // -----------------------------
+
+  &._active {
+    color: var(--assets-color-text-neutral-main);
+    pointer-events: none;
+  }
+}
+
+// TODO: Assets - remove after font bug fixes in the lib
+tui-tabs-with-more::ng-deep {
+  .t-more {
+    font: var(--assets-font-text-l) !important;
+    min-width: 0 !important;
+  }
+
+  tui-tabs {
+    gap: 0px;
+  }
+}
+// ---------------------
+
+.disabled::ng-deep button,
+.disabled a {
+  pointer-events: none;
+}

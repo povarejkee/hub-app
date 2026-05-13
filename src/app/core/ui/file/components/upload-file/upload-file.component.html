@@ -1,0 +1,106 @@
+<div
+  class="file"
+  [attr.data-size]="viewMode"
+  [class.full-width]="fullWidth"
+>
+  @if (url) {
+    <div
+      animate.enter="load-block-enter"
+      class="download"
+      [class.full-width]="fullWidth"
+    >
+      @if (!loading) {
+        <div
+          class="download-link"
+          [matTooltip]="getFileNameTooltip()"
+          [ngClass]="{
+            disabled: isDisabledDownload,
+            'download-link--download-indicator': downloadIndicator,
+            'download-link--new': mode | equal: 'new',
+          }"
+          [ngDownload]="file || url"
+          [ngDownloadDisabled]="isDisabledDownload"
+          [ngDownloadName]="getDownloadFileName()"
+          [ngDownloadType]="file | condition: 'file' : 'url'"
+        >
+          <ng-container>
+            <span
+              class="filename"
+              [class.filename--new]="mode | equal: 'new'"
+            >
+              {{ middleTruncateLink() }}
+            </span>
+            @if (remove) {
+              <button
+                mat-icon-btn
+                class="button icon medium remove-icon"
+                [class.remove-btn]="mode | equal: 'new'"
+                [disabled]="disabled || loading"
+                (click)="removeFile(false, $event)"
+              >
+                <ng-icon icon="close"></ng-icon>
+              </button>
+            }
+            @if (downloadIndicator) {
+              <ng-icon
+                icon="arrow_downward"
+                class="download-indicator"
+              ></ng-icon>
+            }
+          </ng-container>
+        </div>
+      } @else {
+        <div class="spinner-wrapper">
+          <ng-spinner
+            diameter="20"
+            mode="fixed"
+          ></ng-spinner>
+        </div>
+      }
+    </div>
+  } @else {
+    @if (upload) {
+      <div
+        animate.enter="load-block-enter"
+        class="upload"
+        [class.disabled]="disabled"
+        [class.full-width]="fullWidth"
+      >
+        @if (!loading) {
+          <input
+            #fileRef
+            type="file"
+            class="input"
+            [accept]="getAccept()"
+            [disabled]="disabled"
+            [multiple]="multiple"
+            (change)="changeFile($event)"
+          />
+          <button
+            class="upload-btn"
+            [class.full-width]="fullWidth"
+            [disabled]="disabled"
+          >
+            <span class="text">{{ uploadTitle }}</span>
+            <ng-icon
+              icon="cloud_upload"
+              class="upload-icon"
+            ></ng-icon>
+          </button>
+        } @else {
+          <div class="spinner-wrapper">
+            <ng-spinner
+              diameter="20"
+              mode="fixed"
+            ></ng-spinner>
+          </div>
+        }
+      </div>
+    }
+    @if (!upload) {
+      <span class="empty-text">
+        {{ emptyText }}
+      </span>
+    }
+  }
+</div>

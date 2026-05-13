@@ -1,0 +1,85 @@
+<div
+  *ngLoader="apiHub.getContacts$.loaded()"
+  #ngDeactivateRef="ngDeactivateRef"
+  class="contacts"
+  [ngDeactivate]="isDisabledDeactivate"
+>
+  <form
+    [errorsFormGroupStrategy]="formService.isShowErrors"
+    [formGroup]="formService.form"
+    [ngFormDisabled]="formService.isFormDisabled()"
+    (setDisabledState)="onSetDisabledState($event)"
+    (submit)="submit()"
+  >
+    <div class="contacts__controls">
+      <assets-control label="Full name">
+        <tui-input
+          data-locator="fullName"
+          formControlName="fullName"
+          tuiTextfieldSize="m"
+          [required]="true"
+          [tuiTextfieldLabelOutside]="true"
+        >
+          Your full name
+        </tui-input>
+      </assets-control>
+
+      <assets-control label="Business email">
+        <tui-input
+          data-locator="businessEmail"
+          formControlName="businessEmail"
+          tuiTextfieldSize="m"
+          [required]="true"
+          [tuiTextfieldIconLeft]="emailIconTpl"
+          [tuiTextfieldLabelOutside]="true"
+        >
+          example&#64;mail.com
+        </tui-input>
+      </assets-control>
+
+      <assets-control label="Telegram (optional)">
+        <tui-input
+          data-locator="telegram"
+          formControlName="telegram"
+          tuiTextfieldSize="m"
+          [required]="false"
+          [tuiTextfieldIconLeft]="telegramIconTpl"
+          [tuiTextfieldLabelOutside]="true"
+        >
+          phone number / &#64;name
+        </tui-input>
+      </assets-control>
+
+      <ng-form-phone-number
+        label="Phone or WhatsApp number"
+        locator="phoneOrWhatsAppNumber"
+        placeholder="000-00-00"
+        tuiTextfieldSize="m"
+        [countryCodeControl]="formService.countryCodeControl"
+        [phoneNumberControl]="formService.phoneNumberControl"
+      />
+    </div>
+
+    <ng-actions-block
+      [isDisabled]="formService.isFormDisabled()"
+      [loading]="apiHub.saveContacts$.loading()"
+      (cancel)="cancel()"
+      (edit)="formService.toggleFormDisabled()"
+    />
+  </form>
+</div>
+
+<ng-template #emailIconTpl>
+  <assets-icon
+    icon="mail"
+    class="input__icon"
+    [size]="20"
+  />
+</ng-template>
+<ng-template #telegramIconTpl>
+  <assets-icon
+    icon="telegram"
+    class="input__icon"
+    [size]="20"
+  />
+</ng-template>

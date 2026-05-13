@@ -1,0 +1,45 @@
+@use 'variables.scss';
+@use 'fonts.mixins.scss' as fonts-mixins;
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 40px 40px;
+  background-color: variables.$whiteLilac;
+  border-radius: 16px;
+
+  .close-icon {
+    cursor: pointer;
+    align-self: flex-end;
+    color: variables.$cadetBlue;
+    transform: translateX(150%);
+  }
+
+  .header {
+    margin-top: 10px;
+    @include fonts-mixins.font-bold-title(24px);
+  }
+
+  .description {
+    margin-top: 10px;
+    max-width: 515px;
+    @include fonts-mixins.font-description();
+  }
+
+  .form-control {
+    margin-top: 16px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+
+    .action-btn {
+      width: 145px;
+    }
+
+    .submit-btn {
+      margin-left: 16px;
+    }
+  }
+}

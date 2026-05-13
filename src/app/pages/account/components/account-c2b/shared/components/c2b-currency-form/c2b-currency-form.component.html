@@ -1,0 +1,66 @@
+<div class="c2b-account-currency-form">
+  <h6 class="c2b-account-currency-form-title">
+    {{ formSettings.params.title }}
+  </h6>
+  <form
+    class="c2b-account-currency-form-item"
+    [formGroup]="currencyForm"
+  >
+    @for (control of formSettings.params.controls; track control.id) {
+      <ng-form-input
+        [errors]="
+          pickControlErrorsFromArray(
+            control.id,
+            control.params.asyncControls,
+            control.params.asyncValidation,
+            index
+          ) | async
+        "
+        [formControlName]="control.id"
+        [hideLoader]="true"
+        [hintMessages]="control.params.hintMessages"
+        [label]="control.params.label"
+        [loading]="dataFlags.isLoading"
+        [maskitoOptions]="control.params.maskitoOptions"
+        [maskType]="control.params.maskType"
+        [placeholder]="control.params.placeholder"
+        [readonly]="stage | notEqual: 'verify'"
+        [required]="control.params.required"
+        [validators]="control.params.validators ?? []"
+      ></ng-form-input>
+      @if (control.id | equal: 'beneficiaryName') {
+        <ng-form-slider
+          label="Use legal name as the beneficiary name"
+          class="c2b-account-currency-form-item-dep-control"
+          [bold]="true"
+          [falseValue]="false"
+          [locator]="'use-legal-name-slider'"
+          [ngDisabled]="stage | notEqual: 'verify'"
+          [ngModel]="false"
+          [ngModelOptions]="{ standalone: true }"
+          [trueValue]="true"
+          (ngModelChange)="useLegalName($any($event))"
+        ></ng-form-slider>
+      }
+    }
+  </form>
+  @if (formSettings.params.messages?.length) {
+    <div
+      animate.enter="fade-expand-enter"
+      animate.leave="fade-expand-leave"
+      class="c2b-account-currency-form-messages"
+    >
+      @for (message of formSettings.params.messages; track message.id) {
+        <ng-c2b-currency-form-message
+          class="block"
+          [message]="message"
+        ></ng-c2b-currency-form-message>
+      }
+      <ng-form-checkbox
+        class="c2b-account-currency-form-approve"
+        [formControl]="approveCheckbox"
+        [label]="formSettings.params.approveCheckboxTitle"
+      ></ng-form-checkbox>
+    </div>
+  }
+</div>

@@ -1,0 +1,159 @@
+@use 'variables';
+@use '../../../node_modules/@noda-lib/assets/styles/index.scss' as assets-lib;
+@use 'fonts.mixins' as fonts-mixins;
+@use 'mixins';
+@use 'media.mixins' as media-mixins;
+
+@include assets-lib.init-font('Archivo');
+
+:root {
+  --scroll-bar-width: 6px;
+}
+
+// * scroll styles
+
+html {
+  // it works in firefox, but sucks in chrome (chromium based browsers)
+  @-moz-document url-prefix() {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--assets-color-bg-scroll) var(--assets-color-bg-tertiary-default);
+    }
+  }
+
+  // doesn't work in firefox
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--assets-color-bg-scroll);
+    border-radius: 11px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--assets-color-bg-tertiary-default);
+  }
+}
+
+// * scroll styles
+
+body {
+  font-weight: variables.$mainFontWeight;
+}
+
+html[data-tui-theme] body {
+  &:has(.t-root-scrollbar .t-thumb) {
+    margin-right: var(--scroll-bar-width) !important;
+  }
+
+  tui-root {
+    line-height: 1.5 !important;
+    border-image: none !important;
+    font-size: variables.$mainFontSize;
+  }
+
+  background: variables.$whiteLilac !important;
+}
+
+button {
+  width: auto;
+}
+
+.archivo :where(*) {
+  font-family: var(--assets-font-family-archivo);
+}
+
+.mat-mini-fab.mat-accent {
+  color: #000000de !important;
+}
+
+.line-clamp {
+  @include mixins.text-ellipsis;
+}
+
+.pt-16 {
+  padding-top: 16px;
+}
+
+.text-neutral-secondary {
+  color: var(--assets-color-text-neutral-secondary);
+}
+
+.adaptive-header {
+  font: var(--assets-font-service-h1);
+  display: flex;
+
+  .truncated-text {
+    @include mixins.text-ellipsis;
+  }
+
+  .non-truncated-text {
+    flex-shrink: 0;
+  }
+
+  @include mixins.text-ellipsis;
+}
+
+.empty-table {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  height: 198px;
+  padding: 5px 57px;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  border: 1px solid var(--assets-base-05);
+  border-top: none;
+  color: var(--assets-color-text-neutral-secondary);
+
+  &__text {
+    font: var(--assets-font-text-m);
+    line-height: 130%;
+    text-align: center;
+  }
+}
+
+//works with ngx-datatable. Icon is going to be visible by hover a row
+.ngx-datatable {
+  .icon-visible-on-row-hover {
+    --assets-icon-component-size: 20px;
+    --color: var(--assets-color-text-neutral-secondary);
+    --assets-button-color: var(--color) !important;
+
+    display: none !important;
+    color: var(--color);
+
+    &--unsupported-hover {
+      @media (hover: none) {
+        display: inline-flex !important;
+      }
+    }
+  }
+}
+
+.mat-focused:not(.mat-form-field-invalid) .mat-form-field-required-marker {
+  color: var(--assets-color-icon-brand-default);
+}
+
+.page {
+  @include media-mixins.lg {
+    padding: 16px 32px 32px;
+  }
+  @include media-mixins.lg-xxl {
+    padding: 16px 48px 32px;
+  }
+  @include media-mixins.xxl-min {
+    padding: 16px 64px 32px;
+  }
+}
+
+.currency-icon {
+  color: var(--assets-textfield-icon-color, var(--assets-color-icon-neutral-tertiary));
+  font-size: 14px;
+  font-weight: 500;
+  animation: scale variables.$g-anime;
+  line-height: normal;
+}

@@ -1,0 +1,39 @@
+<button
+  type="button"
+  class="card"
+  (click)="onEditHandler()"
+>
+  @if (icon()) {
+    <assets-icon
+      class="card__icon"
+      [icon]="icon()"
+      [size]="20"
+    />
+  }
+
+  <div class="card__content">
+    <ng-content />
+  </div>
+
+  @if (editable()) {
+    <div class="card__action">
+      <button
+        appearance="gray-flat"
+        data-locator="Card actions"
+        size="xs"
+        tuiDropdownAlign="left"
+        tuiIconButton
+        type="button"
+        [tuiDropdown]="dropdownContent()"
+        [tuiDropdownOffset]="1"
+        [(tuiDropdownOpen)]="dropdownOpen"
+        (click)="$event.stopPropagation()"
+      >
+        <assets-icon
+          icon="more_vert"
+          [size]="16"
+        />
+      </button>
+    </div>
+  }
+</button>

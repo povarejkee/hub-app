@@ -1,0 +1,30 @@
+<div class="condition">
+  <div class="condition__activity">
+    @let isActive = company().companyDetails.isActive;
+
+    <span
+      class="assets-text-body-l-medium"
+      [class.active]="isActive"
+    >
+      User is {{ isActive | condition: '' : 'Not' }} Active
+    </span>
+  </div>
+  <div class="condition__status">
+    @let status = company().companyDetails.status;
+
+    <assets-badge
+      size="xl"
+      type="icon"
+      [appearance]="status | enum: 'company-status-appearance'"
+      [icon]="status | enum: 'company-status-icons'"
+      [value]="status | enum: 'company-status'"
+    />
+    <ng-merchants-item-details-status-switch
+      *hideForRoles="'Sale'"
+      [isChangedStatus]="isChangedStatus()"
+    />
+    @if (!isEditable()) {
+      <span class="assets-text-body-s">You can't edit company details</span>
+    }
+  </div>
+</div>

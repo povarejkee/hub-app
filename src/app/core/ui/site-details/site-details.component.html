@@ -1,0 +1,122 @@
+@if (activeSite()) {
+  <div class="site-details archivo">
+    <ul class="site-list">
+      @for (detail of siteDetails; track detail.label) {
+        <li class="site-list__item assets-text-body-l">
+          <span class="site-list__label">{{ detail.label }}:</span>
+          @let value = activeSite()[detail.value];
+          @switch (detail.type) {
+            @case ('link') {
+              <a
+                data-underline="solid"
+                target="_blank"
+                tuiHintDirection="bottom"
+                tuiLink
+                class="link"
+                [href]="value | formatValue: 'link'"
+                [tuiHint]="autoHintRef.hint()"
+              >
+                <span
+                  #autoHintRef="autoHint"
+                  [ngAutoHint]="value"
+                >
+                  {{ value }}
+                </span>
+                <assets-icon
+                  icon="external-link"
+                  class="icon"
+                />
+              </a>
+            }
+            @case ('date') {
+              <span class="site-list__value">{{ value | date: 'dd-MM-yyyy' }}</span>
+            }
+            @case ('id') {
+              <ng-copy-button
+                [content]="value"
+                [hideIcon]="true"
+                [showContent]="true"
+              />
+            }
+            @case ('status') {
+              <div class="status">
+                <assets-badge
+                  type="status"
+                  [appearance]="value | enum: 'websites-status-appearance'"
+                  [value]="value | enum: 'websites-status'"
+                />
+                @if (activeSite().comment) {
+                  <p class="status__comment assets-text-body-m">{{ activeSite().comment }}</p>
+                }
+              </div>
+            }
+            @default {
+              <span class="site-list__value">{{ value }}</span>
+            }
+          }
+        </li>
+      }
+    </ul>
+
+    @if (editable()) {
+      <div class="edit">
+        <h2 class="pt-16 assets-text-service-h3">Choose the status of website</h2>
+        <div class="edit__statuses">
+          @for (status of statuses; track status) {
+            <assets-chip
+              size="s"
+              [checked]="status | equal: chosenStatus()"
+              [disabled]="loading() || (status | equal: chosenStatus())"
+              [status]="status | enum: 'websites-status-appearance'"
+              [text]="status | enum: 'websites-status'"
+              (change)="setChosenStatus(status)"
+            />
+          }
+        </div>
+        @if (statusRequireComment) {
+          <form
+            [formGroup]="form"
+            [ngFormDisabled]="loading()"
+          >
+            <assets-control [label]="chosenStatus() | enum: 'websites-reason'">
+              <tui-textarea
+                tuiTextfieldSize="l"
+                class="comment-textarea"
+                [formControlName]="'comment'"
+                [maxLength]="255"
+                [required]="true"
+                [tuiTextfieldLabelOutside]="true"
+              >
+                {{ chosenStatus() | enum: 'websites-reason' }}
+              </tui-textarea>
+            </assets-control>
+          </form>
+        }
+        <div class="edit__actions">
+          <button
+            appearance="outline"
+            data-locator="Cancel"
+            size="m"
+            tuiButton
+            type="button"
+            [disabled]="loading()"
+            (click)="cancel()"
+          >
+            Cancel
+          </button>
+          <button
+            data-locator="Save"
+            size="m"
+            tuiButton
+            type="submit"
+            [disabled]="isSaveBtnDisabled"
+            [loading]="loading()"
+            (click)="editSite()"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}

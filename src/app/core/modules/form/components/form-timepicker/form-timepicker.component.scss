@@ -1,0 +1,155 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+:host {
+  width: 100%;
+}
+
+.main {
+  margin-top: 3px;
+
+  .clock-icon {
+    font-size: 23px;
+    cursor: pointer;
+  }
+}
+
+.form-control {
+  background-color: variables.$white;
+  padding: 10px 10px 16px;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+
+  .header {
+    @include fonts-mixins.font($fw: 500, $color: variables.$sambucus);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+
+    .control {
+      display: flex;
+      align-items: center;
+      user-select: none;
+
+      &-box {
+        display: flex;
+        flex-direction: column;
+
+        &:nth-child(1) {
+          margin-right: 16px;
+        }
+
+        &:nth-child(2) {
+          margin-left: 16px;
+        }
+
+        .label {
+          padding-bottom: 16px;
+          text-align: center;
+          @include fonts-mixins.font(14px, variables.$cadetBlue, 300);
+        }
+
+        .input {
+          width: 78px;
+          height: 50px;
+          text-align: center;
+          border-radius: 4px;
+          border: none;
+          outline: none;
+          background-color: variables.$white;
+          box-shadow: 0px 4px 8px 0px rgba(34, 60, 80, 0.2);
+          @include fonts-mixins.font(14px, variables.$sambucus, 500);
+
+          &:disabled {
+            color: variables.$cadetBlue;
+            background-color: variables.$cloud;
+          }
+        }
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        &-btn {
+          box-shadow: 0px 4px 8px 0px rgba(34, 60, 80, 0.2);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background-color: variables.$white;
+          font-size: 16px;
+          height: 30px;
+          width: 30px;
+          border-radius: 50%;
+          outline: none;
+          border: 2px solid variables.$solitude;
+          color: variables.$pickledBluewood;
+          transition: transform variables.$g-anime, border-color variables.$g-anime;
+
+          &:active {
+            border-color: variables.$purpleHeart;
+          }
+
+          &:nth-child(1) {
+            margin-bottom: 16px;
+          }
+
+          span {
+            font-size: 18px;
+          }
+
+          &:hover:not(:disabled) {
+            transform: scale(1.1);
+          }
+
+          &:hover:not(:disabled) > span {
+            color: variables.$purpleHeart;
+          }
+
+          &:active:not(:disabled) {
+            transform: scale(0.7);
+          }
+
+          &:active:not(:disabled) > span {
+            transform: scale(0.8);
+            color: variables.$purpleHeart;
+          }
+
+          &:disabled {
+            cursor: default;
+            box-shadow: none;
+            background-color: variables.$cloud;
+            color: #b1b1b1;
+          }
+        }
+      }
+    }
+
+    .separate {
+      display: flex;
+      flex-direction: column;
+      align-self: center;
+      margin: 0 16px;
+      padding-top: 16px;
+
+      &-circle {
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        background-color: variables.$cloud;
+
+        &:last-of-type {
+          margin-top: 16px;
+        }
+      }
+    }
+  }
+}

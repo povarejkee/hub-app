@@ -1,0 +1,83 @@
+@use 'variables';
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 872px;
+
+  *:not(button) {
+    color: variables.$pickledBluewood;
+  }
+}
+
+.subheader, .actions {
+  align-self: center;
+}
+
+.suheader {
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+
+  .delimiter {
+    width: 0px;
+    height: 104px;
+    border-left: 1px solid variables.$cadetBlue;
+  }
+
+  .action {
+    font-size: 15px;
+
+    &:first-child {
+      text-align: right;
+    }
+  }
+
+  .action-btn {
+    margin-top: 15px;
+    width: 255px;
+  }
+
+  .submit-btn {
+    display: block;
+    height: 42.5px;
+  }
+}
+
+.errors {
+  overflow: auto;
+  max-height: 213px;
+  border: 1px solid variables.$cadetBlue;
+
+  .error {
+    border-bottom: 1px solid variables.$solitude;
+
+    &-description {
+      padding: 16px 8px 3px;
+      font-size: 15px;
+      strong {
+        color: variables.$error-color;
+      }
+
+      &::before {
+        display: inline-block;
+        content: "";
+        width: 3px;
+        height: 3px;
+        margin: 0 8px 4px 2px;
+        border-radius: 100%;
+        background-color: variables.$pickledBluewood;
+      }
+    }
+
+    &-examples {
+      padding: 9px 16px 8px;
+      font-size: 12px;
+      background-color: variables.$white;
+    }
+  }
+}

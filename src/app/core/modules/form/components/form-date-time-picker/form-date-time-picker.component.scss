@@ -1,0 +1,12 @@
+@use 'variables';
+@use '../../scss/form.mixins' as form-mixins;
+
+:host {
+  @include form-mixins.form-field;
+
+  .input {
+    flex-grow: 1;
+    cursor: default;
+    @include form-mixins.control-value;
+  }
+}

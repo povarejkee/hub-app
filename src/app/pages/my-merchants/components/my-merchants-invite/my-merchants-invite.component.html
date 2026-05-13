@@ -1,0 +1,39 @@
+<div class="modal">
+  <ng-icon class="close-icon" icon="close" (click)="close()"></ng-icon>
+  <div class="content">
+    <div class="group">
+      <h6 class="group-title">Copy and share invite link</h6>
+      <div class="group-controls">
+        <ng-form-input
+          class="form-control"
+          label="Link"
+          [copy]="true"
+          [readonly]="true"
+          [ngModel]="link?.url"
+        ></ng-form-input>
+      </div>
+    </div>
+    <div class="group">
+      <h6 class="group-title">Or send invite link via email</h6>
+      <div class="group-controls">
+        <ng-form-input
+          class="form-control"
+          fieldName="Email"
+          label="Email"
+          [formControl]="emailControl"
+          [errors]="pickFormControlErrors('email') | async"
+          [required]="true"
+          [email]="true"
+        ></ng-form-input>
+        <ng-button
+          text="Invite"
+          class="action-btn submit-btn"
+          [fullWidth]="true"
+          [disabled]="emailControl.invalid"
+          [loading]="loading"
+          (action)="save()"
+        ></ng-button>
+      </div>
+    </div>
+  </div>
+</div>

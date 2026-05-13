@@ -1,0 +1,33 @@
+<section class="contract">
+  <header class="contract__header">
+    <button
+      appearance="flat-tertiary"
+      data-locator="Back button"
+      size="xs"
+      tuiButton
+      type="button"
+      class="contract__back-btn"
+      (click)="backToMerchantInfo()"
+    >
+      <assets-icon
+        icon="arrow_back"
+        position="left"
+      />
+      Back
+    </button>
+
+    <h1 class="adaptive-header">
+      <span class="contract__merchant-name">“{{ merchant().name }}</span>
+      <span>” edit contract data</span>
+    </h1>
+
+    <ng-nav-tabs
+      class="contract__nav"
+      [options]="options"
+    />
+  </header>
+
+  <div class="contract__content">
+    <router-outlet />
+  </div>
+</section>

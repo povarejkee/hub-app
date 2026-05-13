@@ -1,0 +1,28 @@
+.document {
+  flex: 1 0 100%;
+
+  @media (min-width: 1024px) {
+    flex: 1 0 calc(33.33% - 16px);
+    min-height: 252px;
+  }
+
+  @media (min-width: 1440px) {
+    min-height: 208px;
+  }
+}
+
+.helpful-topics {
+  flex: 1 0 100%;
+
+  @media (min-width: 1440px) {
+    flex: 1 0 calc(33.33% - 16px);
+  }
+}
+
+.credentials {
+  flex: 1 0 100%;
+
+  @media (min-width: 1440px) {
+    flex: 1 0 calc(66.66% - 16px);
+  }
+}

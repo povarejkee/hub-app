@@ -1,0 +1,21 @@
+.country {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--assets-textfield-input-color, var(--assets-color-text-neutral-main));
+
+  &__name,
+  &__code {
+    font-family: var(--assets-font-family);
+  }
+
+  &__name {
+    width: 100%;
+  }
+
+  &__code {
+    white-space: nowrap;
+    color: var(--assets-text-02);
+  }
+}

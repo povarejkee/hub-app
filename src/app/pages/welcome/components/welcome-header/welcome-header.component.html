@@ -1,0 +1,22 @@
+<div class="header archivo">
+  <h6 class="header-text adaptive-header">
+    {{ merchant.name }}
+  </h6>
+
+  <div class="header-info">
+    <div class="status">
+      <span class="status-title">Status:</span>
+      @let status = merchant.status | enum: 'merchant-status';
+
+      <ng-status-chips
+        class="status-value"
+        [status]="status | enum: 'merchant-status-appearance-old'"
+        [text]="status"
+      />
+    </div>
+    <p class="description">
+      Until the agreement execution, terminal limited at 15
+      {{ merchant.locationId | map: getCurrency }} for testing purposes
+    </p>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+.form-group {
+  margin-bottom: 3px;
+
+  &__title {
+    margin-bottom: 16px;
+  }
+
+  &:has(.assets-form-messages) {
+    .form-group__title {
+      margin-bottom: 0;
+    }
+  }
+
+  ::ng-deep .assets-form-messages {
+    margin: 8px 0 16px 0;
+  }
+
+  &__control {
+    width: calc(50% - 8px);
+    margin-bottom: 16px;
+  }
+}

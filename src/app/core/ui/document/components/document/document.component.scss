@@ -1,0 +1,49 @@
+@use 'variables';
+
+:host {
+  padding: variables.$paddings-semantic-groups;
+  border-radius: variables.$border-radius-large;
+  border: 1px solid var(--assets-base-05);
+  background-color: variables.$white;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: variables.$padding-inside;
+  height: 100%;
+
+  &__description {
+    color: var(--assets-color-text-neutral-secondary);
+  }
+
+  &__icon {
+    transform: translateY(1px);
+  }
+
+  &__explore-link {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  &__info {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px;
+  }
+
+  &__contact {
+    display: contents;
+  }
+
+  &__platform {
+    color: var(--assets-color-text-neutral-secondary);
+    display: flex;
+    gap: 4px;
+  }
+
+  &__link {
+    display: flex;
+  }
+}

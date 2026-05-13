@@ -1,0 +1,74 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+@use 'decoration';
+
+.link {
+  cursor: pointer;
+  color: variables.$purpleHeart;
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.margin-auto {
+  margin: auto;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.none {
+  display: none;
+}
+
+.block {
+  display: block;
+}
+
+.events-none {
+  pointer-events: none;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.font {
+  @include fonts-mixins.font();
+}
+
+.bold {
+  font-weight: bold !important;
+}
+
+.status-bg {
+  @include decoration.status-color(attr(data-status));
+}
+
+.status-font {
+  @include decoration.status-color(attr(data-status), color);
+}
+
+.font-middle {
+  vertical-align: middle;
+}
+
+.tooltip-box {
+  color: white !important;
+  font-family: variables.$mainFont !important;
+  background-color: variables.$pickledBluewood !important;
+  border-radius: 4px !important;
+  white-space: pre-line;
+}

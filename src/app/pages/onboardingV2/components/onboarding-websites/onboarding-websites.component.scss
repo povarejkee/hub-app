@@ -1,0 +1,63 @@
+@use 'media.mixins' as media-mixins;
+@use 'mixins';
+
+.websites {
+  &__heading-btn {
+    margin: 16px 0 8px;
+    width: fit-content;
+
+    &[tuiButton][data-size='xs'] {
+      padding-inline: 0 4px !important;
+    }
+  }
+
+  &__content {
+    max-width: 609px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__footer {
+    padding: 16px 0 32px;
+    margin-top: 32px;
+  }
+}
+
+.table {
+  @include media-mixins.xxl-min {
+    --padding-left: 64px;
+  }
+  @include media-mixins.lg-xxl {
+    --padding-left: 48px;
+  }
+  @include media-mixins.lg {
+    --padding-left: 32px;
+  }
+}
+
+.cell {
+  &-link {
+    display: inline-flex;
+    align-items: center;
+    max-width: fit-content;
+    gap: 4px;
+
+    span {
+      display: inline-block;
+      max-width: 100%;
+      @include mixins.text-ellipsis;
+    }
+  }
+
+  &-id {
+    width: fit-content;
+    @include mixins.text-ellipsis;
+  }
+
+  &-action-btn {
+    background: transparent;
+    display: flex;
+    justify-content: center;
+  }
+}

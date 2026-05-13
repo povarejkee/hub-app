@@ -1,0 +1,23 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.fees {
+  margin-top: 40px;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &__title {
+      @include fonts-mixins.font($fz: 15px, $color: variables.$sambucus, $fw: 600);
+
+      line-height: 140%;
+      letter-spacing: 0.3px;
+    }
+  }
+
+  .form-array {
+    margin-top: 20px;
+  }
+}

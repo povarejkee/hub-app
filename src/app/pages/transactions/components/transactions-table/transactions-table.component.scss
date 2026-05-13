@@ -1,0 +1,52 @@
+@use 'variables';
+
+.transactions {
+  ::ng-deep {
+    .mat-column-amount {
+      span:first-child {
+        width: 100%;
+        text-align: right;
+      }
+    }
+
+    .mat-paginator-range-label {
+      display: none;
+    }
+  }
+
+  .method-icon {
+    color: variables.$cadetBlue;
+    font-size: 22px;
+    font-weight: 100;
+    margin: auto;
+  }
+}
+
+.test-slider {
+  margin: 0 10px;
+}
+
+.transactions-item {
+  width: 100%;
+  max-width: 900px;
+}
+
+.description {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+
+  ::ng-deep {
+    .mat-slide-toggle-content {
+      font-size: 12px;
+      line-height: 130%;
+      letter-spacing: 0.01em;
+      color: #1d2445;
+    }
+  }
+}

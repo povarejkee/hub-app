@@ -1,0 +1,8 @@
+<div class="chips" [ngClass]="getClasses()">
+  @if (getIcon(); as icon) {
+    <span class="material-icons chips-icon">{{
+      icon
+    }}</span>
+  }
+  <span class="chips-text font">{{ text }}</span>
+</div>

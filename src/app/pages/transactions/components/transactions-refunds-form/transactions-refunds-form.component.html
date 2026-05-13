@@ -1,0 +1,42 @@
+<div
+  class="transactions-refunds-form"
+  #deactivateRef="ngDeactivateRef"
+  [ngDeactivate]="isCanDeactivate"
+>
+  <form class="form" [formGroup]="form">
+    <div class="controls">
+      <ng-form-input-number
+        class="form-control"
+        formControlName="amount"
+        label="Refund amount"
+        [required]="true"
+        [float]="2"
+        [min]="getLimit('AMOUNT_MIN')"
+        [max]="maxAmount"
+      ></ng-form-input-number>
+      <ng-form-input
+        class="form-control"
+        formControlName="reason"
+        label="Leave comment"
+      ></ng-form-input>
+    </div>
+    <div class="actions">
+      <button
+        mat-button
+        type="button"
+        class="button stroke small"
+        [disabled]="loading"
+        (click)="cancel()"
+      >
+        Cancel
+      </button>
+      <ng-button
+        text="Submit refund"
+        size="small"
+        [disabled]="form.invalid"
+        [loading]="loading"
+        (action)="save()"
+      ></ng-button>
+    </div>
+  </form>
+</div>

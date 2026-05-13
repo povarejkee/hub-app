@@ -1,0 +1,30 @@
+.final-review {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__heading-btn {
+    width: fit-content;
+
+    &[tuiButton][data-size=xs] {
+      padding-inline: 0 4px !important;
+    }
+  }
+
+  &__loader {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__actions {
+    padding: 16px 0 32px;
+  }
+}

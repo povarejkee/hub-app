@@ -1,0 +1,187 @@
+<div class="scheme">
+  <h3 class="assets-text-service-h3">Scheme {{ index() + 1 }}</h3>
+
+  <assets-control class="card-chips-control">
+    <div class="scheme__chips">
+      @for (cardChip of cardChips; track cardChip.option) {
+        <ng-card-type-chip
+          formControlName="cardTypes"
+          [cardChip]="cardChip"
+        />
+      }
+    </div>
+  </assets-control>
+
+  @for (schemeGroup of schemeGroups; track schemeGroup.control) {
+    <h4 class="assets-text-body-xl-bold pt-16">{{ schemeGroup.title }}</h4>
+
+    @if (index() < 1) {
+      <p class="assets-text-body-m scheme__description">{{ schemeGroup.description }}</p>
+    }
+
+    <fieldset
+      class="scheme__group"
+      [formGroupName]="schemeGroup.control"
+    >
+      @let maskWithDefaultValue = '0' | map: maskWithDefault : numberMask;
+
+      <assets-control
+        label="Percentage"
+        tuiTextfieldSize="m"
+        [tuiTextfieldIconLeft]="percentIcon"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="percentage"
+          formControlName="percentage"
+          [maskito]="maskWithDefaultValue"
+          [tuiUnmaskHandler]="unmask"
+        >
+          0
+        </tui-input>
+      </assets-control>
+
+      <assets-control
+        label="Fix"
+        tuiTextfieldSize="m"
+        [tuiTextfieldIconLeft]="currencyIcon"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="fix"
+          formControlName="fix"
+          [maskito]="maskWithDefaultValue"
+          [tuiUnmaskHandler]="unmask"
+        >
+          0
+        </tui-input>
+      </assets-control>
+
+      <assets-control
+        label="Minimal fee"
+        tuiTextfieldSize="m"
+        [tuiTextfieldIcon]="minimalFeeHint"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="Minimal fee"
+          formControlName="minimal"
+          [maskito]="maskWithDefaultValue"
+          [tuiUnmaskHandler]="unmask"
+        >
+          0
+        </tui-input>
+      </assets-control>
+    </fieldset>
+  }
+
+  @if (editable()) {
+    <div class="scheme__action">
+      <button
+        appearance="gray-flat"
+        data-locator="Threshold action"
+        size="xs"
+        tuiDropdownAlign="left"
+        tuiIconButton
+        type="button"
+        [tuiDropdown]="
+          {
+            dropdownOnlyDuplicate,
+            dropdownOnlyDelete,
+            dropdownFullActions,
+          }[actionTemplate()]
+        "
+        [tuiDropdownOffset]="1"
+        [(tuiDropdownOpen)]="dropdownOpen"
+      >
+        <assets-icon
+          icon="more_vert"
+          [size]="16"
+        />
+      </button>
+    </div>
+  }
+</div>
+
+<ng-template #percentIcon>
+  <assets-icon
+    icon="percent"
+    class="assets-control-status-icon"
+  />
+</ng-template>
+
+<ng-template #currencyIcon>
+  <assets-icon
+    class="assets-control-status-icon"
+    [icon]="primaryCurrency | currencyIcon"
+  />
+</ng-template>
+
+<ng-template #dropdownOnlyDuplicate>
+  <tui-data-list
+    size="s"
+    class="action-list"
+  >
+    <ng-container *ngTemplateOutlet="duplicateButton" />
+  </tui-data-list>
+</ng-template>
+
+<ng-template #dropdownOnlyDelete>
+  <tui-data-list
+    size="s"
+    class="action-list"
+  >
+    <ng-container *ngTemplateOutlet="deleteButton" />
+  </tui-data-list>
+</ng-template>
+
+<ng-template #dropdownFullActions>
+  <tui-data-list
+    size="s"
+    class="action-list"
+  >
+    <ng-container *ngTemplateOutlet="duplicateButton" />
+    <ng-container *ngTemplateOutlet="deleteButton" />
+  </tui-data-list>
+</ng-template>
+
+<ng-template #duplicateButton>
+  <button
+    data-locator="Duplicate threshold"
+    tuiOption
+    type="button"
+    (click)="onDuplicate()"
+  >
+    <assets-icon
+      icon="content_copy"
+      position="left"
+    />
+    Duplicate
+  </button>
+</ng-template>
+
+<ng-template #deleteButton>
+  <button
+    data-locator="Delete threshold"
+    tuiOption
+    type="button"
+    class="delete"
+    (click)="onDelete()"
+  >
+    <assets-icon
+      icon="delete"
+      position="left"
+    />
+    Delete
+  </button>
+</ng-template>
+
+<ng-template #minimalFeeHint>
+  <assets-icon
+    icon="info"
+    tuiHint="The lowest possible fee amount, always charged in the transaction currency."
+    tuiHintDirection="top-left"
+    tuiTooltip
+    class="assets-control-status-icon"
+  />
+</ng-template>

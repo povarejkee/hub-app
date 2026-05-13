@@ -1,0 +1,16 @@
+<tui-tabs-with-more
+  size="l"
+  [class.disabled]="disabled"
+>
+  @for (opt of options; track opt.id) {
+    <a
+      *tuiItem
+      routerLinkActive="active"
+      tuiTab
+      class="tab-item"
+      [routerLink]="opt.params.url"
+    >
+      {{ opt.params.title }}
+    </a>
+  }
+</tui-tabs-with-more>

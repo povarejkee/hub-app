@@ -1,0 +1,63 @@
+<div class="reconciliation">
+  <ng-table
+    #tableRef
+    emptyMessage="No reconciliation yet"
+    headerTitle="Reconciliation"
+    mode="filtered"
+    [clickableRow]="true"
+    [columns]="columns"
+    [fixedLayout]="true"
+    [rowsRequest]="reconciliations$"
+    (rowClick)="openReconciliationDetailsModal($event)"
+  >
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.columnDef); context: { row: row, column: column }"
+      />
+    </ng-template>
+  </ng-table>
+</div>
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span data-cell-content>{{ column.cell(row) | defaultValue: '-' }}</span>
+</ng-template>
+
+<ng-template
+  #bankStatusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span class="bank-status">{{ column.cell(row) }}</span>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span
+    class="status"
+    [attr.data-status]="
+      row.status | enum: 'reconciliation-status' | enum: 'reconciliation-status-type'
+    "
+  >
+    {{ column.cell(row) }}
+  </span>
+</ng-template>
+
+@if (viewFlags.isShowItemModal()) {
+  <ng-shadow (close)="closeDetailsModal()">
+    <ng-reconciliation-item-modal
+      class="reconciliation-item"
+      (close)="closeDetailsModal()"
+    />
+  </ng-shadow>
+}

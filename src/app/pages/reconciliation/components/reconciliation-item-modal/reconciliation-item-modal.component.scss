@@ -1,0 +1,47 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.reconciliation-details {
+  width: 100%;
+  padding: 20px 32px;
+  border-radius: 16px;
+  background-color: variables.$whiteLilac;
+  transition: margin 0.8s linear;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+
+    &-text {
+      @include fonts-mixins.font-bold-title(24px);
+    }
+
+    &-close-icon {
+      cursor: pointer;
+      color: variables.$aura;
+      font-size: 20px;
+    }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 32px;
+  }
+
+  .actions {
+    display: flex;
+    margin-top: 20px;
+
+    .action-button {
+      width: 110px;
+    }
+
+    .actions-item:nth-child(2) {
+      margin-left: auto;
+      display: flex;
+      gap: 10px;
+    }
+  }
+}

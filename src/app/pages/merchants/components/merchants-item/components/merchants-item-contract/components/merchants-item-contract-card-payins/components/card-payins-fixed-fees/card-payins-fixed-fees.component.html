@@ -1,0 +1,167 @@
+<div class="fixed-fees">
+  <h3 class="pt-16 assets-text-service-h3">Fixed fees</h3>
+
+  <fieldset
+    class="fixed-fees__form"
+    [formGroupName]="controlKey()"
+  >
+    @let maskWithDefaultValue = '0' | map: maskWithDefault : numberMask;
+
+    <assets-control
+      label="Decline fee"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="decline"
+        formControlName="decline"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Refund fee"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="refund"
+        formControlName="refund"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Chargeback fee"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="chargeback"
+        formControlName="chargeback"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Prearbitration fee"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="prearbitration"
+        formControlName="prearbitration"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Arbitration fee"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="arbitration"
+        formControlName="arbitration"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Setup fee"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="setup"
+        formControlName="setup"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Monthly maintenance"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="monthlyMaintenance"
+        formControlName="monthlyMaintenance"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Rolling reserve percentage"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="percentIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="rollingReservePercentage"
+        formControlName="rollingReservePercentage"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Rolling reserve period "
+      tuiTextfieldSize="m"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="rollingReservePeriod"
+        formControlName="rollingReservePeriod"
+        [maskito]="daysMask"
+        [tuiUnmaskHandler]="unmask"
+      >
+        Enter days 1-365
+      </tui-input>
+    </assets-control>
+  </fieldset>
+</div>
+
+<ng-template #currencyIcon>
+  <assets-icon
+    class="assets-control-status-icon"
+    [icon]="primaryCurrency | currencyIcon"
+  />
+</ng-template>
+
+<ng-template #percentIcon>
+  <assets-icon
+    icon="percent"
+    class="assets-control-status-icon"
+  />
+</ng-template>

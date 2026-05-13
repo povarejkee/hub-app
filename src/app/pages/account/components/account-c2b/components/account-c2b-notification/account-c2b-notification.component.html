@@ -1,0 +1,10 @@
+<div class="c2b-notification" [attr.data-mode]="mode">
+  <ng-status-circle
+    [status]="notification.status"
+    [customIcons]="customStatusIcons"
+  ></ng-status-circle>
+  <p
+    class="c2b-notification-description"
+    [innerHTML]="notification.description | sanitize : 'html'"
+  ></p>
+</div>

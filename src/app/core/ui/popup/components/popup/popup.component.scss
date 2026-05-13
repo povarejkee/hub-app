@@ -1,0 +1,10 @@
+@use 'variables';
+
+:host {
+  display: contents;
+}
+
+.main {
+  position: fixed;
+  z-index: variables.$max-z-index - 1;
+}

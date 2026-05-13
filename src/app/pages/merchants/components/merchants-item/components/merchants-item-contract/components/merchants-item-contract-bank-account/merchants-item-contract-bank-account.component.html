@@ -1,0 +1,32 @@
+<h3 class="header">Bank Account Settings</h3>
+
+<form
+  class="form"
+  [formGroup]="form"
+>
+  @if (options?.accountStatus) {
+    <ng-form-input
+      formControlName="accountStatus"
+      label="C2B payments are being accepted by"
+      class="form-control"
+      [readonly]="true"
+    />
+  }
+
+  <ng-form-input
+    formControlName="currency"
+    label="Currency"
+    class="form-control"
+    [readonly]="true"
+  />
+
+  @for (field of formFields; track field.id) {
+    <ng-form-input
+      class="from-control"
+      [formControlName]="field.id"
+      [label]="field.params.label"
+      [maskType]="field.params.maskType"
+      [readonly]="true"
+    />
+  }
+</form>

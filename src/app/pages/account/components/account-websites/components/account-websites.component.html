@@ -1,0 +1,126 @@
+<section>
+  <ng-add-website-form
+    #addWebsiteForm
+    header="Add website"
+    [formDisabled]="isBlockedMerchant()"
+    [loading]="dataFlags.isWebsiteLoading"
+    (submitForm)="addWebsite($event)"
+  />
+
+  @if (tableConfig.columns) {
+    <ng-table-v2
+      #tableRef
+      defaultSortField="createdAt"
+      class="table"
+      [clickableRow]="true"
+      [columns]="tableConfig.columns"
+      [emptyMessage]="tableConfig.emptyMessage"
+      [header]="tableConfig.header"
+      [rowsRequest]="websites$"
+      [scrollBarH]="true"
+      [scrollBarV]="false"
+      [width]="877"
+      (rowClick)="openModal($event)"
+    >
+      <ng-template
+        #TableCellTemplate
+        let-column="column"
+        let-row="row"
+      >
+        <ng-container
+          *ngTemplateOutlet="getCellTemplate(column.prop); context: { row: row, column: column }"
+        />
+      </ng-template>
+    </ng-table-v2>
+  }
+</section>
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span>
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #urlCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <a
+    appearance="grey"
+    data-underline="dashed"
+    target="_blank"
+    tuiHintDirection="top"
+    tuiLink
+    class="cell-link"
+    [href]="column.cell(row) | formatValue: 'link'"
+    [tuiHint]="autoHintRef.hint()"
+    (click)="openWebsite($event)"
+  >
+    <span
+      #autoHintRef="autoHint"
+      [ngAutoHint]="column.cell(row)"
+    >
+      {{ column.cell(row) | defaultValue: '-' }}
+    </span>
+    <assets-icon
+      icon="external-link"
+      class="icon-visible-on-row-hover"
+    />
+  </a>
+</ng-template>
+
+<ng-template
+  #idCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span class="cell-id">
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <assets-badge
+    size="m"
+    type="status"
+    [appearance]="column.cell(row) | enum: 'websites-status-appearance'"
+    [value]="column.cell(row) | enum: 'websites-status'"
+  />
+</ng-template>
+
+<ng-template
+  #actionCellTpl
+  let-row="row"
+>
+  @if ((row.status | exist: ['InReview', 'ActionNeeded']) && !isBlockedMerchant()) {
+    <button
+      type="button"
+      class="cell-action-btn"
+      (click)="deleteWebsite($event, row)"
+    >
+      <assets-icon
+        icon="delete"
+        class="icon-visible-on-row-hover icon-visible-on-row-hover--unsupported-hover"
+      />
+    </button>
+  }
+</ng-template>
+
+<ng-modal-v2
+  #modal
+  heading="Website details"
+  size="l"
+  [handleClose]="closeModal"
+  [isClosableByOutsideClick]="true"
+>
+  <ng-site-details [activeSite]="activeSite()" />
+</ng-modal-v2>

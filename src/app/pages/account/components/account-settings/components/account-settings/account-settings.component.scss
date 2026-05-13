@@ -1,0 +1,30 @@
+@use 'fonts.mixins.scss' as fonts-mixins;
+
+section {
+  max-width: 523px;
+}
+
+.header {
+  margin-bottom: 13px;
+  font-size: 20px;
+}
+
+.description {
+  @include fonts-mixins.font(15px);
+}
+
+.list {
+  margin-top: 6px;
+  margin-left: 24px;
+  list-style-type: disc;
+  list-style-position: outside;
+
+  .description {
+    margin-top: 4px;
+  }
+}
+
+.control {
+  display: block;
+  margin-top: 18px;
+}

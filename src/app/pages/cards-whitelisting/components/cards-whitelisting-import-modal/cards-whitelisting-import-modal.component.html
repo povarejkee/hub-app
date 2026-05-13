@@ -1,0 +1,67 @@
+<ng-modal
+  class="modal"
+  [header]="'File upload'"
+  [hideActions]="true"
+  [loading]="loading"
+  [disabled]="loading"
+  (close)="close()"
+>
+  <h4 class="subheader">Supported file structure and file formats:</h4>
+  <div class="hints">
+    <ng-picture url="whitelisting/csv-1.svg" alt=""></ng-picture>
+    <ng-picture url="whitelisting/csv-2.svg" alt=""></ng-picture>
+    <ng-picture url="whitelisting/csv-3.svg" alt=""></ng-picture>
+    <ng-picture url="whitelisting/csv-4.svg" alt=""></ng-picture>
+  </div>
+  <h4 class="subheader">
+    Before uploading a document please read the following requirements:
+  </h4>
+  <ul class="list">
+    <li>
+      All fields will be recognized automatically, so you may provide them in
+      any order in document
+    </li>
+    <li>CSV format must have a semicolon, a comma, or a tab as delimiters</li>
+    <li>
+      Card number value must contain first 6 digits, and the last 4 digits
+      (example: 5234 56 ... 4451)
+    </li>
+    <li>
+      Each row can contain 1, 2, or all 3 fields filled; At least one field in
+      row must be filled
+    </li>
+  </ul>
+
+  <ng-upload-file
+    class="upload-file"
+    [upload]="true"
+    [remove]="true"
+    [fullWidth]="true"
+    [viewMode]="'big'"
+    [uploadTitle]="'Choose file...'"
+    [fileType]="'csv-file'"
+    [disabled]="loading"
+    (changeFile)="changeFile($event)"
+  ></ng-upload-file>
+
+  <div class="actions">
+    <button
+      mat-button
+      class="button stroke small action-btn cancel-btn"
+      type="button"
+      [disabled]="loading"
+      (click)="close()"
+    >
+      Cancel
+    </button>
+    <ng-button
+      class="action-btn submit-btn"
+      [text]="'Upload'"
+      [fullWidth]="true"
+      [disabled]="!fileUpload?.file"
+      [loading]="loading"
+      [size]="'small'"
+      (action)="submit()"
+    ></ng-button>
+  </div>
+</ng-modal>

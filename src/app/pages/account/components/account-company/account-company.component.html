@@ -1,0 +1,115 @@
+<section
+  *ngLoader="company()"
+  #ngDeactivateRef
+  class="archivo company"
+  [ngDeactivate]="isDisabledDeactivate"
+>
+  <h2 class="assets-text-service-h2">Company details</h2>
+
+  @if (!isEditable()) {
+    <span class="company__blocked assets-text-body-m-bold">🛑 {{ warningMessage() }}</span>
+  }
+
+  <form
+    [errorsFormGroupStrategy]="isShowErrors"
+    [formGroup]="form"
+    [ngFormDisabled]="viewFlags.isCompanyFormDisabled"
+    (submit)="onSave()"
+  >
+    <div class="company__controls">
+      <assets-control
+        label="Company legal name"
+        tuiTextfieldSize="m"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="name"
+          formControlName="name"
+        >
+          Your company name
+        </tui-input>
+      </assets-control>
+
+      <div class="company__country-select">
+        <assets-control
+          label="Country of incorporation"
+          tuiTextfieldSize="m"
+          [tuiTextfieldLabelOutside]="true"
+        >
+          <ng-form-autocomplete-country
+            data-locator="Country of incorporation"
+            formControlName="countryCode"
+            [countries]="countriesSignal()"
+          >
+            Select country of incorporation
+          </ng-form-autocomplete-country>
+        </assets-control>
+
+        <div class="assets-text-body-m">
+          <span>Learn about our&nbsp;</span>
+          <a
+            data-locator="country policy"
+            data-underline="solid"
+            href="https://noda.live/about/risk-appetite-policy"
+            target="_blank"
+            tuiLink
+          >
+            country policy
+          </a>
+          <span>.</span>
+        </div>
+      </div>
+
+      <assets-control
+        label="Company registration number"
+        tuiTextfieldSize="m"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="registrationNumber"
+          formControlName="registrationNumber"
+        >
+          Your registration number
+        </tui-input>
+      </assets-control>
+
+      <assets-control
+        label="Date of incorporation"
+        tuiTextfieldSize="m"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input-date
+          data-locator="incorporationDate"
+          formControlName="incorporationDate"
+          [max]="maxDate"
+        >
+          DD-MM-YYYY
+        </tui-input-date>
+      </assets-control>
+
+      <assets-control
+        label="Industry sector"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <ng-form-autocomplete
+          data-locator="Industry sector"
+          formControlName="industryType"
+          tuiTextfieldSize="m"
+          [options]="industryTypes"
+        >
+          Select your industry sector
+        </ng-form-autocomplete>
+      </assets-control>
+    </div>
+
+    @if (isEditable()) {
+      <ng-actions-block
+        class="company__actions"
+        [isDisabled]="viewFlags.isCompanyFormDisabled"
+        [loading]="dataFlags.isEditedCompany"
+        (cancel)="onCancel()"
+        (edit)="onEdit()"
+      />
+    }
+  </form>
+</section>

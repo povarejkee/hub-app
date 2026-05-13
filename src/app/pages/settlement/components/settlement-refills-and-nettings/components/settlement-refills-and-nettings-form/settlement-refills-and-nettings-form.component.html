@@ -1,0 +1,156 @@
+<ng-back
+  class="nav-back"
+  (back)="cancel()"
+/>
+<h2 class="header">
+  {{ getTitle() }}
+</h2>
+<form
+  [formGroup]="form"
+  [ngFormDisabled]="dataFlags.isSavingRefillsAndNettingsItem()"
+>
+  <ng-form-search
+    formControlName="merchantName"
+    label="Merchant"
+    class="input-controls-item"
+    [errorModule]="'settlement-refill-netting-merchant'"
+    [requestFunction]="getMerchantSearchSub()"
+    [required]="true"
+    (optionClick)="setSelectedMerchantOption($event)"
+  />
+
+  <ng-form-input
+    formControlName="merchantId"
+    label="Merchant ID"
+    class="input-controls-item"
+    [ngDisabled]="true"
+    [required]="true"
+  />
+
+  @if (viewState.formType | equal: 'refill') {
+    <ng-form-autocomplete
+      formControlName="channel"
+      label="Channel"
+      type="async"
+      class="input-controls-item"
+      [errors]="pickFormControlErrors(true, 'channel', 'channel') | async"
+      [hideLoader]="true"
+      [loading]="dataFlags.isSavingRefillsAndNettingsItem()"
+      [optionsRequest]="channels$"
+      [required]="true"
+      (optionClick)="setSelectedChannelOption($event)"
+    />
+  }
+
+  <div class="input-controls-group">
+    <ng-form-input-number
+      formControlName="amount"
+      label="Amount"
+      class="input-controls-item"
+      [float]="2"
+      [maskType]="viewState.formType | equal: 'netting' | condition: 'negative' : 'default'"
+      [required]="true"
+    />
+
+    @switch (viewState.formType) {
+      @case ('refill') {
+        <ng-form-select
+          formControlName="currency"
+          label="Ccy"
+          class="input-controls-item"
+          [ngDisabled]="true"
+          [options]="refillCurrencyOptions"
+          [required]="true"
+          (ngModelChange)="changeCurrency($event)"
+        />
+      }
+      @case ('netting') {
+        <ng-form-select
+          formControlName="currency"
+          label="Ccy"
+          class="input-controls-item"
+          [loading]="dataFlags.isLoadingCurrencies()"
+          [options]="dataState.nettingMerchantCurrencyOptions()"
+          [required]="true"
+        />
+      }
+    }
+  </div>
+
+  @if (viewState.formType | equal: 'refill') {
+    @for (field of formFields$ | async; track field.id) {
+      <ng-form-input
+        animate.enter="scale-enter"
+        class="input-controls-item"
+        [clearValidatorsBeforeDestroy]="true"
+        [clearValueBeforeDestroy]="true"
+        [errors]="
+          pickFormControlErrors(field.params.asyncValidation, field.params.asyncControls, field.id)
+            | async
+        "
+        [formControlName]="field.id"
+        [hideLoader]="field.params.hideLoader"
+        [hintMessages]="field.params.hintMessages"
+        [label]="field.params.label"
+        [loading]="dataFlags.isSavingRefillsAndNettingsItem()"
+        [maskitoOptions]="field.params.maskitoOptions"
+        [maskType]="field.params.maskType"
+        [placeholder]="field.params.placeholder"
+        [required]="field.params.required"
+        [validators]="field.params.validators ?? []"
+      />
+    }
+    <ng-form-input
+      formControlName="bankReference"
+      label="Bank Reference"
+      class="input-controls-item"
+      [errors]="pickFormControlErrors(true, 'bankReference', 'bankReference') | async"
+      [required]="true"
+      [trimmed]="false"
+    />
+    <ng-form-input
+      formControlName="senderName"
+      label="Sender Name"
+      class="input-controls-item"
+      [required]="true"
+    />
+  }
+
+  <div class="input-controls-group">
+    <ng-form-select
+      formControlName="status"
+      label="Status"
+      class="input-controls-item"
+      [options]="statusOptions"
+      [required]="true"
+    />
+
+    <ng-form-date-time-picker
+      formControlName="date"
+      label="Date"
+      class="input-controls-item"
+      [required]="true"
+    />
+  </div>
+</form>
+
+<div class="actions">
+  <button
+    mat-button
+    type="button"
+    class="button stroke small"
+    (click)="cancel()"
+  >
+    Cancel
+  </button>
+
+  <ng-button
+    size="small"
+    text="Save"
+    class="button"
+    [disabled]="isDisabledSave"
+    [fullWidth]="true"
+    [loading]="dataFlags.isSavingRefillsAndNettingsItem()"
+    (action)="save()"
+  />
+</div>

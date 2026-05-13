@@ -1,0 +1,35 @@
+<div class="manager">
+  <ng-picture
+    class="manager-logo"
+    from="any"
+    [url]="manager.photoUri"
+  />
+  <span class="manager-name">{{ manager.name }}</span>
+  <p class="manager-description" [class.active]="merchant?.manager | boolean">
+    {{
+      merchant?.manager | condition : descriptions.personal : descriptions.noda
+    }}
+  </p>
+  <div class="manager-separator"></div>
+  <ul class="manager-contacts">
+    @for (contact of contacts; track contact.id) {
+      <li class="manager-contacts-item">
+        <ng-icon
+          class="manager-contacts-item-icon"
+          [icon]="contact.params.icon"
+          [mode]="contact.params.iconMode"
+        />
+        <span class="manager-contacts-item-title">
+          {{ contact.params.title }}:
+        </span>
+        <a
+          class="manager-contacts-item-value"
+          [attr.href]="contact.params.item.uri"
+          target="_blank"
+        >
+          {{ contact.params.item.title }}
+        </a>
+      </li>
+    }
+  </ul>
+</div>

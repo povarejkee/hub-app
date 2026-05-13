@@ -1,0 +1,54 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.form-item {
+  margin-top: 30px;
+
+  .header {
+    @include fonts-mixins.font-bold-title();
+  }
+
+  .input-controls {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    width: 100%;
+    align-self: center;
+
+    &-item {
+      align-self: flex-start;
+    }
+
+    .percent-icon {
+      font-size: 24px;
+      color: variables.$cadetBlue;
+    }
+
+    @media (max-width: 972px) {
+      grid-template-columns: 1fr;
+    }
+
+    .bank-account {
+      grid-column: 1 / 3;
+      margin: 40px 0;
+    }
+  }
+
+  .textarea-control {
+    margin-top: 10px;
+  }
+}
+
+.payins-contact {
+  &__fees {
+    grid-column: span 2;
+
+    &-header {
+      @include fonts-mixins.font($fz: 15px, $color: variables.$sambucus, $fw: 600);
+
+      line-height: 140%;
+      letter-spacing: 0.3px;
+    }
+  }
+}

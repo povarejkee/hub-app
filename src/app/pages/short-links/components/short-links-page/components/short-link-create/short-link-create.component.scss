@@ -1,0 +1,71 @@
+@use 'mixins';
+
+.new-short-link {
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+
+  &__hint {
+    color: var(--assets-color-text-neutral-secondary);
+  }
+
+  &__form {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: 16px;
+
+    legend {
+      letter-spacing: 0.01em;
+    }
+
+    .fieldset {
+      padding-top: 16px;
+
+      &_grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      &__full-width {
+        grid-column: 1 / 3;
+      }
+    }
+  }
+
+  &__actions {
+    margin: auto 0 1px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+}
+
+.option,
+.active-option {
+  @include mixins.text-ellipsis;
+}
+
+.option {
+  &__title {
+    color: var(--assets-color-text-neutral);
+  }
+
+  &__id {
+    color: var(--assets-color-text-neutral-secondary);
+  }
+}
+
+.active-option {
+  &__title {
+    -webkit-text-fill-color: var(--assets-color-text-neutral);
+  }
+
+  &__id {
+    -webkit-text-fill-color: var(--assets-color-text-neutral-secondary);
+  }
+}

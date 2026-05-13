@@ -1,0 +1,29 @@
+<tui-multi-select
+  [attr.data-locator]="locator"
+  [disabled]="disabled()"
+  [ngModel]="internalValue()"
+  [rows]="1"
+  [stringify]="stringify()"
+  [tuiDropdownOffset]="8"
+  [(search)]="search"
+  (ngModelChange)="onModelChange($event)"
+>
+  <ng-content />
+
+  <tui-data-list-wrapper
+    *tuiDataList
+    tuiMultiSelectGroup
+    [disabledItemHandler]="disabledHandler"
+    [itemContent]="optionTemplate() ?? option"
+    [items]="filter(options(), search())"
+  />
+</tui-multi-select>
+
+<ng-template
+  #option
+  let-item
+>
+  <span>
+    {{ item | map: stringify() }}
+  </span>
+</ng-template>

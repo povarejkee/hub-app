@@ -1,0 +1,39 @@
+.account {
+  overflow-x: hidden;
+  padding: 40px 32px;
+
+  @media (min-width: 1024px) {
+    padding: 40px 48px;
+  }
+
+  @media (min-width: 1200px) {
+    padding: 40px 64px;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+
+    &-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shops-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    &-nav {
+      padding: 8px 0;
+      margin: 8px 0 16px;
+    }
+  }
+
+  .content {
+    padding-top: 16px;
+  }
+}

@@ -1,0 +1,47 @@
+@use 'variables';
+@use "fonts.mixins" as fonts-mixins;
+
+.step {
+  margin-bottom: 8px;
+
+  &.outside {
+    border-left: 1px dashed variables.$purpleHeart;
+    padding-left: 8px;
+    margin-left: 8px;
+    position: relative;
+    margin-bottom: 16px;
+
+    &.error {
+      border-left: 1px dashed variables.$paleGray;
+    }
+  }
+
+  &__status {
+    @include fonts-mixins.font(12px, variables.$grayElegant, 500);
+    line-height: 130%;
+    letter-spacing: 0.12px;
+    text-transform: lowercase;
+
+    &:first-letter {
+      text-transform: uppercase;
+    }
+
+    &.error {
+      color: variables.$error-color;
+    }
+
+    &.success {
+      color: variables.$purpleHeart;
+    }
+  }
+
+  &__date {
+    @include fonts-mixins.font(10px, variables.$paleGray, 400);
+    line-height: 150%;
+    letter-spacing: 0.1px;
+
+    &.success {
+      color: variables.$purpleHeart;
+    }
+  }
+}

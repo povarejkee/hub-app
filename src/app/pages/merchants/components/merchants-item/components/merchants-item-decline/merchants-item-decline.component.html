@@ -1,0 +1,22 @@
+<ng-modal
+  actionText="Save"
+  header="Decline request"
+  [disabled]="disabled"
+  [loading]="loading()"
+  (close)="close()"
+  (save)="save()"
+>
+  <form
+    ngProjectAs="content"
+    class="form"
+    [formGroup]="form"
+  >
+    <ng-form-textarea
+      fieldName="Reject reason"
+      formControlName="rejectReason"
+      label="Reject reason"
+      class="form-control"
+      [required]="true"
+    />
+  </form>
+</ng-modal>

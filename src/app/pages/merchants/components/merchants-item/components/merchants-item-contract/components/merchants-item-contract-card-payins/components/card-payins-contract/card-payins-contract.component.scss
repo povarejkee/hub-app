@@ -1,0 +1,35 @@
+.contract {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__form {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    span {
+      color: var(--assets-color-text-neutral-secondary);
+    }
+  }
+}
+
+assets-control {
+  &.hide-native-error {
+    ::ng-deep assets-form-messages {
+      display: none;
+    }
+  }
+
+  ::ng-deep [data-control-status='error'] {
+    .error {
+      color: var(--assets-main-status-color) !important;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "APP_ENV": "DEVELOPMENT",
+  "APP_IMG": "/assets/images",
+  "APP_HOST": "https://hub-api.stage.noda.live/api",
+  "APP_AZURE_B2C_REDIRECT_URI": "http://localhost:3000",
+  "APP_AZURE_B2C_CLIENT_ID": "0572d576-4072-4bda-aa43-db92fe686d82",
+  "APP_AZURE_B2C_AUTHORITY": "https://nodatestadmin.b2clogin.com/nodatestadmin.onmicrosoft.com/B2C_1A_NODA_SIGNINSIGNUP",
+  "APP_AZURE_B2C_KNOW_AUTHORITIES": "nodatestadmin.b2clogin.com",
+  "APP_AZURE_B2C_READ_SCOPE": "https://nodatestadmin.onmicrosoft.com/api/noda.read",
+  "APP_AZURE_B2C_WRITE_SCOPE": "https://nodatestadmin.onmicrosoft.com/api/noda.write",
+  "APP_AZURE_B2C_STATE": "",
+  "APP_CROSS_ANALYTICS_HOST": "https://stage.merchant.noda.live",
+  "APP_ALIAS_REG_LINK": "https://nodatestadmin.b2clogin.com/nodatestadmin.onmicrosoft.com/oauth2/v2.0/authorize?p=B2C_1A_NODA_SIGNUPONLY&client_id=0572d576-4072-4bda-aa43-db92fe686d82&nonce=defaultNonce&scope=openid&response_type=id_token&prompt=login"
+}

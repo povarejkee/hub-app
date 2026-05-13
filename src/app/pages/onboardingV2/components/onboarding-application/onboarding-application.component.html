@@ -1,0 +1,62 @@
+<div
+  #ngDeactivateRef
+  class="application"
+  [ngDeactivate]="form.dirty"
+  [ngDeactivateOptions]="closeConfirmOptions"
+>
+  <h2 class="application__title pt-16 assets-text-service-h1">Application</h2>
+
+  <form
+    *ngLoader="dataFlags.isLoadingApplication()"
+    ngNoLeadingSpaces
+    class="application__form"
+    [errorsFormGroupStrategy]="isShowErrors"
+    [formGroup]="form"
+    [ngFormDisabled]="dataFlags.isSendingApplication()"
+    (ngSubmit)="submit()"
+  >
+    <ng-onboarding-application-contacts
+      controlKey="contactInformation"
+      [asyncValidation]="asyncValidation"
+    />
+    <ng-onboarding-application-company-details
+      controlKey="companyDetails"
+      [asyncValidation]="asyncValidation"
+    />
+    <ng-onboarding-application-business-activities
+      controlKey="businessActivities"
+      [asyncValidation]="asyncValidation"
+    />
+    <div class="application__actions">
+      <button
+        data-locator="Application Next button"
+        size="m"
+        tuiButton
+        type="submit"
+        [disabled]="isNextButtonDisabled()"
+        [loading]="isNextButtonDisabled()"
+      >
+        Next
+        <assets-icon
+          icon="arrow_forward"
+          position="right"
+        />
+      </button>
+      <button
+        appearance="outline"
+        data-locator="Application Save draft button"
+        size="m"
+        tuiButton
+        type="button"
+        [disabled]="isSaveDraftDisabled()"
+        (click)="saveAsDraft()"
+      >
+        <assets-icon
+          icon="save"
+          position="left"
+        />
+        Save draft
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,123 @@
+@if (header()) {
+  <p class="header assets-text-service-h2">
+    {{ header() }}
+  </p>
+}
+<ng-container *ngLoader="rows$ | async as rows">
+  @let isTableEmpty = !rows.length;
+
+  <ngx-datatable
+    #tableRef
+    columnMode="force"
+    ngInfiniteScroll
+    trackByProp="prop"
+    class="table"
+    [attr.data-cell-size]="cellSize()"
+    [class.table--empty]="isTableEmpty"
+    [class.table--with-actions]="isActionsColumnExist()"
+    [headerHeight]="30"
+    [isInfiniteScrollOn]="dataFlags.isAllowedRequest"
+    [rowClass]="getRowClass"
+    [rowHeight]="(cellSize() | equal: 'm') ? 44 : 62"
+    [rows]="rows"
+    [scrollbarH]="scrollBarH()"
+    [scrollbarV]="scrollBarV()"
+    [selectorToObserve]="'.datatable-row-wrapper'"
+    (activate)="onRowActivate($event)"
+    (scrollToSelector)="hasPaging() && showMore()"
+  >
+    @for (column of columns$ | async; track column.id) {
+      <ngx-datatable-column
+        [maxWidth]="column.maxWidth"
+        [minWidth]="column.minWidth"
+        [name]="column.name"
+        [prop]="column.prop"
+        [resizeable]="column.resizable"
+        [sortable]="false"
+        [width]="column.width"
+      >
+        <ng-template ngx-datatable-header-template>
+          <span class="datatable-header-cell-wrapper">
+            <span class="datatable-header-cell-label">{{ column.name }}</span>
+            @if (column.sort) {
+              <button
+                class="sort-button"
+                (click)="sortColumn(column.prop)"
+              >
+                <assets-icon
+                  class="sort-button__icon"
+                  [icon]="getSortIcon(column.prop)"
+                  [size]="16"
+                />
+              </button>
+            }
+            @if (column.hint) {
+              <assets-icon
+                icon="info"
+                tuiHintDirection="top"
+                class="sort-button__icon"
+                [size]="16"
+                [tuiHint]="column.hint"
+              />
+            }
+          </span>
+        </ng-template>
+        <ng-template
+          let-row="row"
+          ngx-datatable-cell-template
+        >
+          <div class="cell-wrapper">
+            @if (tableCellTemplate | notDefined) {
+              <span>
+                {{ column.cell(row) | defaultValue: '-' }}
+              </span>
+            }
+            @if (tableCellTemplate | defined) {
+              <ng-container
+                *ngTemplateOutlet="tableCellTemplate; context: { row: row, column: column }"
+              />
+            }
+            @if (column.copy) {
+              <ng-copy-button
+                class="icon-visible-on-row-hover copy-btn"
+                [content]="$any(column.cell(row) | toType: 'string')"
+              />
+            }
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+    }
+  </ngx-datatable>
+
+  @if (dataFlags.isFetching && !dataFlags.isPaging) {
+    <ng-table-loader [mode]="getTableLoaderMode()" />
+  }
+
+  @if (isTableEmpty) {
+    <div class="empty-table">
+      @if (emptyMessage().icon; as icon) {
+        <assets-icon
+          [icon]="icon"
+          [size]="48"
+        />
+      }
+      <p class="empty-table__text">{{ emptyMessage().message }}</p>
+    </div>
+  }
+</ng-container>
+
+@if (isFetchError() || dataFlags.isPaging) {
+  <button
+    appearance="flat"
+    data-locator="Show more"
+    size="xs"
+    tuiButton
+    type="button"
+    class="show-more-btn"
+    [disabled]="dataFlags.isFetching"
+    [loading]="dataFlags.isFetching && dataFlags.isAllowedRequest"
+    (click)="showMore()"
+  >
+    Show more
+  </button>
+}

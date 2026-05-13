@@ -1,0 +1,73 @@
+<div class="contract">
+  <h3 class="pt-16 assets-text-service-h3">Card payins contract</h3>
+
+  <fieldset
+    class="contract__form"
+    [formGroupName]="controlKey()"
+  >
+    <assets-control
+      label="Contract number"
+      tuiTextfieldSize="m"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="contractNumber"
+        formControlName="contractNumber"
+      >
+        Enter contract number
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Start date"
+      tuiTextfieldSize="m"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <ng-form-date-picker
+        data-locator="startDate"
+        formControlName="startDate"
+        [disableFutureDates]="true"
+      >
+        Select a date
+      </ng-form-date-picker>
+    </assets-control>
+
+    <assets-control
+      label="Merchant acquiring location"
+      tuiTextfieldSize="m"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <ng-form-autocomplete
+        data-locator="merchantAcquiringLocation"
+        formControlName="merchantAcquiringLocation"
+        [options]="merchantAcquiringLocation"
+      >
+        Select acquiring location
+      </ng-form-autocomplete>
+    </assets-control>
+
+    <assets-control
+      label="Billing email address"
+      tuiTextfieldSize="m"
+      [class.hide-native-error]="hideFieldError"
+      [messagesMapFn]="billingEmailAddressesMsgMapFn"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <div class="contract__control">
+        <tui-input
+          data-locator="billingEmailAddresses"
+          formControlName="billingEmailAddresses"
+          [maskito]="emailMask"
+        >
+          Enter an email address
+        </tui-input>
+        <span
+          class="assets-text-body-m"
+          [class.error]="hideFieldError"
+        >
+          Enter one or more emails separated by spaces
+        </span>
+      </div>
+    </assets-control>
+  </fieldset>
+</div>

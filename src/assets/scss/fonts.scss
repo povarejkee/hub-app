@@ -1,0 +1,75 @@
+@use 'sass:string';
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+$fonts: (
+  'Poppins-Thin': 100,
+  'Poppins-ExtraLight': 200,
+  'Poppins-Light': 300,
+  'Poppins-Regular': 400,
+  'Poppins-Medium': 500,
+  'Poppins-SemiBold': 600,
+  'Poppins-Bold': 700,
+  'Poppins-ExtraBold': 800,
+  'Poppins-Black': 900,
+);
+
+$font-styles: (
+  'normal': '',
+  'italic': 'Italic',
+);
+
+@each $font, $fw in $fonts {
+  $dash-index: string.index($font, '-');
+  $font-family-name: string.slice($font, 1, $dash-index - 1);
+
+  @each $style, $style-name in $font-styles {
+    @font-face {
+      font-family: $font-family-name;
+      src: url('https://cdn.noda.live/noda-fonts/#{$font-family-name}/#{$font}#{$style-name}.ttf');
+      font-weight: $fw;
+      font-style: string.unquote($style);
+    }
+  }
+}
+
+$font-weight: (300, 400, 500, 600, 700);
+@each $fw in $font-weight {
+  .fw-#{$fw} {
+    font-weight: $fw;
+  }
+}
+
+$font-color: (
+  'description': variables.$disabledFont,
+  'primary': variables.$purpleHeart,
+  'light': variables.$whiteLilac,
+);
+@each $class, $color in $font-color {
+  .font-#{$class} {
+    color: $color;
+  }
+}
+
+$font-size: (10, 12, 14, 16, 18, 20, 24, 25, 32, 64);
+@each $fz in $font-size {
+  .fz-#{$fz} {
+    font-size: #{$fz}px;
+  }
+}
+
+.required-notation {
+  &:before {
+    content: '*';
+    color: rgb(243, 92, 92);
+    font-weight: bold;
+  }
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-error {
+  @include fonts-mixins.font(12px, variables.$ember);
+}

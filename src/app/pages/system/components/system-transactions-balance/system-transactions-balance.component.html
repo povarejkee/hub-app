@@ -1,0 +1,32 @@
+@if (isOpen() && !isOnboarding() && balance$ | async; as balance) {
+  <div
+    class="balance archivo"
+    animate.enter="show-balance-enter"
+    animate.leave="show-balance-leave"
+  >
+    <h4 class="balance__title assets-text-body-l-medium">Income balance</h4>
+    <div class="balance__values">
+      <div>
+        <h6 class="assets-text-body-m">Current week</h6>
+        <p class="amount assets-text-body-m-bold">
+          <span class="integer-part">
+            {{ balance.current.currency | currencySymbol
+            }}{{ balance.current.amount | map: getIntegerPart }}
+          </span>
+          <span class="fractional-part">
+            {{ balance.current.amount | map: getFractionalPart }}
+          </span>
+        </p>
+      </div>
+      <div>
+        <h6 class="assets-text-body-m">Last week</h6>
+        <p class="assets-text-body-m-bold">
+          {{ balance.previous.currency | currencySymbol }}{{ balance.previous.amount }}
+        </p>
+      </div>
+    </div>
+    <div class="balance__postscript assets-text-body-s">
+      <p>*This is an estimate based on the most recent conversion rate</p>
+    </div>
+  </div>
+}

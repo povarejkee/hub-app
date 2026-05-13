@@ -1,0 +1,136 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.section {
+  &__status {
+    &:before {
+      content: '';
+      width: 0;
+      height: 12px;
+      display: block;
+      border-left: 1px dashed variables.$primary-color;
+      margin-left: 8px;
+      margin-bottom: 4px;
+    }
+
+    &.pending {
+      &:before {
+        border-left-color: variables.$paleGray;
+      }
+    }
+
+    &.first {
+      &:before {
+        display: none;
+      }
+    }
+
+    &-icon {
+      display: block;
+      transform: translateX(1px);
+    }
+
+    &-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+
+      .status {
+        &__text {
+          @include fonts-mixins.font(15px, variables.$primary-color, 600);
+          line-height: 140%;
+          letter-spacing: 0.3px;
+          text-transform: capitalize;
+
+          &.pending {
+            color: variables.$paleGray;
+          }
+
+          &.completed {
+            color: variables.$grayElegant;
+          }
+
+          &.failed {
+            color: variables.$error-color;
+          }
+        }
+
+        &__date {
+          @include fonts-mixins.font(10px, variables.$paleGray, 400);
+          line-height: 150%;
+          letter-spacing: 0.1px;
+          margin-bottom: 8px;
+
+          &.currentStep:not(.failed) {
+            color: variables.$primary-color;
+          }
+        }
+      }
+
+      .open {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__steps {
+    border-left: 1px dashed variables.$primary-color;
+    padding-left: 8px;
+    margin-left: 8px;
+    position: relative;
+
+    &.destroyed {
+      height: 0;
+      overflow: hidden;
+    }
+
+    &.failed {
+      border-left-color: variables.$paleGray;
+
+      .step {
+        &__status {
+          color: variables.$error-color;
+        }
+      }
+    }
+
+    &.currentStep:not(.failed, .done) {
+      &.open {
+        margin-bottom: 16px;
+      }
+
+      ng-picture {
+        display: block;
+        position: absolute;
+        bottom: -13px;
+        left: 0;
+        transform: translateX(calc(-50% - 1px));
+      }
+    }
+  }
+
+  &__outside {
+    position: relative;
+    ng-picture {
+      position: absolute;
+      left: 0;
+      bottom: calc(-100% + 2px);
+    }
+  }
+}
+
+.section__steps {
+  transition: all variables.$g-anime;
+  overflow: hidden;
+
+  &.expanded {
+    max-height: 1000px;
+    opacity: 1;
+  }
+
+  &.collapsed {
+    max-height: 0;
+    opacity: 0;
+  }
+}

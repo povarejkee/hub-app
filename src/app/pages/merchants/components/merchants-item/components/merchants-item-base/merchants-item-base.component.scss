@@ -1,0 +1,43 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.main {
+  .table {
+    .status-text {
+      @include fonts-mixins.font(14px, $fw: 400);
+
+      &.disabled {
+        color: variables.$cadetBlue;
+      }
+    }
+
+    ::ng-deep {
+      .actions-btn {
+        display: block;
+
+        &:not(:first-child) {
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+}
+
+@keyframes hide-button {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.hide-button-enter {
+  animation: hide-button reverse variables.$g-anime;
+}
+
+.hide-button-leave {
+  animation: hide-button variables.$g-anime;
+}

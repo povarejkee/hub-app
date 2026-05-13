@@ -1,0 +1,198 @@
+@let isStatusInReview = onboardingValue?.status | equal: enOnboardingStatus.InReview;
+@let isStatusActionNeeded = onboardingValue?.status | equal: enOnboardingStatus.ActionNeeded;
+@let isShowTopNotification = !onboardingData.loading() && !isHideTopNotification();
+
+<section
+  animate.enter="fade-enter"
+  animate.leave="fade-leave"
+  class="final-review__wrapper"
+>
+  @if (isShowTopNotification) {
+    <ng-container *ngTemplateOutlet="notification; context: { $implicit: notificationConfig() }" />
+  }
+
+  @if (data()) {
+    <section class="final-review__content">
+      <section class="final-review__data">
+        @for (section of dataSections; track section.title) {
+          <div class="final-review__data-section">
+            <h2 class="assets-text-service-h2 final-review__section-title">{{ section.title }}</h2>
+            @switch (section.sectionId) {
+              @case ('websites') {
+                <div class="final-review__websites">
+                  @for (website of data()?.websites; track website; let isLastItem = $last) {
+                    <a
+                      data-size="s"
+                      data-underline="solid"
+                      target="_blank"
+                      tuiLink
+                      [attr.href]="website | affix: 'https://' : 'begin'"
+                    >
+                      {{ website }}
+                    </a>
+                    <span>{{ isLastItem | condition: '' : ',&nbsp;' }}</span>
+                  } @empty {
+                    <p>—</p>
+                  }
+                </div>
+              }
+              @case ('formControls') {
+                <div
+                  class="final-review__checkbox-list"
+                  [formGroup]="form"
+                >
+                  @for (control of section.controls; track control) {
+                    <assets-control
+                      class="checkbox-label"
+                      [attr.data-locator]="control.controlName"
+                    >
+                      <div class="final-review__checkbox">
+                        <input
+                          size="s"
+                          tuiCheckbox
+                          type="checkbox"
+                          [formControlName]="control.controlName"
+                          [id]="control.controlName"
+                        />
+                        <label [for]="control.controlName">
+                          <span [innerHTML]="control.controlDescription"></span>
+                        </label>
+                      </div>
+                    </assets-control>
+                  }
+                </div>
+              }
+              @case ('directorsAndBusinessOwners') {
+                <div class="final-review__business-wrapper">
+                  @for (business of data()?.directorsAndBusinessOwners; track business) {
+                    <div class="final-review__business">
+                      <div class="final-review__business-title">
+                        <assets-icon
+                          [icon]="business.type | equal: 'Company' | condition: 'home' : 'profile'"
+                          [size]="20"
+                        />
+                        <span>
+                          {{ business | map: getBusinessName }}
+                        </span>
+                      </div>
+
+                      <ng-final-review-data-table
+                        [data]="business"
+                        [rows]="
+                          business.type
+                            | equal: 'Company'
+                            | condition: companyDetailsRows : individualDetailsRows
+                        "
+                      />
+                    </div>
+                  }
+                </div>
+              }
+              @default {
+                <ng-final-review-data-table
+                  [data]="data()[section.sectionId]"
+                  [rows]="section.tableRows"
+                />
+              }
+            }
+          </div>
+        }
+      </section>
+    </section>
+  }
+
+  @if (!isStatusInReview) {
+    <footer>
+      @if (!onboardingData.loading()) {
+        <ng-container
+          *ngTemplateOutlet="notification; context: { $implicit: notificationConfig() }"
+        />
+      }
+
+      <button
+        appearance="primary"
+        data-locator="Sign application"
+        size="l"
+        tuiButton
+        type="button"
+        class="final-review__submit"
+        [loading]="isSigningApplication()"
+        (click)="signApplication()"
+      >
+        Sign application
+      </button>
+      <span class="subtext">You will be redirected to Juro, our preferred contracting service</span>
+    </footer>
+  }
+</section>
+
+<ng-template
+  #notification
+  let-notification
+>
+  @if (notification) {
+    <tui-notification
+      animate.enter="fade-enter"
+      animate.leave="fade-leave"
+      icon=""
+      class="notification"
+      [appearance]="notification.appearance"
+    >
+      <img
+        height="32"
+        width="32"
+        [alt]="notification.appearance + '-icon'"
+        [src]="'storage/shared/icons/' + notification.icon | url: 'cdn'"
+      />
+      <div class="notification__content">
+        <span class="notification__title">
+          {{ notification.title }}
+        </span>
+        @if (notification.description) {
+          <div class="notification__description">
+            <span>
+              {{ notification.description }}
+            </span>
+            @if (isStatusActionNeeded) {
+              @let hasIncompleteStep = !!firstIncompleteStep();
+
+              <span>
+                Review and
+                @if (hasIncompleteStep) {
+                  <a
+                    appearance="action"
+                    data-underline="solid"
+                    tuiLink
+                    [attr.data-locator]="'Go to incomplete ' + firstIncompleteStep().name + ' Step'"
+                    [routerLink]="
+                      '/onboarding/' + firstIncompleteStep().name | map: getIncompleteStepPath
+                    "
+                  >
+                    correct your details
+                  </a>
+                } @else {
+                  <span>correct your details</span>
+                }
+                <span>, then sign again.</span>
+              </span>
+            }
+          </div>
+        }
+      </div>
+    </tui-notification>
+  }
+</ng-template>
+
+<ng-template #signingError>
+  <p>
+    Something went wrong, please try again or contact our support via
+    <a
+      appearance="action"
+      href="mailto:support@noda.live"
+      tuiLink
+      class="signing-error-link"
+    >
+      support&#64;noda.live
+    </a>
+  </p>
+</ng-template>

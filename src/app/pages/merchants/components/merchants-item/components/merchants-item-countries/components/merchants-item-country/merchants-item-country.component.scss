@@ -1,0 +1,41 @@
+@use 'sass:color';
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.country {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 19px;
+  background-color: variables.$whiteLilac;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background-color variables.$g-anime;
+
+  &:hover {
+    background-color: color.adjust(variables.$whiteLilac, $lightness: -5%);
+  }
+
+  &[data-type='available'] {
+    .country-icon {
+      margin-left: auto;
+    }
+  }
+
+  &[data-type='excluded'] {
+    .country-icon {
+      display: block;
+      order: -1;
+      transform: rotate(-180deg);
+    }
+  }
+
+  &-icon {
+    color: variables.$cadetBlue;
+  }
+
+  &-title {
+    margin-left: 3px;
+    @include fonts-mixins.font(15px);
+  }
+}

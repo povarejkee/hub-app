@@ -1,0 +1,17 @@
+<!-- <i [ngClass]="getIconClass()">
+<ng-content />
+</i> -->
+@switch (mode) {
+  @case ('material') {
+    <i
+      [ngClass]="getMaterialIconClass()"
+      >
+      {{ icon }}
+    </i>
+  }
+  @case ('social-cdn') {
+    <span
+      [ngClass]="getSocialMediaIconClass(icon)"
+    ></span>
+  }
+}

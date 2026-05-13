@@ -1,0 +1,55 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.c2b-start {
+  .header {
+    &:not(span.help-icon) {
+      @include fonts-mixins.font(20px, $fw: 700);
+    }
+
+    .help-icon {
+      @include fonts-mixins.tooltip-icon;
+    }
+  }
+
+  .form-controls {
+    margin-top: 30px;
+
+    ::ng-deep {
+      [data-radio-button-box] {
+        background-color: white;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        box-shadow: 0px 0px 20px rgba(41, 48, 77, 0.04);
+        transition: border-color variables.$g-anime;
+
+        [data-radio-button] {
+          padding: 26px;
+        }
+
+        &.checked-radio-option {
+          border-color: variables.$purpleHeart;
+        }
+      }
+    }
+
+    .radio-control {
+      &-option-content {
+        padding: 0px 54px;
+        border-top: 1px solid variables.$solitude;
+        overflow: hidden;
+
+        &-description {
+          margin-top: 15px;
+          @include fonts-mixins.font();
+        }
+
+        &-action-btn {
+          display: block;
+          margin-top: 17px;
+          margin-bottom: 28px;
+        }
+      }
+    }
+  }
+}

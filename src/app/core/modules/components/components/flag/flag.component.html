@@ -1,0 +1,9 @@
+<div class="flag" [attr.data-type]="type" [attr.data-size]="size">
+  @if (country) {
+    <img
+      class="flag-picture"
+      alt="flag"
+      [src]="country | url: 'country-flag'"
+      />
+  }
+</div>

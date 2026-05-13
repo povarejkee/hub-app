@@ -1,0 +1,75 @@
+<fieldset
+  class="form-group__controls"
+  [formGroupName]="controlKey()"
+>
+  <assets-control
+    data-locator="Full name"
+    label="Full name"
+    tuiTextfieldSize="m"
+    class="form-group__control"
+    [tuiTextfieldLabelOutside]="true"
+  >
+    <tui-input formControlName="fullName">Full name</tui-input>
+  </assets-control>
+  <assets-control
+    label="Citizenship"
+    class="form-group__control"
+    tuiTextfieldSize="m"
+    [tuiTextfieldLabelOutside]="true"
+  >
+    <ng-form-autocomplete-country
+      data-locator="Citizenship"
+      formControlName="citizenshipCountry"
+      [countries]="countriesSignal()"
+    >
+      Select from the list
+    </ng-form-autocomplete-country>
+  </assets-control>
+  <assets-control
+    data-locator="Date of birth"
+    label="Date of birth"
+    tuiTextfieldSize="m"
+    class="form-group__control"
+    [tuiTextfieldLabelOutside]="true"
+  >
+    <tui-input-date
+      formControlName="dateOfBirth"
+      [max]="maxDate"
+    >
+      DD-MM-YYYY
+    </tui-input-date>
+  </assets-control>
+  <assets-control
+    label="Full residential address"
+    tuiTextfieldSize="m"
+    class="form-group__control"
+    [attr.data-locator]="'Full residential address'"
+    [tuiTextfieldLabelOutside]="true"
+  >
+    <tui-input formControlName="fullResidentialAddress">
+      Street, house number, unit number, city, postal code, country
+    </tui-input>
+  </assets-control>
+  <assets-control
+    class="form-group__control checkbox-label"
+    [attr.data-locator]="'Politically exposed person (PEP) or related to a PEP'"
+  >
+    <div class="form-group__checkbox">
+      <input
+        id="politicallyExposedPerson"
+        formControlName="isPoliticallyExposedPerson"
+        tuiCheckbox
+        type="checkbox"
+      />
+      <label for="politicallyExposedPerson">
+        Politically exposed person (PEP) or related to a PEP
+        <assets-icon
+          icon="info"
+          tuiHint="A Politically exposed person (PEP) is an individual who is or has been entrusted with prominent public functions, such as a government official or a senior executive of a state-owned enterprise, or whose immediate family members and/or close associates have been entrusted with such functions."
+          tuiHintDirection="top-left"
+          [size]="16"
+        />
+      </label>
+    </div>
+  </assets-control>
+</fieldset>

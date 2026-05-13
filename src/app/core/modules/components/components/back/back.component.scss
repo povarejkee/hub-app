@@ -1,0 +1,27 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.ndb-back-button {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  &.disabled {
+    color: variables.$cadetBlue;
+    pointer-events: none;
+    cursor: default;
+
+    .ndb-back-button-text,
+    .ndb-back-button-icon {
+      color: variables.$cadetBlue;
+    }
+  }
+
+  &-text {
+    @include fonts-mixins.font(14px, variables.$purpleHeart, 700);
+  }
+
+  &-icon {
+    color: variables.$purpleHeart;
+  }
+}

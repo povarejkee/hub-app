@@ -1,0 +1,9 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'variables';
+@use './assets/scss/index';
+
+html[data-tui-theme] body {
+  background-color: var(--assets-color-bg-main-inverse) !important;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}

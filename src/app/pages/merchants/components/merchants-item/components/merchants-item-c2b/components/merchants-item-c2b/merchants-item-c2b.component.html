@@ -1,0 +1,31 @@
+<div
+  *ngLoader="settings$ | async as settings"
+  #ngDeactivateRef
+  class="c2b"
+  [class.c2b-loaded]="viewState.step | boolean"
+  [ngDeactivate]="isDisabledDeactivate"
+>
+  @switch (viewState.step) {
+    @case ('start') {
+      <ng-merchants-item-c2b-start
+        animate.enter="show-step-enter"
+        [settings]="settings"
+        (enter)="changeStep('form')"
+      />
+    }
+    @case ('form') {
+      <ng-merchants-item-c2b-form
+        [settings]="settings"
+        (back)="changeStep('settings')"
+      />
+    }
+    @case ('settings') {
+      <ng-merchants-item-c2b-settings
+        animate.enter="show-step-enter"
+        [settings]="settings"
+        (edit)="changeStep('form')"
+      />
+      <ng-merchants-item-c2b-bank-statement [settings]="settings" />
+    }
+  }
+</div>

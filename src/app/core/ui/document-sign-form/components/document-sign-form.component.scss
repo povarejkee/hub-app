@@ -1,0 +1,47 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.form {
+  &--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &__description {
+    @include fonts-mixins.font(12px, var(--assets-base-07));
+
+    margin-bottom: 8px;
+    line-height: 20px;
+    letter-spacing: 0.12px;
+  }
+
+  &__title {
+    @include fonts-mixins.font(15px, #171b2c, 600);
+
+    margin-bottom: 8px;
+    line-height: 140%;
+  }
+
+  &__steps {
+    list-style: decimal;
+    position: relative;
+    left: 17px;
+
+    li {
+      &:first-child {
+        a {
+          cursor: pointer;
+          color: variables.$purpleHeart;
+        }
+      }
+    }
+  }
+
+  &__extra-step {
+    margin-top: 24px;
+  }
+
+  &__file {
+    display: inline-block;
+  }
+}

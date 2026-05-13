@@ -1,0 +1,19 @@
+@use 'media.mixins' as media-mixins;
+
+.table {
+  margin: 16px 0;
+
+  @include media-mixins.xl-min {
+    --padding-left: 64px;
+  }
+  @include media-mixins.lg-xl {
+    --padding-left: 48px;
+  }
+  @include media-mixins.lg {
+    --padding-left: 32px;
+  }
+}
+
+.juro-button {
+  width: 100%;
+}

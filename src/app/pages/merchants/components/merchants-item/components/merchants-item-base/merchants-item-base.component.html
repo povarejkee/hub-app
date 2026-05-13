@@ -1,0 +1,131 @@
+<div class="main">
+  <ng-table
+    #tableRef
+    mode="transparent"
+    class="table"
+    [columns]="columns"
+    [emptyMessage]="emptyMessage"
+    [rowsRequest]="documents$"
+  >
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.columnDef); context: { row: row, column: column }"
+      />
+    </ng-template>
+
+    <ng-template
+      #TableDetailsTemplate
+      let-row="row"
+    >
+      @if (isShowNoteMessage(row)) {
+        <div
+          animate.enter="fade-expand-enter"
+          animate.leave="fade-expand-leave"
+          class="reason"
+        >
+          @if (row.document.rejectReason | boolean) {
+            <span class="reason-title">Reason:</span>
+          }
+          <span class="reason-value">
+            {{ getNoteMessage(row) }}
+          </span>
+        </div>
+      }
+    </ng-template>
+  </ng-table>
+</div>
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span class="row-cell-text">
+    {{ column.cell(row.document) | defaultValue: '-' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span class="font-description">
+    {{ row.document.status | enum: 'document-status' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #fileCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <ng-upload-file
+    [disableForRoles]="'Sale'"
+    [payloadData]="row.document"
+    [remove]="isEnabledRemoveFile(row)"
+    [upload]="isEnabledUploadFile(row)"
+    [url]="row.document.url"
+    (changeFile)="changeFile($event)"
+  />
+</ng-template>
+
+<ng-template
+  #actionsCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <ng-container *showForRoles="'Administrator'">
+    @switch (row.type) {
+      @case ('merchant') {
+        <div class="actions full-width">
+          @if (isShowDeclineBtn(row.document)) {
+            <ng-button
+              animate.enter="hide-button-enter"
+              animate.leave="hide-button-leave"
+              appearance="stroke"
+              size="small"
+              text="Decline"
+              class="actions-btn"
+              [disabled]="acceptLoading()"
+              [fullWidth]="true"
+              [loading]="declineLoading()"
+              (action)="toggleDeclineModal(formType)"
+            />
+          }
+          <!-- *ngIf="isShowEditBtn(row.document)" -->
+          <ng-button
+            animate.enter="hide-button-enter"
+            animate.leave="hide-button-leave"
+            appearance="stroke"
+            size="small"
+            text="Edit"
+            class="actions-btn"
+            [fullWidth]="true"
+            [loading]="editLoading()"
+            (action)="toggleEditModal(formType)"
+          />
+        </div>
+      }
+      @case ('admin') {
+        @if (isShowAcceptBtn(row.document)) {
+          <ng-button
+            animate.enter="hide-button-enter"
+            animate.leave="hide-button-leave"
+            size="small"
+            text="Accept & Send"
+            class="full-width"
+            [disabled]="isDisabledAccept()"
+            [fullWidth]="true"
+            [loading]="acceptLoading()"
+            (action)="send()"
+          />
+        }
+      }
+    }
+  </ng-container>
+</ng-template>

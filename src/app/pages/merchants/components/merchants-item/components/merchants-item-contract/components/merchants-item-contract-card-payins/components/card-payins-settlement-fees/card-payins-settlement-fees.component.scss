@@ -1,0 +1,31 @@
+.settlement-fees {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__title {
+    margin-bottom: 8px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__thresholds {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__btn {
+    width: fit-content;
+    margin-top: 8px;
+  }
+}
+
+.hidden-control {
+  height: 0;
+  pointer-events: none;
+}

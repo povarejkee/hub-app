@@ -1,0 +1,60 @@
+<div #controlBoxRef>
+  <div
+    class="form-control"
+    data-type="panel"
+    cdkOverlayOrigin
+    #cdkOverlayOriginRef="cdkOverlayOrigin"
+    [class.opened]="isShowPanel"
+    [class.disabled-events]="isDisabled"
+    [class.disabled]="disabled"
+    (click)="togglePanel()"
+  >
+    <div
+      class="header"
+      [attr.data-mode]="mode"
+      [class.opened]="isShowPanel"
+      [class.inactive]="value | notDefined"
+    >
+      @if (customTemplate) {
+        <ng-container
+          *ngTemplateOutlet="
+          customTemplate;
+          context: { $implicit: getOption(value) }
+        "
+        ></ng-container>
+      } @else {
+        <span class="value">{{ getValue() | symbollimit : 14 }}</span>
+      }
+      @if (loading) {
+        <ng-spinner [diameter]="20"></ng-spinner>
+      }
+      <span class="material-icons expand-icon">arrow_drop_down</span>
+    </div>
+  </div>
+
+  <ng-template
+    #cdkConnectedOverlayRef
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="cdkOverlayOriginRef"
+    [cdkConnectedOverlayOpen]="isShowPanel"
+  >
+    <ul class="options" [style.width.px]="controlBoxRef.offsetWidth">
+      @for (option of options; track trackByFn($index, option)) {
+        <li
+          class="option"
+          [class.disabled-events]="disabled"
+          [class.active]="option[bindValue] === value"
+          (click)="setValue(option[bindValue])"
+        >
+          @if (customTemplate) {
+            <ng-container
+              *ngTemplateOutlet="customTemplate; context: { $implicit: option }"
+            ></ng-container>
+          } @else {
+            <span class="option-title fz-14">{{ option[bindTitle] }}</span>
+          }
+        </li>
+      }
+    </ul>
+  </ng-template>
+</div>

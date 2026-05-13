@@ -1,0 +1,19 @@
+<div class="timeline">
+  <h6 class="timeline__title">Timeline</h6>
+  <div class="timeline__subtitle">All time is in UTC timezone</div>
+
+  <div class="timeline__container">
+    @if (trackingStatuses$ | async; as trackingStatuses) {
+      @for (
+        statusData of trackingStatuses.statusChanges;
+        track statusData.status;
+      ) {
+        <ng-timeline-section
+          [first]="$first"
+          [statusData]="statusData"
+          [transactionStatus]="trackingStatuses.transactionStatus"
+        />
+      }
+    }
+  </div>
+</div>

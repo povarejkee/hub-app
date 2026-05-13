@@ -1,0 +1,56 @@
+<div
+  data-locator="contract-payouts"
+  class="form-item"
+>
+  <h2 class="header">Payouts Contract</h2>
+  <form [formGroup]="form">
+    <div class="input-controls">
+      <ng-form-input
+        formControlName="contractNumber"
+        label="Contract number"
+        class="input-controls-item"
+        [errorStrategy]="errorStrategy()"
+        [required]="true"
+      />
+
+      <ng-form-select
+        formControlName="integrationType"
+        label="Integration type"
+        class="form-control"
+        [errorStrategy]="errorStrategy()"
+        [loading]="integrationOptionsCache.loading()"
+        [options]="integrationOptionsCache.value()"
+        [required]="true"
+      />
+
+      <ng-form-date-time-picker
+        formControlName="startDate"
+        label="Start date"
+        class="input-controls-item"
+        [errorStrategy]="errorStrategy()"
+        [required]="true"
+      />
+
+      <ng-form-input
+        formControlName="billingEmailAddresses"
+        label="Billing email address"
+        [errorStrategy]="errorStrategy()"
+        [required]="true"
+      />
+    </div>
+
+    <ng-merchants-item-contract-fees
+      #feesRef
+      title="Payouts Fees"
+      [errorStrategy]="errorStrategy()"
+      [fees]="fees"
+    />
+
+    <div class="textarea-control">
+      <ng-form-textarea
+        formControlName="comment"
+        label="Comments"
+      />
+    </div>
+  </form>
+</div>

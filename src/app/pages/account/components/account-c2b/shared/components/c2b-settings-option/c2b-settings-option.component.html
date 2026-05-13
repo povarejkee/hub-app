@@ -1,0 +1,9 @@
+<div class="c2b-settings-option">
+  <span class="c2b-settings-option-label">{{ option.params.title }}</span>
+  <span
+    class="c2b-settings-option-value"
+    [attr.data-status-color]="option.params.status | defaultValue : 'main'"
+  >
+    {{ option.params.value | formatValue : formatType | defaultValue : defaultValue }}
+  </span>
+</div>

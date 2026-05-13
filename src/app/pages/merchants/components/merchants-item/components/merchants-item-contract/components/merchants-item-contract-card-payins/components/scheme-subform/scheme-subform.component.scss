@@ -1,0 +1,34 @@
+.scheme {
+  position: relative;
+  padding: 16px;
+  border: 1px solid var(--assets-color-border-default);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__action {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  }
+
+  &__chips {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__group {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-chips-control ::ng-deep .assets-form-messages {
+    margin-top: 8px;
+  }
+
+  &__description {
+    color: var(--assets-color-text-neutral-secondary);
+  }
+}

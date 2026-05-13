@@ -1,0 +1,160 @@
+<div class="settlement-settings">
+  <h3 class="pt-16 assets-text-service-h3">Settlement settings</h3>
+
+  <fieldset
+    class="settlement-settings__form"
+    [formGroupName]="controlKey()"
+  >
+    @let maskWithDefaultValue = '0' | map: maskWithDefault : numberMask;
+
+    <assets-control
+      label="Settlement frequency"
+      tuiTextfieldSize="m"
+      class="settlement-settings__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <ng-form-autocomplete
+        data-locator="frequency"
+        formControlName="frequency"
+        [options]="frequencies"
+      >
+        Select frequency
+      </ng-form-autocomplete>
+    </assets-control>
+
+    @let disabledSettlementDays = parentFormGroup.disabled || (frequencyValue() | notDefined);
+    @switch (frequencyValue()) {
+      @case ('Daily') {
+        <assets-control
+          label="Settlement days"
+          tuiTextfieldSize="m"
+          class="settlement-settings__control"
+          [disabled]="disabledSettlementDays"
+          [tuiTextfieldLabelOutside]="true"
+        >
+          <ng-form-multiple-select
+            data-locator="settlementDays"
+            formControlName="settlementDays"
+            [options]="days"
+          >
+            Select days
+          </ng-form-multiple-select>
+        </assets-control>
+      }
+
+      @default {
+        <assets-control
+          label="Settlement days"
+          tuiTextfieldSize="m"
+          class="settlement-settings__control"
+          [disabled]="disabledSettlementDays"
+          [tuiTextfieldLabelOutside]="true"
+        >
+          <ng-form-autocomplete
+            data-locator="settlementDays"
+            formControlName="settlementDays"
+            trackKey="0"
+            [options]="singleSelectSpecialDays"
+          >
+            Select days
+          </ng-form-autocomplete>
+        </assets-control>
+      }
+    }
+
+    <assets-control
+      label="Settlement delay days"
+      tuiTextfieldSize="m"
+      class="settlement-settings__control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <ng-form-autocomplete
+        data-locator="settlementDelayDays"
+        formControlName="settlementDelayDays"
+        [customTemplate]="delayDaysHint"
+        [mask]="'1' | map: maskWithDefault : settlementDelayDaysMask"
+        [options]="delayDays"
+      >
+        Delay Days
+      </ng-form-autocomplete>
+    </assets-control>
+
+    <assets-control
+      label="Settlement percentage fee"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="percentIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="settlementPercentageFee"
+        formControlName="settlementPercentageFee"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Settlement fixed fee"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="settlementFixedFee"
+        formControlName="settlementFixedFee"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <assets-control
+      label="Minimal settlement amount"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="minimalSettlementAmount"
+        formControlName="minimalSettlementAmount"
+        [maskito]="maskWithDefaultValue"
+        [tuiUnmaskHandler]="unmask"
+      >
+        0
+      </tui-input>
+    </assets-control>
+
+    <ng-settlement-currencies
+      controlKey="settlementCurrencies"
+      class="settlement-currencies"
+      [asyncValidation]="asyncValidation()"
+      (ready)="ready.emit()"
+    />
+  </fieldset>
+</div>
+
+<ng-template #currencyIcon>
+  <assets-icon
+    class="assets-control-status-icon"
+    [icon]="primaryCurrency | currencyIcon"
+  />
+</ng-template>
+
+<ng-template #percentIcon>
+  <assets-icon
+    icon="percent"
+    class="assets-control-status-icon"
+  />
+</ng-template>
+
+<ng-template #delayDaysHint>
+  <tui-icon
+    icon="@tui.info"
+    size="m"
+    tuiHintDirection="top-left"
+    [tuiTooltip]="settlementDelayDaysHint"
+  />
+</ng-template>

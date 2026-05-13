@@ -1,0 +1,83 @@
+<div
+  #controlBoxRef
+  class="control-box"
+  [attr.data-search]="id"
+>
+  <mat-form-field
+    #cdkOverlayOriginRef="cdkOverlayOrigin"
+    cdkOverlayOrigin
+    class="form-control form-autocomplete"
+    [appearance]="appearance"
+    [attr.data-mode]="mode"
+    [attr.data-strategy]="errorStrategy"
+    [class.disabled]="disabled || readonly"
+    [class.errors]="errors?.length | boolean"
+    [class.invalid-control]="errorMatcher.isErrorState()"
+  >
+    <mat-label>{{ label }}</mat-label>
+
+    <div class="input-wrapper">
+      <input
+        #inputRef
+        matInput
+        class="input"
+        [attr.data-locator]="locator || formControlName"
+        [class.input-with-spinner]="loading"
+        [disabled]="disabled || readonly"
+        [errorStateMatcher]="errorMatcher"
+        [ngModel]="value | encrypt: encrypt"
+        [readonly]="readonly"
+        [required]="required"
+        (focus)="focus()"
+        (ngModelChange)="setValue($event)"
+      />
+
+      @if (loading) {
+        <ng-spinner [diameter]="20"></ng-spinner>
+      }
+    </div>
+
+    @for (errorMessage of getErrorsMessages(); track $index) {
+      <mat-error
+        animate.enter="height-zero-to-auto-enter"
+        animate.leave="height-zero-to-auto-leave"
+        class="block"
+      >
+        {{ errorMessage }}
+      </mat-error>
+    }
+  </mat-form-field>
+</div>
+
+<ng-template
+  #cdkConnectedOverlayRef
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOpen]="isShowOptions"
+  [cdkConnectedOverlayOrigin]="cdkOverlayOriginRef"
+>
+  <ul
+    animate.enter="options-enter"
+    animate.leave="options-leave"
+    class="form-autocomplete-options"
+    [style.width.px]="controlBoxRef.offsetWidth"
+  >
+    @for (option of options$ | async | filter: 'title' : inputRef.value; track option.id) {
+      <li
+        class="form-autocomplete-options-item"
+        [value]="option.title"
+        (click)="selectOption(option)"
+      >
+        <ng-container
+          *ngTemplateOutlet="$optionTpl || defaultOptionTpl; context: { $implicit: option }"
+        ></ng-container>
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<ng-template
+  #defaultOptionTpl
+  let-option
+>
+  {{ option.title }}
+</ng-template>

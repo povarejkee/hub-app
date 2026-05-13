@@ -1,0 +1,108 @@
+<form
+  animate.enter="slide-down-fade-enter"
+  animate.leave="slide-down-fade-leave"
+  class="form"
+  [formGroup]="form"
+>
+  <section class="part">
+    <h1 class="header">Turnover and requirement</h1>
+
+    <p class="description">
+      It ensures that only users with minimal payment history can use Trusted Payments. It increases
+      overall transaction security
+    </p>
+
+    <div class="fields">
+      <ng-form-select
+        formControlName="period"
+        label="Turnover period"
+        [options]="selectOptions"
+        [required]="true"
+      />
+      <ng-form-input-number
+        formControlName="turnoverThreshold"
+        label="Turnover Requirement"
+        locator="turnover-threshold"
+        [currency]="accountCurrency()"
+        [maxlength]="getLimit('MAX_INPUT_LENGTH')"
+        [required]="true"
+      />
+    </div>
+  </section>
+
+  <section class="part">
+    <h1 class="header">Per user limit</h1>
+
+    <p class="description">
+      User limits based on a percentage of
+      <span>{{ turnoverText }} turnover</span>
+      and establish maximum limits for a user
+    </p>
+
+    <div class="fields">
+      <ng-form-input-number
+        formControlName="turnover"
+        label="Percentage of turnover"
+        locator="turnover"
+        [maxlength]="getLimit('MAX_INPUT_LENGTH')"
+        [required]="true"
+      >
+        <ng-icon
+          icon="percent"
+          ngProjectAs="suffixes"
+          class="percent-icon"
+        />
+      </ng-form-input-number>
+      <ng-form-input-number
+        formControlName="limitPerUser"
+        label="Limit per user"
+        locator="limit-per-user"
+        [currency]="accountCurrency()"
+        [maxlength]="getLimit('MAX_INPUT_LENGTH')"
+        [required]="true"
+      />
+    </div>
+  </section>
+
+  <section class="part">
+    <h1 class="header">Total limit</h1>
+
+    <p class="description">
+      Maximum amount for the
+      <span>aggregate funds of all users</span>
+      . All funds processed through Trusted Payment cannot exceed this limit
+    </p>
+
+    <div class="fields">
+      <ng-form-input-number
+        formControlName="totalLimit"
+        label="Total limit"
+        locator="total-limit"
+        [currency]="accountCurrency()"
+        [maxlength]="getLimit('MAX_INPUT_LENGTH')"
+        [required]="true"
+      />
+    </div>
+  </section>
+
+  <div class="actions">
+    <button
+      mat-button
+      class="button stroke action-button"
+      [disabled]="disabledReset"
+      (click)="reset()"
+    >
+      Reset
+    </button>
+
+    <ng-button
+      size="small"
+      text="Save"
+      class="action-button"
+      [disabled]="disabledSubmit"
+      [fullWidth]="true"
+      [loading]="dataFlags.isSavingForm"
+      (action)="save()"
+    />
+  </div>
+</form>

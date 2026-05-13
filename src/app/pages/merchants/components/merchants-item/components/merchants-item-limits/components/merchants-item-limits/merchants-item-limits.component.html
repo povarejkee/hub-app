@@ -1,0 +1,46 @@
+<div
+  class="limits-form"
+  *ngLoader="form | boolean"
+  #ngDeactivateRef
+  [ngDeactivate]="isDisabledDeactivate"
+>
+  <h3 class="header">Limits per merchant</h3>
+  <form class="form" [formGroup]="form">
+    <div class="form-controls">
+      <ng-form-input-number
+        class="form-controls-item"
+        formControlName="averageTransaction"
+        label="Average transaction"
+        [min]="'DEFAULT_MIN' | enum : 'merchant-limits'"
+        [maxlength]="'DEFAULT_MAX_LEGNTH' | enum : 'merchant-limits'"
+        [required]="true"
+      ></ng-form-input-number>
+      <ng-form-input-number
+        class="form-controls-item"
+        formControlName="turnover"
+        label="Turnover"
+        [min]="'DEFAULT_MIN' | enum : 'merchant-limits'"
+        [maxlength]="'DEFAULT_MAX_LEGNTH' | enum : 'merchant-limits'"
+        [required]="true"
+      ></ng-form-input-number>
+    </div>
+    <div class="form-actions">
+      <ng-button
+        class="submit-btn form-actions-btn"
+        text="Reset"
+        size="small"
+        appearance="stroke"
+        [disabled]="form.pristine || dataFlags.isSavedLimits"
+        (action)="reset()"
+      ></ng-button>
+      <ng-button
+        class="submit-btn form-actions-btn"
+        text="Save"
+        size="small"
+        [disabled]="disabled"
+        [loading]="dataFlags.isSavedLimits"
+        (action)="save()"
+      ></ng-button>
+    </div>
+  </form>
+</div>

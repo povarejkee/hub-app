@@ -1,0 +1,18 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.c2b-start {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 4px;
+  background-color: white;
+
+  &-header {
+    @include fonts-mixins.font(15px, $fw: 600);
+  }
+
+  &-action-btn {
+  }
+}

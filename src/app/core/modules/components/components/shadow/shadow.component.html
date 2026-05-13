@@ -1,0 +1,16 @@
+<div
+  animate.enter="fade-enter"
+  animate.leave="fade-leave"
+  ngSelector="body"
+  class="shadow"
+  [ngSelectorStyles]="{ overflow: 'hidden' }"
+>
+  <div
+    data-close-element
+    class="shadow-content"
+    [class.center]="contentCenter"
+    (mousedown)="close($event)"
+  >
+    <ng-content />
+  </div>
+</div>

@@ -1,0 +1,34 @@
+@use 'fonts.mixins' as fonts-mixins;
+
+:host {
+  display: block;
+  margin-bottom: 24px;
+}
+
+.header-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header {
+  @include fonts-mixins.font-bold-title(18px);
+}
+
+.tooltip,
+.reject-reason {
+  @include fonts-mixins.font(15px, var(--assets-base-09));
+}
+
+.tooltip {
+  margin-top: 8px;
+}
+
+.reject-reason {
+  margin-top: 16px;
+}
+
+.note {
+  @include fonts-mixins.font(15px);
+  margin-top: 24px;
+}

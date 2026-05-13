@@ -1,0 +1,23 @@
+<assets-control
+  [errorsFormControlStrategy]="overrideErrorsStrategyFn && overrideErrorsStrategyFn()"
+  [label]="label()"
+>
+  <tui-textfield
+    [tuiTextfieldCleaner]="false"
+    [tuiTextfieldSize]="tuiTextfieldSize()"
+  >
+    <input
+      #input
+      tuiDropdownLimitWidth="auto"
+      tuiInputPhoneInternational
+      [assetsFormPlaceholder]="fullPlaceholder ? fullPlaceholder() : ''"
+      [attr.data-locator]="locator()"
+      [countries]="filteredPhoneCountryCodes() | defaultValue: [] | tuiSortCountries | async"
+      [countryIsoCode]="countryCodeControl().value"
+      [countrySearch]="true"
+      [formControl]="phoneNumberControl()"
+      (countryIsoCodeChange)="onCountryIsoCodeChange($event)"
+      (paste)="onPaste($event)"
+    />
+  </tui-textfield>
+</assets-control>

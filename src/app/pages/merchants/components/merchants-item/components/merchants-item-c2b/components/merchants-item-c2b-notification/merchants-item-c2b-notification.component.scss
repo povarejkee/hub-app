@@ -1,0 +1,23 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.c2b-notification {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: white;
+  padding: 18px;
+  border-radius: 4px;
+
+  &-date {
+    @include fonts-mixins.font(15px, variables.$aura);
+  }
+
+  &-title {
+    @include fonts-mixins.font(15px, $fw: 600);
+  }
+
+  &-description {
+    @include fonts-mixins.font(12px);
+  }
+}

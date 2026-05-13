@@ -1,0 +1,36 @@
+<section class="onboarding page">
+  <div class="stepper">
+    <p class="onboarding__description">
+      Complete your application details and sign the service agreement
+    </p>
+    <tui-stepper
+      ngActiveStepSync
+      tuiConnected
+      [activeItemIndex]="activeItemIndex"
+      [stepRoutes]="stepperTabUrls"
+      [steps]="steps()"
+      [(activeTabIndex)]="activeItemIndex"
+    >
+      @for (step of steps(); track step.name) {
+        <button
+          tuiStep
+          class="stepper__step"
+          [disabled]="step.disabled"
+          [stepState]="step | map: getStepStatus"
+        >
+          <button
+            class="stepper__button"
+            [attr.data-locator]="step.name + 'Step'"
+            [disabled]="step.disabled"
+            (click)="onStepClick($event, $index)"
+          ></button>
+          {{ step.name | map: getStepName }}
+        </button>
+      }
+    </tui-stepper>
+  </div>
+
+  <div class="content">
+    <router-outlet />
+  </div>
+</section>

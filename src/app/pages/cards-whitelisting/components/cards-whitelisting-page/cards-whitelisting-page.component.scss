@@ -1,0 +1,45 @@
+@use 'variables.scss';
+
+.actions {
+  display: flex;
+  gap: 15px;
+}
+
+.header-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  min-width: unset;
+  border: 2px solid variables.$purpleHeart;
+  padding: 7px 7px;
+  transition: all 0.3s;
+
+  ng-icon {
+    font-size: 24px;
+  }
+
+  &:not([disabled='true']) {
+    cursor: pointer;
+
+    &:hover {
+      background-color: variables.$purpleHeart;
+
+      ng-icon {
+        color: variables.$white;
+      }
+    }
+
+    ng-icon {
+      color: variables.$purpleHeart;
+    }
+  }
+
+  &[disabled='true'] {
+    border-color: variables.$disabledFont;
+  }
+}
+
+.cell {
+  white-space: initial;
+}

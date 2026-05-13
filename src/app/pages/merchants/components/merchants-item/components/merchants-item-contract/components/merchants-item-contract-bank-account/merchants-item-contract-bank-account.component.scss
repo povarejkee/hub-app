@@ -1,0 +1,26 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.form {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  width: 100%;
+  align-self: center;
+
+  &-control {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 972px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.header {
+  @include fonts-mixins.font($fz: 15px, $color: variables.$sambucus, $fw: 600);
+
+  line-height: 140%;
+  letter-spacing: 0.3px;
+}

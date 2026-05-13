@@ -1,0 +1,14 @@
+@if (url) {
+  <a
+    download
+    class="download-icon"
+    matTooltip="Upload"
+    [href]="url"
+    [class.disabled]="disabled"
+    >
+    <span class="material-icons">cloud_upload</span>
+  </a>
+} @else {
+  <p class="empty">No file</p>
+}
+

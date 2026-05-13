@@ -1,0 +1,46 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+@use 'decoration';
+@use 'mixins';
+@use 'media.mixins' as media-mixins;
+
+.integration-container {
+  overflow: auto;
+
+  @include media-mixins.xxl-min {
+    padding: variables.$padding-inputs 64px 40px;
+  }
+  @include media-mixins.lg-xxl {
+    padding: variables.$padding-inputs 48px 40px;
+  }
+  @include media-mixins.lg {
+    padding: variables.$padding-inputs 32px 40px;
+  }
+}
+
+.integration {
+  min-width: min-content;
+
+  &__header,
+  &__title-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  &__header {
+    margin: variables.$padding-inputs 0 32px;
+    justify-content: space-between;
+  }
+
+  &__title-wrapper {
+    gap: 12px;
+  }
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}

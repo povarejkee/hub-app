@@ -1,0 +1,135 @@
+<div
+  role="button"
+  tabindex="-1"
+  class="wrapper"
+>
+  <ng-table
+    #tableRef
+    emptyMessage=""
+    headerTitle="Payment links"
+    mode="filtered"
+    [clickableRow]="true"
+    [columns]="columns"
+    [fixedLayout]="true"
+    [rowsRequest]="links$"
+    (rowClick)="onRowClick($event)"
+  >
+    <p
+      ngProjectAs="description"
+      class="description assets-text-body-l"
+    >
+      <button
+        data-locator="generate-test-card-link"
+        data-underline="solid"
+        tuiLink
+        [pseudo]="true"
+        (click)="generateTestCardLink()"
+      >
+        Generate a test card link
+      </button>
+      to preview the payment page or
+      <a
+        data-locator="get-test-card-data"
+        data-underline="solid"
+        href="https://docs.noda.live/docs/generate-a-test-card-link#/"
+        target="_blank"
+        tuiLink
+      >
+        use test card data
+      </a>
+      to complete a&nbsp;payment with demo credentials.
+    </p>
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.columnDef); context: { row: row, column: column }"
+      />
+    </ng-template>
+
+    <ng-button
+      icon="add"
+      iconType="outlined"
+      ngProjectAs="after-actions"
+      size="small"
+      text="Create link & Qr code"
+      [disabled]="false"
+      (action)="openPanel()('create')"
+    />
+  </ng-table>
+</div>
+
+<!-- CELL TEMPLATES -->
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span data-cell-content>
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>
+
+<ng-template
+  #nameCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span
+    data-cell-content
+    class="link link-as-text"
+  >
+    {{ column.cell(row) }}
+  </span>
+</ng-template>
+
+<ng-template
+  #merchantCellTpl
+  let-column="column"
+  let-row="row"
+>
+  @let merchantData = column.cell(row);
+
+  <div class="merchant-cell">
+    <span class="merchant-cell__name assets-text-body-l">
+      {{ merchantData.merchantName }}
+    </span>
+    <span class="merchant-cell__id assets-text-body-s">
+      {{ merchantData.merchantId }}
+    </span>
+  </div>
+</ng-template>
+
+<ng-template
+  #linkCellTpl
+  let-column="column"
+  let-row="row"
+>
+  @if (row.isActive) {
+    <button
+      appearance="grey"
+      data-underline="dashed"
+      tuiLink
+      [pseudo]="true"
+    >
+      {{ column.cell(row) }}
+    </button>
+    <ng-copy-button [content]="column.cell(row)" />
+  } @else {
+    <span class="inactive">Inactive</span>
+  }
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <assets-badge
+    type="status"
+    [appearance]="row.paymentStatus | map: getBadgeAppearance"
+    [value]="row.paymentStatus"
+  />
+</ng-template>

@@ -1,0 +1,9 @@
+<div class="form">
+  @for (key of includeKeys; track key) {
+    <ng-form-input
+      [readonly]="true"
+      [ngModel]="getFieldValue(key)"
+      [label]="getFieldLabel(key)"
+    ></ng-form-input>
+  }
+</div>

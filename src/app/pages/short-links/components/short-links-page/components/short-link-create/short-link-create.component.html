@@ -1,0 +1,137 @@
+<div class="new-short-link">
+  <p class="new-short-link__hint assets-text-body-l">
+    Fill in the details below to generate a new payment link and QR code.
+  </p>
+
+  <form
+    *ngLoader="!dataFlags.isLoadingCurrencies"
+    class="new-short-link__form"
+    [errorsFormGroupStrategy]="isShowErrors"
+    [formGroup]="form"
+    (submit)="submit()"
+  >
+    <fieldset [disabled]="dataFlags.isLoadingCurrencies">
+      <legend class="pt-16 assets-text-body-xl-bold">Add internal payment reference</legend>
+
+      <div class="fieldset fieldset_grid">
+        @if (isResellerMerchant) {
+          <assets-control
+            tuiTextfieldSize="m"
+            class="fieldset__full-width"
+          >
+            <ng-form-autocomplete
+              data-locator="merchantId"
+              formControlName="merchantId"
+              [activeOptionTemplate]="activeOption"
+              [options]="
+                merchantsApiHub.getResellerMerchants$.value()
+                  | map: convertResellerMerchantsToSelectOptions
+              "
+              [optionTemplate]="option"
+              [stringify]="stringifyMerchantOptions"
+            >
+              Merchant
+            </ng-form-autocomplete>
+          </assets-control>
+        }
+
+        <assets-control
+          tuiTextfieldSize="m"
+          class="fieldset__full-width"
+          [label]="null"
+        >
+          <tui-input
+            data-locator="name"
+            formControlName="name"
+          >
+            Link name
+          </tui-input>
+        </assets-control>
+
+        <assets-control tuiTextfieldSize="m">
+          <tui-select formControlName="currency">
+            Currency
+            <tui-data-list-wrapper
+              *tuiDataList
+              [items]="merchantCurrencyOptions()"
+            />
+          </tui-select>
+        </assets-control>
+
+        <assets-control tuiTextfieldSize="m">
+          <tui-input
+            data-locator="amount"
+            formControlName="amount"
+            [maskito]="amountMask"
+          >
+            Amount
+          </tui-input>
+        </assets-control>
+      </div>
+    </fieldset>
+
+    <fieldset [disabled]="dataFlags.isLoadingCurrencies">
+      <legend class="pt-16 assets-text-body-xl-bold">
+        Add a payment description for customers
+      </legend>
+
+      <div class="fieldset">
+        <assets-control tuiTextfieldSize="m">
+          <tui-textarea
+            formControlName="paymentDescription"
+            tuiTextfieldSize="l"
+            [maxLength]="maxChars"
+          >
+            Purchase details
+          </tui-textarea>
+        </assets-control>
+      </div>
+    </fieldset>
+
+    <div class="new-short-link__actions">
+      <button
+        appearance="outline"
+        data-locator="Cancel"
+        size="m"
+        tuiButton
+        type="button"
+        (click)="onCancelHandler()"
+      >
+        Cancel
+      </button>
+      <button
+        data-locator="Generate"
+        size="m"
+        tuiButton
+        type="submit"
+        [loading]="dataFlags.isLinkCreating"
+      >
+        Generate
+      </button>
+    </div>
+  </form>
+</div>
+
+<ng-template
+  #option
+  let-item
+>
+  <div class="option archivo">
+    <span class="assets-text-body-m option__title">
+      {{ item.title }}
+    </span>
+    <span class="assets-text-body-m option__id">| {{ item.value }}</span>
+  </div>
+</ng-template>
+
+<ng-template
+  #activeOption
+  let-item
+>
+  <div class="assets-text-body-l-medium active-option archivo">
+    <span class="active-option__title">
+      {{ item.title }}
+    </span>
+    <span class="active-option__id">| {{ item.value }}</span>
+  </div>
+</ng-template>

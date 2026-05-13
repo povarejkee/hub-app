@@ -1,0 +1,29 @@
+<mat-slide-toggle
+  class="form-control"
+  [attr.data-locator]="locator || formControlName"
+  [checked]="value | equal : trueValue"
+  [disabled]="disabled"
+  [labelPosition]="labelPosition"
+  [required]="required"
+  (change)="setValue($event)"
+>
+  <ng-container
+    *ngTemplateOutlet="
+      labelTpl | defaultValue : defaultTpl;
+      context: {
+        disabled: disabled,
+        checked: value | equal : trueValue
+      }
+    "
+  ></ng-container>
+</mat-slide-toggle>
+
+<ng-template #defaultTpl>
+  <span
+    form-slider-label
+    class="form-control-label"
+    [class.fw-600]="bold"
+  >
+    {{ label }}
+  </span>
+</ng-template>

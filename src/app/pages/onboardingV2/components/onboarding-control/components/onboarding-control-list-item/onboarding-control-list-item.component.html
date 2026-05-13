@@ -1,0 +1,59 @@
+<ng-horizontal-card
+  [dropdownContent]="dropdownContent"
+  [icon]="itemData().icon"
+  (edit)="onEdit()"
+>
+  <div class="control-card">
+    <div class="control-card__text">
+      <h6 class="assets-text-body-xl-bold">
+        {{ itemData().name | defaultValue: '—' }}
+      </h6>
+      <p class="text-02 assets-text-body-m">
+        {{ itemData().roles | map: getRole }}
+      </p>
+    </div>
+
+    @if (itemData().isCompletionRequired) {
+      <assets-badge
+        appearance="warning"
+        size="xl"
+        value="Complete the required fields"
+      />
+    }
+  </div>
+</ng-horizontal-card>
+
+<ng-template #dropdownContent>
+  <tui-data-list
+    size="s"
+    class="action-list"
+  >
+    <button
+      data-locator="Edit control entity button"
+      tuiOption
+      type="button"
+      (click)="onEdit()"
+    >
+      <assets-icon
+        icon="edit"
+        position="left"
+        [size]="16"
+      />
+      Edit
+    </button>
+    <button
+      data-locator="Delete control entity button"
+      tuiOption
+      type="button"
+      class="delete"
+      (click)="onDelete()"
+    >
+      <assets-icon
+        icon="delete"
+        position="left"
+        [size]="16"
+      />
+      Delete
+    </button>
+  </tui-data-list>
+</ng-template>

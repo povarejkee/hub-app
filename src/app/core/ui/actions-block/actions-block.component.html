@@ -1,0 +1,36 @@
+<div class="actions">
+  @if (isDisabled()) {
+    <button
+      data-locator="Edit"
+      size="m"
+      tuiButton
+      type="button"
+      (click)="onEditHandler()"
+    >
+      Edit
+    </button>
+  } @else {
+    <button
+      data-locator="Save"
+      size="m"
+      tuiButton
+      type="submit"
+      [disabled]="isDisabledSaveBtn()"
+      [loading]="loading()"
+      (click)="onSaveHandler()"
+    >
+      Save
+    </button>
+    <button
+      appearance="outline"
+      data-locator="Cancel"
+      size="m"
+      tuiButton
+      type="button"
+      [disabled]="loading()"
+      (click)="onCancelHandler()"
+    >
+      Cancel
+    </button>
+  }
+</div>

@@ -1,0 +1,33 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &-text {
+    padding-right: 30px;
+  }
+
+  &-info {
+    display: flex;
+    flex-direction: column;
+
+    .status {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      align-self: flex-end;
+
+      &-title {
+        @include fonts-mixins.font(15px, variables.$pickledBluewood);
+      }
+    }
+
+    .description {
+      margin-top: 11px;
+      @include fonts-mixins.font(12px, variables.$cadetBlue);
+    }
+  }
+}

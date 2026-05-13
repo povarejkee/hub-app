@@ -1,0 +1,31 @@
+<section
+  data-locator="contract-fees"
+  class="fees"
+>
+  <div class="header">
+    <h3 class="header__title">{{ title }}</h3>
+    <ng-button
+      icon="add"
+      iconType="filled"
+      size="small"
+      text="Add Threshold"
+      [disabled]="disableThresholdAddition"
+      (action)="addThreshold()"
+    />
+  </div>
+
+  <div class="form-array">
+    @for (form of fees().controls; track form.value.id) {
+      <ng-merchants-item-contract-threshold
+        #formThresholdRef
+        [errorStrategy]="errorStrategy()"
+        [form]="$any(form)"
+        [index]="$index"
+        [isFirst]="$first"
+        [isLast]="$last"
+        (delete)="deleteThreshold($index)"
+        (focusoutEmitter)="updateValidation()"
+      />
+    }
+  </div>
+</section>

@@ -1,0 +1,26 @@
+<ng-form-autocomplete
+  [attr.data-locator]="locator"
+  [disabled]="disabled()"
+  [options]="countries() | map: convertCountriesToSelectOptions"
+  [optionTemplate]="option"
+  [(ngModel)]="value"
+  (ngModelChange)="onModelChange($event)"
+  (blur)="onTouched()"
+>
+  <ng-content />
+</ng-form-autocomplete>
+
+<ng-template
+  #option
+  let-item
+>
+  <div class="option archivo">
+    <ng-flag
+      size="xs"
+      [country]="item.value"
+    />
+    <span class="assets-text-body-l-medium">
+      {{ item.title }}
+    </span>
+  </div>
+</ng-template>

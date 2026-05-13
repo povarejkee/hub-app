@@ -1,0 +1,63 @@
+<mat-form-field
+  class="form-control form-date-range-picker"
+  [appearance]="appearance"
+  [attr.data-mode]="mode"
+  [attr.data-strategy]="errorStrategy"
+  [class.disabled]="disabled || readonly"
+  [class.errors]="errors?.length | boolean"
+  [class.invalid-control]="formControl?.invalid"
+>
+  <mat-label>{{ label }}</mat-label>
+  <mat-date-range-input
+    [disabled]="disabled"
+    [max]="maxDate"
+    [min]="minDate"
+    [rangePicker]="picker"
+    [required]="required"
+  >
+    <input
+      disabled
+      matStartDate
+      placeholder="Start date"
+      [attr.data-locator]="locator || formControlName"
+      [errorStateMatcher]="errorMatcher"
+      [ngModel]="value?.dateFrom | defaultValue : null"
+      [required]="required"
+      (ngModelChange)="setRange($event, 'dateFrom')"
+    />
+    <input
+      disabled
+      matEndDate
+      placeholder="End date"
+      [attr.data-locator]="locator || formControlName"
+      [ngModel]="value?.dateTo | defaultValue : 'null'"
+      (ngModelChange)="setRange($event, 'dateTo')"
+    />
+  </mat-date-range-input>
+
+  <mat-datepicker-toggle
+    matSuffix
+    [for]="picker"
+  ></mat-datepicker-toggle>
+  <mat-date-range-picker
+    #picker
+    disabled="false"
+  ></mat-date-range-picker>
+
+  @for (errorMessage of getErrorsMessages(); track errorMessage) {
+    <mat-error>
+      {{ errorMessage }}
+    </mat-error>
+  }
+
+  @if (isShowResetIcon) {
+    <ng-icon
+      icon="close"
+      matSuffix
+      class="reset-icon"
+      animate.enter="ans-reset-icon-enter"
+      animate.leave="ans-reset-icon-leave"
+      (click)="resetValue($event)"
+    ></ng-icon>
+  }
+</mat-form-field>

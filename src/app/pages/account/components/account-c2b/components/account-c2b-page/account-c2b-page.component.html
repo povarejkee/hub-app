@@ -1,0 +1,54 @@
+<section
+  #ngDeactivateRef
+  class="c2b"
+  [class.c2b-loaded]="viewState.step | boolean"
+  [ngDeactivate]="isDisabledDeactivate"
+>
+  @let context = { settings: settings$ | async };
+  <ng-container *ngLoader="viewState.step">
+    @switch (viewState.step) {
+      @case ('start') {
+        <ng-account-c2b-start
+          animate.enter="fade-enter"
+          [loading]="dataFlags.isLoadingSendC2BRequest"
+          (c2bRequest)="sendHelpC2BRequest()"
+          (goToSettings)="changeStep('currencies')"
+        />
+      }
+      @case ('waiting') {
+        <ng-account-c2b-waiting
+          animate.enter="fade-enter"
+          [date]="context.settings.state.helpRequestedOn"
+        />
+      }
+      @case ('settlement') {
+        <ng-account-c2b-settlement
+          animate.enter="fade-enter"
+          [settings]="context.settings"
+          (back)="changeStep('settings')"
+          (changeSettings)="goToStart()"
+        />
+      }
+      @case ('currencies') {
+        <ng-account-c2b-currencies
+          [merchant]="merchant"
+          [settings]="context.settings"
+          (goToSettings)="changeStep('settings')"
+          (goToStart)="goToStart()"
+        />
+      }
+      @case ('settings') {
+        <ng-container>
+          <ng-account-c2b-settings
+            animate.enter="fade-enter"
+            [settings]="context.settings"
+            (changeSettings)="goToStart()"
+            (editC2B)="changeStep('currencies')"
+            (editSettlement)="changeStep('settlement')"
+          />
+          <ng-account-c2b-bank-statement [settings]="context.settings" />
+        </ng-container>
+      }
+    }
+  </ng-container>
+</section>

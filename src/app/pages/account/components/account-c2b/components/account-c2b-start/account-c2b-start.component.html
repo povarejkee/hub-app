@@ -1,0 +1,47 @@
+<div class="c2b-start">
+  <h1 class="header">
+    Please select preferred C2B
+    <span
+      matTooltip="“C2B (Customer to Business) payment” stands for the bank payment from an individual customer to a merchant"
+      matTooltipClass="tooltip-box"
+      class="material-icons help-icon"
+    >
+      help
+    </span>
+    payment acceptance option:
+  </h1>
+  <div class="form-controls">
+    <ng-form-radio
+      direction="column"
+      class="form-controls-item radio-control"
+      [formControl]="accountControl"
+      [options]="radioOptions"
+    >
+      <ng-template
+        #radioBtnAfterDetailsTpl
+        let-checked="checked"
+        let-option
+      >
+        @if (checked) {
+          <div
+            animate.enter="fade-expand-enter"
+            animate.leave="fade-expand-leave"
+            class="radio-control-option-content"
+          >
+            <p class="radio-control-option-content-description">
+              {{ option.params.contentDescription }}
+            </p>
+            <ng-button
+              size="small"
+              class="radio-control-option-content-action-btn"
+              [attr.data-locator]="option.params.actionLocator"
+              [loading]="loading"
+              [text]="option.params.actionText"
+              (action)="select(option.value)"
+            ></ng-button>
+          </div>
+        }
+      </ng-template>
+    </ng-form-radio>
+  </div>
+</div>

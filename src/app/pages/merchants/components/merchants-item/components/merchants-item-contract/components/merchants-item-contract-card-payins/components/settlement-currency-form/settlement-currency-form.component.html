@@ -1,0 +1,192 @@
+<form
+  class="settlement-currency"
+  [errorsFormGroupStrategy]="settlementCurrenciesFormService.isShowErrors"
+  [formGroup]="form"
+  [ngFormDisabled]="contractState.isCardPayinsFormDisabled()"
+  (ngSubmit)="submit()"
+  (setDisabledState)="onSetDisabledState($event)"
+>
+  <div class="settlement-currency__section">
+    <div>
+      <h4 class="pt-16 assets-text-body-xl-bold">Settlement currency</h4>
+      <p class="settlement-currency__description">
+        {{ settlementSectionDescription() }}
+      </p>
+    </div>
+    <div class="settlement-currency__controls">
+      <assets-control
+        tuiTextfieldSize="m"
+        [label]="
+          activeSettlementCurrency()?.isDefault
+            | condition: 'Default settlement currency' : 'Additional settlement currency'
+        "
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <ng-form-autocomplete
+          data-locator="Main currency"
+          formControlName="currency"
+          [options]="defaultCurrencyOptions()"
+          [optionTemplate]="currencyOptionTpl"
+        >
+          Search by currency
+        </ng-form-autocomplete>
+      </assets-control>
+    </div>
+  </div>
+
+  <div class="settlement-currency__section">
+    <div>
+      <h4 class="pt-16 assets-text-body-xl-bold">Processing currency</h4>
+      <p class="settlement-currency__description">
+        {{ processingSectionDescription() }}
+      </p>
+    </div>
+
+    @if (processingCurrencies()?.controls.length) {
+      <div
+        formArrayName="processingCurrencies"
+        class="processing processing__currencies"
+      >
+        @for (scheme of processingCurrencies()?.controls; track scheme; let i = $index) {
+          <div
+            class="processing__currency"
+            [formGroupName]="i"
+          >
+            <assets-control
+              label="Currency"
+              tuiTextfieldSize="m"
+              class="processing__control"
+              [tuiTextfieldLabelOutside]="true"
+            >
+              <tui-multi-select
+                formControlName="currencies"
+                [rows]="1"
+                [tuiDropdownOffset]="8"
+                [(search)]="search"
+              >
+                Search by currency
+                <tui-data-list
+                  *tuiDataList
+                  tuiMultiSelectGroup
+                >
+                  @for (item of filter(processingOptionsSignals()[i], search()); track item.value) {
+                    <button
+                      tuiHintDirection="top-right"
+                      tuiHintPointer
+                      tuiOption
+                      [disabled]="item.params?.isDisabled"
+                      [tuiHint]="
+                        item.params?.isDisabled
+                          ? 'You have already added this currency as a settlement or processing currency.'
+                          : null
+                      "
+                      [value]="item.value"
+                    >
+                      {{ item.title }}
+                    </button>
+                  }
+                </tui-data-list>
+              </tui-multi-select>
+            </assets-control>
+
+            <assets-control
+              label="Conversion margin percent"
+              tuiTextfieldSize="m"
+              class="processing__control"
+              [tuiTextfieldIconLeft]="percentIcon"
+              [tuiTextfieldLabelOutside]="true"
+            >
+              <tui-input
+                data-locator="ConversionMarginPercent"
+                formControlName="conversionMarginPercent"
+                [maskito]="maskWithDefault"
+                [tuiUnmaskHandler]="unmask"
+              >
+                0
+              </tui-input>
+            </assets-control>
+
+            <button
+              appearance="gray-flat"
+              data-locator="Delete processing currency"
+              size="s"
+              tuiIconButton
+              type="button"
+              class="delete-btn processing__control"
+              [disabled]="contractState.isCardPayinsFormDisabled()"
+              (click)="removeScheme(i)"
+            >
+              <assets-icon icon="delete" />
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (!contractState.isCardPayinsFormDisabled()) {
+    <button
+      appearance="outline"
+      data-locator="Add processing currency"
+      size="s"
+      tuiButton
+      type="button"
+      class="settlement-currency__btn"
+      (click)="addProcessingCurrenciesScheme()"
+    >
+      <assets-icon
+        icon="add"
+        class="icon-close"
+      />
+      Add processing currency
+    </button>
+
+    <div class="settlement-currency__actions pt-16">
+      <button
+        appearance="outline"
+        data-locator="Cancel"
+        size="m"
+        tuiButton
+        type="button"
+        (click)="close.emit()"
+      >
+        Cancel
+      </button>
+      <button
+        data-locator="Save"
+        size="m"
+        tuiButton
+        type="submit"
+      >
+        Save
+      </button>
+    </div>
+  }
+</form>
+
+<ng-template #percentIcon>
+  <assets-icon
+    icon="percent"
+    class="assets-control-status-icon"
+  />
+</ng-template>
+
+<ng-template
+  #currencyOptionTpl
+  let-item
+>
+  <div
+    tuiHintDirection="top-right"
+    tuiHintPointer
+    [tuiHint]="
+      item?.params?.isDisabled
+        | condition
+          : 'You have already added this currency as a settlement or processing currency.'
+          : null
+    "
+  >
+    <span>
+      {{ item.title }}
+    </span>
+  </div>
+</ng-template>

@@ -1,0 +1,19 @@
+.c2b-notification {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  &[data-mode="default"] {
+    padding: 17px;
+    background-color: white;
+    box-shadow: 0px 0px 20px rgba(41, 48, 77, 0.04);
+    border-radius: 4px;
+  }
+
+  &[data-mode="transparent"] {
+  }
+
+  &-description {
+    font-size: 15px;
+  }
+}

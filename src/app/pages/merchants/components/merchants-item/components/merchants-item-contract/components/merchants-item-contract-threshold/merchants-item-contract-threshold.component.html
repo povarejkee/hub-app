@@ -1,0 +1,81 @@
+<form
+  class="threshold-form"
+  [formGroup]="$any(form())"
+>
+  <ng-form-input-number
+    errorModule="threshold-control"
+    errorStrategy="default"
+    formControlName="lowerThreshold"
+    label="Lower threshold"
+    class="form-array-control"
+    [currency]="primaryCurrency"
+    [float]="2"
+    [readonly]="isFirst()"
+    [required]="true"
+    (focusout)="updatedValidation()"
+  />
+
+  <ng-template
+    *ngTemplateOutlet="isLast() | condition: upperThresholdTextTpl : upperThresholdNumberTpl"
+  />
+
+  <ng-form-input-number
+    formControlName="feePercentage"
+    label="Percentage"
+    class="form-array-control"
+    [errorStrategy]="errorStrategy()"
+    [float]="2"
+    [required]="true"
+  >
+    <ng-icon
+      icon="percent"
+      ngProjectAs="suffixes"
+      class="percent-icon"
+    />
+  </ng-form-input-number>
+
+  <ng-form-input-number
+    formControlName="feeFixAmount"
+    label="Fix"
+    class="form-array-control"
+    [currency]="primaryCurrency"
+    [errorStrategy]="errorStrategy()"
+    [float]="2"
+    [required]="true"
+  />
+
+  @if (!onlyOne()) {
+    <div
+      class="delete-icon"
+      (click)="deleteThreshold()"
+    >
+      <ng-icon icon="delete" />
+    </div>
+  }
+
+  <ng-template #upperThresholdNumberTpl>
+    <ng-form-input-number
+      errorModule="threshold-control"
+      errorStrategy="default"
+      formControlName="upperThreshold"
+      label="Upper threshold"
+      class="form-array-control"
+      [currency]="primaryCurrency"
+      [float]="2"
+      [required]="true"
+      (focusout)="updatedValidation()"
+    />
+  </ng-template>
+
+  <ng-template #upperThresholdTextTpl>
+    <ng-form-input
+      errorModule="threshold-control"
+      formControlName="upperThreshold"
+      label="Upper threshold"
+      class="form-array-control"
+      [currency]="primaryCurrency"
+      [readonly]="true"
+      (focusout)="updatedValidation()"
+    />
+  </ng-template>
+</form>

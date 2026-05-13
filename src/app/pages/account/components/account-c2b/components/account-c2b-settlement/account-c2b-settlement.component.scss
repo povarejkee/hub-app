@@ -1,0 +1,63 @@
+.c2b-settings-form {
+  display: flex;
+  flex-direction: column;
+
+  &-nav {
+    display: flex;
+    margin-bottom: 26px;
+    justify-content: flex-start;
+
+    &-notification {
+      flex-grow: 1;
+    }
+  }
+
+  &-content {
+    max-width: 440px;
+  }
+
+  &-header {
+    &-info {
+      margin-top: 17px;
+    }
+  }
+
+  &-item {
+    display: flex;
+    flex-direction: column;
+
+    &-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    &-actions {
+      display: flex;
+      gap: 10px;
+      margin: 35px 0px;
+      align-self: flex-end;
+
+      &-cancel-button {
+        min-width: 115px;
+      }
+
+      &-submit-button {
+        width: 115px;
+      }
+    }
+  }
+
+  &-change-request {
+    ::ng-deep {
+      .c2b-settings-footer {
+        padding: 23px 0px !important;
+
+        .button {
+          width: 100% !important;
+        }
+      }
+    }
+  }
+}

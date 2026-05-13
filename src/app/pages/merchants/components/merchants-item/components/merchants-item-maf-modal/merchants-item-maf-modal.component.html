@@ -1,0 +1,33 @@
+<div class="modal">
+  <ng-icon class="close-icon" icon="close" (click)="close()"></ng-icon>
+  <h6 class="header">Decline request</h6>
+  <form class="form" [formGroup]="form">
+    <ng-form-textarea
+      class="form-control"
+      formControlName="rejectReason"
+      fieldName="Reason"
+      label="Reason"
+      [maxlength]="255"
+      [required]="true"
+    ></ng-form-textarea>
+    <div class="actions">
+      <ng-button
+        text="Save"
+        class="action-btn submit-btn"
+        [fullWidth]="true"
+        [disabled]="disabled"
+        [loading]="loading"
+        (action)="save()"
+      ></ng-button>
+      <button
+        mat-button
+        class="button stroke medium full-width action-btn"
+        type="button"
+        [disabled]="loading"
+        (click)="close()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,64 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.payouts {
+  ::ng-deep {
+    [data-header-cell="type"] {
+      width: 100px !important;
+      min-width: 100px !important;
+    }
+
+    .mat-column-amount {
+      span:first-child {
+        width: 100%;
+        text-align: right;
+      }
+    }
+
+    .type-icon {
+      color: variables.$cadetBlue;
+      font-size: 22px;
+      font-weight: 100;
+      margin: auto;
+    }
+  }
+
+  .table {
+    ::ng-deep {
+      .balance {
+        display: flex;
+        align-items: center;
+        order: -1;
+
+        &-value,
+        &-title,
+        .currency-icon {
+          font-size: 24px;
+          font-weight: 600;
+        }
+
+        &-title {
+          color: variables.$cadetBlue;
+          margin-right: 20px;
+        }
+
+        .question-icon {
+          margin-left: 8px;
+          font-size: 18px;
+          color: variables.$cloud;
+          cursor: default;
+
+          &:hover {
+            @include fonts-mixins.gradient-font();
+          }
+        }
+      }
+    }
+  }
+}
+
+.instruction {
+  width: 100%;
+  max-width: 686px;
+  min-width: 320px;
+}

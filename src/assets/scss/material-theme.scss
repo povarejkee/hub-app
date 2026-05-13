@@ -1,0 +1,40 @@
+.material-icons {
+  font-family: 'Material Icons';
+}
+
+.material-icons-outlined {
+  font-family: 'Material Icons Outlined';
+}
+
+.material-icons-round {
+  font-family: 'Material Icons Round';
+}
+
+.mat-date-range-input-wrapper {
+  overflow: initial !important;
+  max-width: 100% !important;
+}
+
+.mat-datepicker-toggle .mat-mdc-button-base {
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 1.25em !important;
+  height: 1.25em !important;
+  padding: 0 !important;
+
+  &.mat-mdc-icon-button {
+    svg {
+      --mdc-icon-button-icon-size: 0.75em;
+    }
+
+    .mat-mdc-button-touch-target {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+}
+
+.mat-mini-fab.mat-accent {
+  color: #000000de !important;
+}

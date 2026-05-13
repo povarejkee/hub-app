@@ -1,0 +1,25 @@
+<button
+  ngDownloadType="url"
+  class="button assets-text-body-m"
+  [attr.data-locator]="locator()"
+  [ngDownload]="payloadData().url"
+  [ngDownloadName]="payloadData().fileName"
+>
+  <assets-icon
+    icon="draft"
+    class="button__icon"
+    [size]="20"
+  />
+
+  <span class="button__filename archivo assets-text-body-m">{{ payloadData().fileName }}</span>
+
+  @if (payloadData().size) {
+    <span class="button__size archivo assets-text-body-m">{{ payloadData().size }}</span>
+  }
+
+  <assets-icon
+    icon="upload"
+    class="button__icon button__icon--rotated"
+    [size]="20"
+  />
+</button>

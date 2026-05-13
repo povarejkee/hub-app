@@ -1,0 +1,51 @@
+@use 'variables';
+
+:host {
+  &[role-disabled="true"] {
+    button {
+      pointer-events: none;
+
+      &.full-width {
+        width: 100%;
+      }
+
+      &.raised {
+        color: variables.$white !important;
+        background-color: #d3c8f1;
+      }
+
+      &.light {
+        background-color: variables.$cloud;
+      }
+
+      &.stroke {
+        border-color: variables.$cadetBlue;
+        color: variables.$disabledFont;
+      }
+
+      &.icon {
+        color: variables.$disabledFont;
+      }
+
+      &.fab,
+      &.mini-fab:disabled {
+        color: variables.$white !important;
+        background-color: #d3c8f1 !important;
+      }
+    }
+  }
+
+  button {
+    height: 100%;
+  }
+}
+
+.spinner {
+  margin-left: 10px;
+
+  &.raised {
+    ::ng-deep .mat-spinner circle {
+      stroke: white !important;
+    }
+  }
+}

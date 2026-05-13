@@ -1,0 +1,42 @@
+<ng-modal
+  class="modal"
+  actionText="Save"
+  [header]="title"
+  [disabled]="disabled"
+  [loading]="loading"
+  [actionsDirection]="'row-reverse'"
+  (close)="close()"
+  (save)="submit()"
+>
+  <div class="hint">Please fill in at least one field below</div>
+  <form [formGroup]="form" class="form" ngProjectAs="content">
+    <ng-form-input
+      formControlName="customerId"
+      fieldName="Customer ID"
+      label="Customer ID"
+    ></ng-form-input>
+    <ng-form-input
+      formControlName="cardNumber"
+      fieldName="Card Number"
+      label="Card Number"
+      placeholder="0000 00 ... 0000"
+      mask="0000 00 ... 0000"
+      floatLabel="always"
+      [dropSpecialCharacters]="false"
+    >
+      <ng-icon
+        class="suffix-icon"
+        ngProjectAs="suffixes"
+        [icon]="'info'"
+        matTooltip="Please enter the first 6 and&#10;last 4 digits of card number"
+        matTooltipClass="tooltip-box"
+      >
+      </ng-icon>
+    </ng-form-input>
+    <ng-form-input
+      formControlName="email"
+      fieldName="Email"
+      label="Email"
+    ></ng-form-input>
+  </form>
+</ng-modal>

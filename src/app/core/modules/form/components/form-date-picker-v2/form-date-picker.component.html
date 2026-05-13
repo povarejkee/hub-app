@@ -1,0 +1,10 @@
+<tui-input-date
+  [attr.data-locator]="locator"
+  [disabled]="disabled()"
+  [max]="maxDate()"
+  [ngModel]="internalValue()"
+  (focusedChange)="onFocusedChange($event)"
+  (ngModelChange)="onModelChange($event)"
+>
+  <ng-content />
+</tui-input-date>

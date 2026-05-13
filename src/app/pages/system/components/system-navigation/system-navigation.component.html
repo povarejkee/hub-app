@@ -1,0 +1,93 @@
+<aside
+  class="sidebar archivo"
+  [class.hide]="viewFlags.isDisabledNav()"
+>
+  @let isMenuOpen = viewFlags.isShowMenu();
+
+  @if (!viewFlags.isDisabledNav()) {
+    <button
+      [attr.data-locator]="isMenuOpen | condition: 'Collapse menu' : 'Expand menu'"
+      tuiHintAppearance="light"
+      class="menu-toggler"
+      [tuiHint]="isMenuOpen | condition: null : 'Expand menu'"
+      (click)="viewService.toggleNav()"
+    >
+      <assets-icon
+        class="menu-toggler__icon"
+        [class.active]="!viewFlags.isDisabledNav()"
+        [icon]="toggleIcon()"
+      />
+      <span class="assets-text-body-s-bold-short-line" [class.hidden]="!isMenuOpen">Collapse menu</span>
+    </button>
+    <nav class="navigation">
+      @if (user(); as user) {
+        <div class="navigation__items">
+          @for (opt of navOptions(); track opt.id) {
+            <div
+              [attr.data-locator]="opt.params.title"
+              tuiHintAppearance="light"
+              class="navigation-item"
+              [class.active]="isActiveRoute(opt.params.url)"
+              [tuiHint]="isMenuOpen | condition: null : opt.params.title"
+              (click)="navigate(opt)"
+            >
+              <assets-icon
+                class="navigation-icon"
+                [icon]="opt.params.icon"
+              />
+              <span
+                class="navigation-item-text assets-text-body-l"
+                [class.hidden]="!isMenuOpen"
+              >
+                {{ opt.params.title }}
+              </span>
+            </div>
+          }
+        </div>
+        @if (user.merchantStatus | boolean) {
+          <ng-system-transactions-balance
+            class="balance"
+            [isOnboarding]="isOnboardingStageMerchant()"
+            [isOpen]="isMenuOpen"
+          />
+        }
+        <div
+          class="email"
+          [class.hidden]="!isMenuOpen"
+        >
+          <p class="assets-text-body-s-bold">{{ user.email }}</p>
+        </div>
+      }
+      <div
+        data-locator="Log out"
+        class="logout navigation-item"
+        [class.hidden]="!isMenuOpen"
+        (click)="logout()"
+      >
+        <assets-icon
+          icon="logout"
+          class="btn__icon"
+        />
+        <span
+          class="navigation-item-text assets-text-body-l"
+          [class.hidden]="!isMenuOpen"
+        >
+          Log out
+        </span>
+      </div>
+    </nav>
+  }
+</aside>
+
+<div
+  data-locator="Mobile Log out"
+  class="mobile-logout"
+  [class.show]="viewFlags.isDisabledNav()"
+  (click)="logout()"
+>
+  <assets-icon
+    icon="logout"
+    class="btn__icon"
+  />
+  <span class="text">Log out</span>
+</div>

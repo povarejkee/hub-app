@@ -1,0 +1,73 @@
+<div
+  animate.enter="fade-enter"
+  animate.leave="fade-leave"
+  role="button"
+  tabindex="0"
+  class="confirm archivo"
+  (click)="closeWindow()"
+>
+  <div
+    [class.opacity-toggle-in]="isOpen()"
+    [class.opacity-toggle-out]="!isOpen()"
+    [class]="['content', 'content-size--' + options.size]"
+    (animationend)="onAnimationEnd($event)"
+    (click)="$event.stopPropagation()"
+  >
+    @if (options.closable) {
+      <button
+        data-locator="Close"
+        class="close"
+        (click)="closeWindow()"
+      >
+        <assets-icon
+          icon="close"
+          class="close-icon"
+        />
+      </button>
+    }
+    <div class="message">
+      <h2 class="message-title">{{ options.title }}</h2>
+      @if (options.subtitle) {
+        <p class="message-subtitle assets-text-body-l">
+          {{ options.subtitle }}
+        </p>
+      }
+    </div>
+    <div class="actions">
+      <button
+        appearance="outline"
+        data-locator="Cancel"
+        size="l"
+        tuiButton
+        [disabled]="showLoading.primary"
+        [loading]="showLoading.secondary"
+        (click)="onClick('secondary')"
+      >
+        @if (options.buttons.secondary[1]) {
+          <assets-icon
+            position="left"
+            [icon]="options.buttons.secondary[1]"
+          />
+        }
+        <span>{{ options.buttons.secondary[0] }}</span>
+      </button>
+      <button
+        data-locator="Confirm action"
+        size="l"
+        tuiButton
+        [appearance]="primaryBtnAppearance"
+        [disabled]="showLoading.secondary"
+        [loading]="showLoading.primary"
+        (click)="onClick('primary')"
+      >
+        @if (options.buttons.primary[1]) {
+          <assets-icon
+            position="left"
+            [icon]="options.buttons.primary[1]"
+          />
+        }
+        <span>{{ options.buttons.primary[0] }}</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.status-chips {
+  padding: 4px 15px;
+  border-radius: 4px;
+
+  &[data-status="default"] {
+    background-color: variables.$default-color;
+  }
+
+  &[data-status="warning"] {
+    background-color: variables.$warning-color;
+  }
+
+  &[data-status="error"] {
+    background-color: variables.$error-color;
+  }
+
+  &[data-status="success"] {
+    background-color: variables.$success-color;
+  }
+
+  &[data-status="additional"] {
+    background-color: variables.$additional-color;
+  }
+
+  &-value {
+    color: variables.$white;
+    @include fonts-mixins.font(15px, white);
+  }
+}

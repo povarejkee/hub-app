@@ -1,0 +1,42 @@
+<div class="modal">
+  <ng-icon class="close-icon" icon="close" (click)="close()"></ng-icon>
+  <h6 class="header">Add merchant</h6>
+  <form class="form" [formGroup]="form">
+    <ng-form-input
+      class="form-control"
+      formControlName="email"
+      fieldName="Email"
+      label="Email"
+      [errors]="pickFormControlErrors('email') | async"
+      [required]="true"
+    ></ng-form-input>
+    <ng-form-select
+      class="form-control"
+      formControlName="role"
+      fieldName="Role"
+      label="Role"
+      [options]="rolesOptions"
+      [required]="true"
+    ></ng-form-select>
+
+    <div class="actions">
+      <ng-button
+        text="Add"
+        class="action-btn submit-btn"
+        [fullWidth]="true"
+        [disabled]="form.invalid || loading"
+        [loading]="loading"
+        (action)="save()"
+      ></ng-button>
+      <button
+        mat-button
+        class="button stroke medium full-width action-btn"
+        type="button"
+        [disabled]="loading"
+        (click)="close()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

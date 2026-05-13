@@ -1,0 +1,137 @@
+<p class="description assets-text-body-l">
+  Define transaction amount ranges (thresholds) and set up to 3 fee schemes per range with local and
+  global rates for Mastercard, Visa, and other cards.
+</p>
+
+<form
+  class="threshold-form"
+  [errorsFormGroupStrategy]="isShowErrors"
+  [formGroup]="form"
+  [ngFormDisabled]="contractState.isCardPayinsFormDisabled()"
+  (ngSubmit)="submit()"
+>
+  <div class="threshold-form__controls">
+    @let maskWithDefaultValue = '0' | map: maskWithDefault : numberMask;
+
+    <assets-control
+      label="Lower threshold"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="currencyIcon"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <div class="threshold-form__control">
+        <tui-input
+          data-locator="lowerThreshold"
+          formControlName="lowerThreshold"
+          [maskito]="maskWithDefaultValue"
+          [tuiUnmaskHandler]="unmask"
+        >
+          0
+        </tui-input>
+        <span class="assets-text-body-m">Including</span>
+      </div>
+    </assets-control>
+
+    <assets-control
+      label="Upper threshold"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="upperThresholdValue | condition: currencyIcon : ''"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <div class="threshold-form__control">
+        <tui-input
+          data-locator="upperThreshold"
+          formControlName="upperThreshold"
+          class="upper-threshold-input"
+          [maskito]="numberMask"
+          [tuiUnmaskHandler]="unmask"
+        >
+          {{ infinitySymbol }}
+        </tui-input>
+        <span class="assets-text-body-m">Not including</span>
+      </div>
+    </assets-control>
+
+    @if (form.errors?.minNotLessThanMax) {
+      <p class="threshold-form__range-error assets-text-body-m">
+        Lower Threshold must be less than Upper Threshold
+      </p>
+    }
+  </div>
+
+  @for (error of validationErrors(); let i = $index; track i) {
+    <tui-notification
+      animate.enter="fade-enter"
+      animate.leave="fade-leave"
+      appearance="error"
+      icon=""
+      class="notification"
+    >
+      <p>{{ error }}</p>
+    </tui-notification>
+  }
+
+  <div
+    formArrayName="schemes"
+    class="threshold-form__schemes"
+  >
+    @for (scheme of schemesControl?.controls; track scheme; let i = $index; let length = $count) {
+      <div [formGroupName]="i">
+        <ng-scheme-subform
+          [editable]="!contractState.isCardPayinsFormDisabled()"
+          [index]="i"
+          [length]="length"
+          (delete)="onDeleteScheme($event)"
+          (duplicate)="onDuplicateScheme($event)"
+        />
+      </div>
+    }
+  </div>
+
+  @if (!contractState.isCardPayinsFormDisabled()) {
+    <button
+      appearance="outline"
+      data-locator="Add Threshold"
+      size="xs"
+      tuiButton
+      type="button"
+      class="threshold-form__btn"
+      [disabled]="schemesControl?.controls.length >= maxSchemeAmount"
+      (click)="addScheme()"
+    >
+      <assets-icon
+        icon="add"
+        class="icon-close"
+      />
+      New scheme
+    </button>
+
+    <div class="threshold-form__actions pt-16">
+      <button
+        appearance="outline"
+        data-locator="Cancel"
+        size="m"
+        tuiButton
+        type="button"
+        (click)="onCancelHandler()"
+      >
+        Cancel
+      </button>
+      <button
+        data-locator="Save"
+        size="m"
+        tuiButton
+        type="submit"
+      >
+        Save
+      </button>
+    </div>
+  }
+</form>
+
+<ng-template #currencyIcon>
+  <assets-icon
+    class="assets-control-status-icon"
+    [icon]="primaryCurrency | currencyIcon"
+  />
+</ng-template>

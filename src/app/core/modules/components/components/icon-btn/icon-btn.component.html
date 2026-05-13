@@ -1,0 +1,9 @@
+<button
+  mat-icon-button
+  class="icon-btn"
+  [attr.data-mode]="mode"
+  [disabled]="disabled"
+  (click)="action.emit()"
+>
+  <i class="material-icons icon"><ng-content /></i>
+</button>

@@ -1,0 +1,59 @@
+<fieldset
+  class="form-group__controls archivo"
+  [formGroupName]="controlKey()"
+>
+  <h3 class="assets-text-service-h3">Documents</h3>
+  <p>Required for all directors, authorised signatories and UBOs</p>
+  @if (documentConditions.proofOfIdentity | map: shouldShowDocument) {
+    <assets-file-input
+      mode="outlined"
+      size="m"
+      subtitle="Passport required for UBOs. Directors may provide National ID."
+      title="Passport or ID"
+      class="form-group__control"
+      [accept]="acceptedFormats()"
+      [editable]="true"
+      [formControlName]="
+        ['UboProofOfIdentity']
+          | map: shouldShowDocument
+          | condition: 'uboProofOfIdentity' : 'directorOrAuthSignProofOfIdentity'
+      "
+      [maxLength]="1"
+      [multiple]="false"
+    />
+  }
+
+  @if (documentConditions.proofOfResidence | map: shouldShowDocument) {
+    <assets-file-input
+      mode="outlined"
+      size="m"
+      subtitle="Provide one document dated within 3 months:&#10;- Utility bill&#10;- Bank statement&#10;- Bank reference letter&#10;- Government-issued document"
+      title="Proof of residence"
+      class="form-group__control"
+      [accept]="acceptedFormats()"
+      [editable]="true"
+      [formControlName]="
+        ['UboProofOfResidence']
+          | map: shouldShowDocument
+          | condition: 'uboProofOfResidence' : 'directorOrAuthSignProofOfResidence'
+      "
+      [maxLength]="1"
+      [multiple]="false"
+    />
+  }
+
+  @if (documentConditions.sourceOfWealth | map: shouldShowDocument) {
+    <assets-file-input
+      formControlName="uboSourceOfWealth"
+      mode="outlined"
+      size="m"
+      subtitle="Provide one of the following documents:&#10;- Bank statement showing income for the last three months&#10;- Bank statement from savings account&#10;- Sale agreement&#10;- Loan agreement&#10;- Audited financial statements showing profit&#10;- Deed of inheritance&#10;- Dividend statements or tax documents&#10;- Latest tax return&#10;- Other documents proving source of wealth"
+      title="Source of wealth"
+      class="form-group__control"
+      [accept]="acceptedFormats()"
+      [editable]="true"
+      [maxLength]="1"
+      [multiple]="false"
+    />
+  }
+</fieldset>

@@ -1,0 +1,104 @@
+<div
+  #ngDeactivateRef="ngDeactivateRef"
+  class="c2b-settings-form"
+  [ngDeactivate]="isDisabledDeactivate"
+>
+  <div class="c2b-settings-form-nav">
+    @switch (mode) {
+      @case ('create') {
+        <ng-account-c2b-notification
+          class="c2b-settings-form-nav-notification"
+          [notification]="notification"
+        ></ng-account-c2b-notification>
+      }
+      @case ('edit') {
+        <ng-back
+          class="c2b-settings-form-nav-back"
+          [disabled]="loading"
+          (back)="deactivate('back')"
+        ></ng-back>
+      }
+    }
+  </div>
+  <div class="c2b-settings-form-content">
+    <div class="c2b-settings-form-header">
+      <ng-form-input
+        label="C2B payments are being accepted by"
+        class="c2b-settings-form-header-accepted"
+        [formControl]="acceptedControl"
+      ></ng-form-input>
+      <ng-c2b-header
+        description="Please enter a correct bank account settings below to let us know where to settle money: "
+        class="c2b-settings-form-header-info"
+      ></ng-c2b-header>
+    </div>
+
+    <form
+      class="c2b-settings-form-item"
+      [formGroup]="form"
+      [ngFormDisabled]="loading"
+    >
+      <div class="c2b-settings-form-item-controls">
+        <ng-form-select
+          formControlName="currency"
+          label="Currency"
+          [options]="currencyOptions"
+          [required]="true"
+          (ngModelChange)="changeCurrency($event)"
+        ></ng-form-select>
+        @for (field of formFields$ | async; track field.id) {
+          <ng-form-input
+            animate.enter="scale-enter"
+            [clearValidatorsBeforeDestroy]="true"
+            [clearValueBeforeDestroy]="true"
+            [currency]="!(currencyExcludedFields | includes: field.id) ? selectedCurrency : null"
+            [errors]="
+              pickFormControlErrors(
+                field.params.asyncValidation,
+                field.params.asyncControls,
+                field.id
+              ) | async
+            "
+            [formControlName]="field.id"
+            [hideLoader]="field.params.hideLoader"
+            [hintMessages]="field.params.hintMessages"
+            [label]="field.params.label"
+            [loading]="loading"
+            [maskitoOptions]="field.params.maskitoOptions"
+            [maskType]="field.params.maskType"
+            [placeholder]="field.params.placeholder"
+            [required]="field.params.required"
+            [validators]="field.params.validators ?? []"
+          ></ng-form-input>
+        }
+      </div>
+      <div class="c2b-settings-form-item-actions">
+        @if (mode | equal: 'edit') {
+          <ng-button
+            appearance="stroke"
+            size="small"
+            text="Cancel"
+            class="c2b-settings-form-item-actions-cancel-button"
+            [disabled]="loading"
+            [fullWidth]="true"
+            (action)="deactivate('back')"
+          ></ng-button>
+        }
+        <ng-button
+          size="small"
+          text="Save"
+          class="c2b-settings-form-item-actions-submit-button"
+          [disabled]="disabled"
+          [fullWidth]="true"
+          [loading]="loading"
+          (action)="saveSettlement()"
+        ></ng-button>
+      </div>
+    </form>
+    <ng-account-c2b-change-request
+      class="c2b-settings-form-change-request"
+      [disabled]="loading"
+      (changeSettings)="deactivate('change-settings')"
+    ></ng-account-c2b-change-request>
+  </div>
+</div>

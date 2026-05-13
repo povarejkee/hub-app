@@ -1,0 +1,17 @@
+.transactions-refunds-table {
+  .transactions-refunds-table-item {
+    ::ng-deep {
+      .header-actions-message {
+        margin-right: 10px;
+      }
+
+      .table {
+        padding: 0;
+
+        [data-cell="date"] {
+          text-align: center;
+        }
+      }
+    }
+  }
+}

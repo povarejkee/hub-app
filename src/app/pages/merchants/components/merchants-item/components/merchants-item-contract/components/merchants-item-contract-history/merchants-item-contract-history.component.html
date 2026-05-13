@@ -1,0 +1,57 @@
+<div class="history">
+  <ng-table
+    #tableRef
+    headerTitle="Contract Data History"
+    mode="filtered"
+    [columns]="columns"
+    [rowsRequest]="history$"
+  >
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.columnDef); context: { row: row, column: column }"
+      />
+    </ng-template>
+  </ng-table>
+</div>
+
+<ng-template
+  #createdAtTpl
+  let-column="column"
+  let-row="row"
+>
+  <span data-cell-content>
+    {{ column.cell(row) | date: 'yyyy-MM-dd' }}
+    <br />
+    <span class="time">
+      {{ column.cell(row) | date: 'HH:mm:ss' }}
+    </span>
+  </span>
+</ng-template>
+<ng-template
+  #managerTpl
+  let-column="column"
+  let-row="row"
+>
+  <span
+    data-cell-content
+    class="manager"
+  >
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>
+<ng-template
+  #commentTpl
+  let-column="column"
+  let-row="row"
+>
+  <span
+    data-cell-content
+    class="comment"
+  >
+    {{ column.cell(row) | defaultValue: '-' }}
+  </span>
+</ng-template>

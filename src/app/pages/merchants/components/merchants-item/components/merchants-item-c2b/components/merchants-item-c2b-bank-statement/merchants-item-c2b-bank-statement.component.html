@@ -1,0 +1,98 @@
+<div class="c2b-bank-statement">
+  <h5 class="c2b-bank-statement-header">
+    Bank Statement
+    <ng-icon
+      icon="edit"
+      type="outlined"
+      class="c2b-bank-statement-edit-icon"
+      data-locator="merchant-bank-statement-edit"
+      (click)="showModal('edit')"
+    ></ng-icon>
+  </h5>
+
+  <p class="c2b-bank-statement-description">{{ settings.bankStatement.description }}</p>
+
+  <ng-custom-select
+    bindTitle="title"
+    bindValue="value"
+    data-locator="merchant-legal-doc-status"
+    mode="table"
+    class="c2b-bank-statement-status"
+    valueField="status"
+    [loading]="dataFlags.isSendingBankStatementStatus"
+    [ngModel]="settings.bankStatement"
+    [options]="statusOptions"
+    [updateByCode]="true"
+    (ngModelChange)="setDocumentStatus($event)"
+  >
+    <ng-template
+      #customTemplate
+      let-option
+    >
+      <span
+        class="c2b-bank-statement-status-title"
+        [attr.data-status]="
+          option?.value | enum : 'document-status' | enum : 'document-status-type'
+        "
+      >
+        {{ option?.title }}
+      </span>
+    </ng-template>
+  </ng-custom-select>
+
+  <div class="c2b-bank-statement-footer">
+    @if (settings.bankStatement.fileName) {
+      <ng-upload-file
+        class="c2b-bank-statement-upload-file"
+        [fullWidth]="true"
+        [payloadData]="settings.bankStatement"
+        [url]="settings.bankStatement.url"
+      ></ng-upload-file>
+    }
+
+    <ng-icon
+      icon="chat_bubble_outline"
+      class="c2b-bank-statement-comment-icon"
+      data-locator="merchant-bank-statement-comment"
+      [attr.data-counter]="
+        settings.bankStatement.commentsCount
+          | condition : settings.bankStatement.commentsCount : null
+      "
+      (click)="showModal('comment')"
+    ></ng-icon>
+  </div>
+</div>
+
+@if (viewState.showModalType | boolean) {
+  <ng-shadow
+    (close)="showModal(null)"
+  >
+    @switch (viewState.showModalType) {
+      @case ('comment') {
+        <ng-comments-modal
+          from="merchant-item"
+          mode="view-only"
+          class="c2b-bank-statement-comment-modal"
+          [currentDocument]="settings.bankStatement"
+          (close)="showModal(null)"
+        ></ng-comments-modal>
+      }
+      @case ('decline') {
+        <ng-merchants-item-c2b-bank-statement-decline
+          [document]="settings.bankStatement"
+          [loading]="dataFlags.isSendingBankStatementStatus"
+          (close)="showModal(null)"
+          (save)="declineDocument($event)"
+        ></ng-merchants-item-c2b-bank-statement-decline>
+      }
+      @case ('edit') {
+        <ng-merchants-item-c2b-bank-statement-edit
+          [document]="settings.bankStatement"
+          [loading]="dataFlags.isEditingBankStatementDocument"
+          (close)="showModal(null)"
+          (save)="editDocument($event)"
+        ></ng-merchants-item-c2b-bank-statement-edit>
+      }
+    }
+  </ng-shadow>
+}

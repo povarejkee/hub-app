@@ -1,0 +1,38 @@
+<section *ngLoader="webhookSettings$ | async">
+  <h1 class="header">Extended Webhooks</h1>
+  <p class="description">
+    Switch this option <strong>ON</strong> if you want to get the following
+    additional information during payment processing:
+  </p>
+  <ul class="list">
+    <li>
+      <p class="description">
+        If the <strong>sending</strong> bank approves the payment transaction —
+        you'll receive a webhook notification with the status
+        <strong>'ApprovedByBank'</strong>,
+      </p>
+    </li>
+    <li>
+      <p class="description">
+        If the funds successfully arrive in the beneficiary's bank account —
+        you'll receive a webhook notification with the status
+        <strong>'Settled'</strong>,
+      </p>
+    </li>
+    <li>
+      <p class="description">
+        If the payment fails due to a timeout — you'll get a rejection reason
+        named <strong>'Timeout'</strong>.
+      </p>
+    </li>
+  </ul>
+
+  <ng-form-slider
+    class="control"
+    label="Allow extended webhooks"
+    [formControl]="webhookControl"
+    [falseValue]="false"
+    [trueValue]="true"
+    [ngDisabled]="dataFlags.isSavedWebhookSettings"
+  ></ng-form-slider>
+</section>

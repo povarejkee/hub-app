@@ -1,0 +1,16 @@
+@use 'variables';
+@use 'decoration';
+@use 'fonts.mixins' as fonts-mixins;
+
+:host {
+  width: 100%;
+  max-width: 900px;
+}
+
+.transaction {
+  @include decoration.readonly-form-modal();
+
+  .footer {
+    margin-top: 0px;
+  }
+}

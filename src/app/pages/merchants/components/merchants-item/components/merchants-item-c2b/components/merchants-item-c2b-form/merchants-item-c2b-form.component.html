@@ -1,0 +1,46 @@
+<div class="c2b-form" #ngDeactivateRef [ngDeactivate]="isDisabledDeactivate">
+  @if (mode | equal : 'edit') {
+    <ng-back
+      class="c2b-form-back"
+      [disabled]="loading"
+      (back)="back()"
+    ></ng-back>
+  }
+  @if (notification) {
+    <ng-merchants-item-c2b-notification
+      class="c2b-form-notification"
+      [notification]="notification"
+    ></ng-merchants-item-c2b-notification>
+  }
+  <ng-form-radio
+    class="c2b-form-type"
+    label="Does merchant have own C2B account?"
+    labelDirection="column"
+    [formControl]="typeControl"
+    [options]="typeRadioOptions"
+    [ngDisabled]="loading"
+  ></ng-form-radio>
+
+  <div class="c2b-form-items">
+    @switch (typeControl.value) {
+      @case (false) {
+        <ng-merchants-item-c2b-settlements
+          #settlementsFormRef
+          [settings]="settings"
+          [mode]="mode"
+          (cancel)="back()"
+          (afterRequest)="afterRequest()"
+        ></ng-merchants-item-c2b-settlements>
+      }
+      @case (true) {
+        <ng-merchants-item-c2b-currencies
+          #currenciesFormRef
+          [settings]="settings"
+          [mode]="mode"
+          (cancel)="back()"
+          (afterSave)="afterRequest()"
+        ></ng-merchants-item-c2b-currencies>
+      }
+    }
+  </div>
+</div>

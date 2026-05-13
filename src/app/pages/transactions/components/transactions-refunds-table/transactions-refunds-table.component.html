@@ -1,0 +1,59 @@
+<div class="transactions-refunds-table">
+  <ng-table
+    #tableRef
+    emptyMessage="No refunds yet"
+    headerTitle="Refunds"
+    class="transactions-refunds-table-item"
+    [columns]="columns"
+    [rowsRequest]="refunds$"
+  >
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.columnDef); context: { row: row, column: column }"
+      ></ng-container>
+    </ng-template>
+
+    <div
+      ngProjectAs="after-actions"
+      class="header-actions"
+    >
+      @if (actionMessage) {
+        <span
+          class="header-actions-message fz-12"
+        >
+          {{ actionMessage }}
+        </span>
+      }
+      <button
+        mat-button
+        class="button raised small"
+        [disabled]="disabledMakeRefundBtn"
+        (click)="toggleForm()"
+      >
+        Make Refund
+      </button>
+    </div>
+  </ng-table>
+</div>
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span [attr.data-cell]="column.columnDef">{{ column.cell(row) | defaultValue : '-' }}</span>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <span [attr.data-transaction-status]="row.status | enum : 'refund-status'">
+    {{ column.cell(row) }}
+  </span>
+</ng-template>

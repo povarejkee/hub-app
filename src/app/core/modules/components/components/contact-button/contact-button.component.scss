@@ -1,0 +1,41 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+@use 'mixins';
+
+:host {
+  @include mixins.mobile(850px) {
+    flex-basis: 100%;
+  }
+}
+
+.button {
+  border-radius: 4px;
+  padding: 10px 15px;
+  border: 1px solid variables.$pickledBluewood;
+  color: variables.$pickledBluewood;
+
+  ::ng-deep {
+    .mat-button-wrapper {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  @include mixins.mobile(850px) {
+    display: block;
+  }
+
+  .logo {
+    height: 24px;
+    width: 24px;
+  }
+
+  .text {
+    @include fonts-mixins.font($fz: 16px);
+
+    @include mixins.mobile {
+      font-size: 12px;
+      margin: 0 10px;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+@mixin mobile($mw: 500px) {
+  @media (max-width: $mw) {
+    @content;
+  }
+}
+
+@mixin for-safari {
+  @media not all and (min-resolution: 0.001dpcm) {
+    // todo не работает для Safari
+    @content;
+  }
+}
+
+@mixin cursor-not-allowed {
+  cursor: url('../images/icons/not-allowed.svg'), not-allowed;
+}
+
+@mixin text-ellipsis($nowrap: true) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  @if ($nowrap) {
+    white-space: nowrap;
+  }
+}
+
+@mixin text-ellipsis-multiple-lines($linesCount) {
+  word-wrap: break-word;
+  display: -webkit-box;
+  line-clamp: $linesCount;
+  -webkit-line-clamp: $linesCount;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@function cdn-url($project: 'hub', $path) {
+  @return url('https://cdn.noda.live/storage/projects/#{$project}/#{$path}');
+}

@@ -1,0 +1,117 @@
+<div *ngLoader="cardsWhitelisting$">
+  <ng-table
+    #tableRef
+    headerTitle="Cards Whitelisting"
+    mode="filtered"
+    emptyMessage="No whitelist items added yet"
+    [columns]="columns"
+    [rowsRequest]="cardsWhitelisting$"
+    [hideColumnsToggle]="true"
+  >
+    <button
+      mat-button
+      class="header-action"
+      ngProjectAs="after-actions"
+      (click)="onDownloadCSV()"
+      [disabled]="true"
+    >
+      <ng-icon icon="cloud_download"></ng-icon>
+    </button>
+
+    <ng-button
+      ngProjectAs="after-actions"
+      text="Upload CSV"
+      appearance="stroke"
+      size="small"
+      icon="cloud_upload"
+      iconType="filled"
+      (click)="toggleShowImportModal(true)"
+    ></ng-button>
+
+    <ng-button
+      ngProjectAs="after-actions"
+      text="Add item"
+      icon="add"
+      iconType="filled"
+      size="small"
+      (click)="onAddItem()"
+    ></ng-button>
+
+    <ng-template #TableCellTemplate let-column="column" let-row="row">
+      <ng-container
+        *ngTemplateOutlet="
+          getCellTemplate(column.columnDef);
+          context: { row: row, column: column }
+        "
+      ></ng-container>
+    </ng-template>
+  </ng-table>
+</div>
+
+<ng-template #actionsCellTpl let-column="column" let-row="row">
+  <div class="actions">
+    <button
+      mat-icon-button
+      class="button icon medium"
+      matTooltip="Edit"
+      (click)="onEditItem(row)"
+    >
+      <ng-icon type="outlined" icon="edit"></ng-icon>
+    </button>
+
+    <button
+      mat-icon-button
+      class="button icon medium"
+      matTooltip="Delete"
+      (click)="onRemoveItem(row)"
+    >
+      <ng-icon icon="delete"></ng-icon>
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #defaultCellTpl let-column="column" let-row="row">
+  <span data-cell-content class="cell">
+    {{ column.cell(row) }}
+  </span>
+</ng-template>
+
+@if (viewFlags.isShowEditModal) {
+  <ng-shadow
+    (close)="toggleShowEditItemModal(false)"
+  >
+    <ng-cards-whitelisting-edit-modal
+      [mode]="viewState.editModalType"
+      [loading]="dataFlags.isEditing"
+      [whitelisting]="whitelisting$ | async"
+      (close)="toggleShowEditItemModal(false)"
+      (save)="editCardWhitelisting($event)"
+    ></ng-cards-whitelisting-edit-modal>
+  </ng-shadow>
+}
+
+@if (viewFlags.isShowImportModal) {
+  <ng-shadow
+    [disabled]="dataFlags.isImporting"
+    (close)="toggleShowImportModal(false)"
+  >
+    <ng-cards-whitelisting-import-modal
+      [loading]="dataFlags.isImporting"
+      (close)="toggleShowImportModal(false)"
+      (submit)="importWhitelisting($event)"
+    ></ng-cards-whitelisting-import-modal>
+  </ng-shadow>
+}
+
+@if (viewFlags.isShowImportConfirmModal) {
+  <ng-shadow
+    (close)="toggleShowConfirmImportModal(false)"
+  >
+    <ng-cards-whitelisting-import-confirm-modal
+      [loading]="dataFlags.isConfirmingImport"
+      [importResponse]="viewState.importResponse"
+      (close)="toggleShowConfirmImportModal(false)"
+      (submit)="confirmImport($event)"
+    ></ng-cards-whitelisting-import-confirm-modal>
+  </ng-shadow>
+}

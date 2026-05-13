@@ -1,0 +1,36 @@
+@use 'variables.scss';
+
+.history {
+  margin: 0 auto;
+  max-width: 900px;
+
+  // TODO:
+  // эта портянка костыльно скрывает неиспользуемые контролы в таблице
+  // однако решить это можно в самом компоненте ng-table с помощью пары геттеров и ng-if
+  ::ng-deep {
+    .header {
+      &-actions {
+        button:nth-child(2) {
+          display: none;
+        }
+      }
+
+      .after-actions {
+        display: none !important;
+      }
+    }
+  }
+}
+
+.manager {
+  font-weight: bold;
+  white-space: initial;
+}
+
+.comment {
+  white-space: initial;
+}
+
+.time {
+  color: variables.$cadetBlue;
+}

@@ -1,0 +1,83 @@
+<section
+  *ngLoader="merchant() as merchant"
+  class="section merchant-item"
+>
+  @if (isShowHeader) {
+    <header class="header">
+      <div class="header-top archivo">
+        <h6 class="adaptive-header">
+          <span class="truncated-text">&ldquo;{{ merchant.name }}</span>
+          <span class="non-truncated-text">&rdquo; details</span>
+        </h6>
+        <div class="header-actions">
+          <ng-button
+            size="medium"
+            text="Go to Contract Data"
+            (action)="goToContractData()"
+          />
+          @if (isShowLegalDocsActions) {
+            <ng-container [ngTemplateOutlet]="documentsTpl" />
+          }
+        </div>
+      </div>
+      <ng-nav-tabs
+        class="header-nav"
+        [options]="navOptions()"
+      />
+    </header>
+  }
+
+  <div [class.pt-16]="isShowHeader">
+    <router-outlet />
+  </div>
+</section>
+
+<ng-template #documentsTpl>
+  <div
+    *hideForRoles="'Sale'"
+    animate.enter="slide-right-enter"
+    animate.leave="slide-right-leave"
+    class="documents-actions"
+  >
+    <button
+      mat-button
+      class="button stroke small add-request-btn"
+      (click)="showAddRequestModal()"
+    >
+      Add request
+    </button>
+    <ng-button
+      appearance="stroke"
+      size="small"
+      text="Notify merchant"
+      [loading]="dataFlags.isNotifyDocuments()"
+      (action)="dataService.notifyDocuments()"
+    />
+  </div>
+</ng-template>
+
+@if (viewState.declineModal() | boolean) {
+  <ng-shadow (close)="viewService.toggleDeclineModal(null)">
+    <ng-merchants-item-decline
+      class="modal"
+      [document]="dataService.getFormDocument(viewState.declineModal())"
+      [loading]="dataState.declinedDocument() | boolean"
+      [type]="viewState.declineModal()"
+      (close)="viewService.toggleDeclineModal(null)"
+      (save)="declineDocumentModal($event, viewState.declineModal())"
+    />
+  </ng-shadow>
+}
+
+@if (viewState.editModal() | boolean) {
+  <ng-shadow (close)="viewService.toggleEditModal(null)">
+    <ng-merchants-item-edit
+      class="modal"
+      [document]="dataService.getFormDocument(viewState.editModal())"
+      [loading]="dataState.editedDocument() | boolean"
+      [type]="viewState.editModal()"
+      (close)="viewService.toggleEditModal(null)"
+      (save)="editDocumentModel($event, viewState.editModal())"
+    />
+  </ng-shadow>
+}

@@ -1,0 +1,27 @@
+.business-activities {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__checkbox {
+    display: inline-block;
+    margin: 8px 0 16px;
+  }
+
+  &__form-licensing {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  &__form-turnover-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  &__business-model {
+    margin: 32px 0 8px;
+  }
+}

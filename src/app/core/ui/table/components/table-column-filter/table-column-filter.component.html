@@ -1,0 +1,48 @@
+<div class="filter">
+  @switch (filterOption.params.controlType) {
+    @case ('input-text') {
+      <ng-form-input
+        mode="table"
+        class="form-control"
+        [allowNegativeNumbers]="filterOption.params?.allowNegativeNumbers | defaultValue : false"
+        [dropSpecialCharacters]="filterOption.params?.dropSpecialCharacters | defaultValue : false"
+        [locator]="filterOption.id"
+        [mask]="filterOption.params?.mask | defaultValue : null"
+        [maskType]="$any(filterOption.params?.maskType | defaultValue : 'default')"
+        [ngModel]="query[filterOption.id]"
+        [type]="filterOption.params.type"
+        (ngModelChange)="changeValue($event)"
+      ></ng-form-input>
+    }
+    @case ('input-number') {
+      <ng-form-input-number
+        mode="table"
+        class="form-control"
+        [float]="filterOption.params?.float | defaultValue : 0"
+        [locator]="filterOption.id"
+        [maskType]="$any(filterOption.params?.maskType | defaultValue : 'default')"
+        [ngModel]="query[filterOption.id]"
+        (ngModelChange)="changeValue($event)"
+      ></ng-form-input-number>
+    }
+    @case ('select') {
+      <ng-form-select
+        mode="table"
+        class="form-control"
+        [locator]="filterOption.id"
+        [ngModel]="query[filterOption.id]"
+        [options]="filterOption.params.options"
+        (ngModelChange)="changeValue($event)"
+      ></ng-form-select>
+    }
+    @case ('date-range') {
+      <ng-form-date-range-picker
+        mode="table"
+        class="form-control"
+        [formControl]="dateRangeControl"
+        [locator]="filterOption.id"
+        (ngModelChange)="changeDateRange($event)"
+      ></ng-form-date-range-picker>
+    }
+  }
+</div>

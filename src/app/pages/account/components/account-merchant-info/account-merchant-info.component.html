@@ -1,0 +1,53 @@
+<div class="info">
+  <div class="info-item">
+    <span class="info-item-label">Api key:</span>
+    <ng-form-input
+      class="info-item-value"
+      [readonly]="true"
+      [copy]="true"
+      [ngModel]="merchant.apiKey"
+    ></ng-form-input>
+  </div>
+  @if (merchant.signKey | boolean) {
+    <div class="info-item">
+      <span class="info-item-label">Sign key:</span>
+      <ng-form-input
+        class="info-item-value"
+        [readonly]="true"
+        [copy]="true"
+        [encrypt]="true"
+        [ngModel]="merchant.signKey"
+      >
+        <span class="notifications" ngProjectAs="after-content">
+          Do not share this key with unauthorized persons
+        </span>
+      </ng-form-input>
+    </div>
+  }
+
+  @if (merchant.testApiKey | boolean) {
+    <div class="info-item">
+      <span class="info-item-label">Test api key:</span>
+      <ng-form-input
+        class="info-item-value"
+        [readonly]="true"
+        [copy]="true"
+        [ngModel]="merchant.testApiKey"
+      >
+      </ng-form-input>
+    </div>
+  }
+  @if (merchant.testSignKey | boolean) {
+    <div class="info-item">
+      <span class="info-item-label">Test sign key:</span>
+      <ng-form-input
+        class="info-item-value"
+        [readonly]="true"
+        [copy]="true"
+        [encrypt]="true"
+        [ngModel]="merchant.testSignKey"
+      >
+      </ng-form-input>
+    </div>
+  }
+</div>

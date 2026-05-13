@@ -1,0 +1,117 @@
+<table tuiTable>
+  <tbody tuiTbody>
+    @for (row of rows(); track row) {
+      @if (row | map: isShowRow) {
+        <tr>
+          <td
+            tuiTd
+            [innerHTML]="row.name"
+          ></td>
+          <td tuiTd>
+            @switch (true) {
+              @case (row?.rowId | equal: 'industryType') {
+                <ng-container
+                  *ngTemplateOutlet="cellValueTpl; context: { $implicit: stringifyIndustryType() }"
+                />
+              }
+              @case (row?.rowId | equal: 'typeOfBusiness') {
+                <ng-container
+                  *ngTemplateOutlet="
+                    cellValueTpl;
+                    context: { $implicit: stringifyTypeOfBusiness() }
+                  "
+                />
+              }
+              @case (row?.rowId | equal: 'skype') {
+                <ng-container
+                  *ngTemplateOutlet="
+                    cellValueTpl;
+                    context: { $implicit: $any(data())[row.rowId] | affix: '@' : 'begin' }
+                  "
+                />
+              }
+              @case ($any(row?.rowId) | equal: 'role') {
+                <ng-container
+                  *ngTemplateOutlet="cellValueTpl; context: { $implicit: stringifyRole() }"
+                />
+              }
+              @case (row?.rowId | equal: 'isPoliticallyExposedPerson') {
+                <ng-container
+                  *ngTemplateOutlet="
+                    cellValueTpl;
+                    context: { $implicit: data()[row.rowId] | condition: 'Yes' : 'No' }
+                  "
+                />
+              }
+              @case (row?.hasCurrency) {
+                <ng-container
+                  *ngTemplateOutlet="
+                    cellValueTpl;
+                    context: {
+                      $implicit: data()[row.rowId] | maskito: options | affix: '€' : 'begin',
+                    }
+                  "
+                />
+              }
+              @case (row?.hasDate) {
+                <ng-container
+                  *ngTemplateOutlet="
+                    cellValueTpl;
+                    context: {
+                      $implicit: $any(data())[row.rowId] | date: 'dd-MM-yyyy',
+                    }
+                  "
+                />
+              }
+              @case (row?.includesCountry) {
+                @let phoneNumber = $any(data())[row.rowId]?.phoneNumber | maskito: phoneOptions;
+                @let countryName = stringifyCountries()($any(data())[row.rowId]);
+                @let cellData =
+                  row.rowId | equal: 'phoneDetails' | condition: phoneNumber : countryName;
+
+                <div class="flex-cell">
+                  @if (data()[row.rowId]) {
+                    @let countryCode =
+                      row.rowId
+                        | equal: 'phoneDetails'
+                        | condition: $any(data())[row.rowId]?.countryCode : data()[row.rowId];
+
+                    <ng-flag
+                      size="xs"
+                      [country]="countryCode"
+                    />
+                  }
+
+                  @if (!countries$.loading()) {
+                    <ng-container
+                      *ngTemplateOutlet="
+                        cellValueTpl;
+                        context: {
+                          $implicit: cellData,
+                        }
+                      "
+                    />
+                  }
+                </div>
+              }
+              @default {
+                <ng-container
+                  *ngTemplateOutlet="cellValueTpl; context: { $implicit: data()[row.rowId] }"
+                />
+              }
+            }
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>
+
+<ng-template
+  #cellValueTpl
+  let-value
+>
+  <span [class.missed-value]="!value">
+    {{ value | defaultValue: 'Data is missing' }}
+  </span>
+</ng-template>

@@ -1,0 +1,16 @@
+@use 'variables';
+
+.c2b-settings-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+
+  &-label {
+    color: variables.$grayElegant;
+  }
+
+  &-value {
+    font-weight: 600;
+  }
+}

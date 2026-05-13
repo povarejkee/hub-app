@@ -1,0 +1,32 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+:host {
+  grid-column: span 2;
+  margin-top: 40px;
+}
+
+.fees-data {
+  &__header {
+    @include fonts-mixins.font($fz: 15px, $color: variables.$sambucus, $fw: 600);
+
+    line-height: 140%;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+  }
+
+  &__form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+
+    @media (max-width: 972px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__percent-icon {
+    font-size: 24px;
+    color: variables.$cadetBlue;
+  }
+}

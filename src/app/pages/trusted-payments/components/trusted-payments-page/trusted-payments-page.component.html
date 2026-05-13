@@ -1,0 +1,52 @@
+<section
+  *ngLoader="trustedPayments$ | async as trustedPayments"
+  #ngDeactivateRef
+  class="section trusted"
+  [ngDeactivate]="disabledDeactivate"
+>
+  <header class="header archivo">
+    <h2 class="adaptive-header">Trusted payments</h2>
+  </header>
+
+  <section class="trusted-form">
+    <div class="description">
+      <p>
+        Utilize Trusted Payments for instant fund transfers to your customer balance,
+        <span>boosting customer loyalty,</span>
+        and
+        <span>enhancing your site's turnover.</span>
+        This feature exclusively caters to
+        <span>Non-Instant bank payments,</span>
+        eliminating the need for prolonged waiting periods.
+      </p>
+
+      <p>
+        <span>If you have any question, please</span>
+        <a
+          class="to-manager"
+          (click)="toWelcomeScreen()"
+        >
+          ask your manager.
+        </a>
+      </p>
+    </div>
+
+    <div class="toggle">
+      <mat-slide-toggle
+        [formControl]="isEnabledControl"
+        [ngDisabled]="dataFlags.isSavingForm"
+        (change)="toggleTrustedPayments($event)"
+      >
+        Allow trusted payments
+      </mat-slide-toggle>
+    </div>
+
+    @if (trustedPayments.isEnabled) {
+      <div
+        class="content"
+      >
+        <ng-trusted-payments-form #trustedPaymentsFormRef />
+      </div>
+    }
+  </section>
+</section>

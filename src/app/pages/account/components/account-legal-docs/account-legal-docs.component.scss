@@ -1,0 +1,99 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.legal-docs {
+  .document-addition {
+    display: flex;
+    align-items: center;
+
+    .notice {
+      margin-left: 36px;
+
+      @include fonts-mixins.font-description($fz: 15px);
+    }
+  }
+
+  .table {
+    .status-text {
+      @include fonts-mixins.font(14px, $fw: 400);
+
+      &.disabled {
+        color: variables.$cadetBlue;
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 18px;
+
+    &-send {
+      width: 100%;
+      max-width: 400px;
+    }
+  }
+}
+
+.name-cell {
+  display: flex;
+  flex-direction: column;
+
+  .title {
+    @include fonts-mixins.font-bold-title(12px);
+  }
+
+  .description {
+    @include fonts-mixins.font-description(12px);
+  }
+}
+
+.status-wrapper {
+  display: flex;
+
+  .reason-icon {
+    color: variables.$disabledFont;
+    margin-left: 6px;
+  }
+}
+
+.file-and-actions {
+  display: flex;
+  align-items: center;
+  width: 375px;
+
+  .comment-icon,
+  .deletion {
+    color: variables.$purpleHeart;
+    margin-left: 16px;
+  }
+}
+
+.reason-icon,
+.comment-icon,
+.delete-icon {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.comment-icon {
+  position: relative;
+
+  &.disabled {
+    opacity: 0.5;
+  }
+
+  &::before {
+    content: attr(data-counter);
+    font-size: 11px;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.account-legal-docs-modal {
+  width: 100%;
+  max-width: 450px;
+}

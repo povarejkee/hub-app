@@ -1,0 +1,103 @@
+<div class="refills-and-nettings">
+  <ng-table
+    #tableRef
+    emptyMessage="No data yet"
+    headerTitle="Refills & Nettings"
+    mode="filtered"
+    [columns]="columns"
+    [fixedLayout]="true"
+    [rowsRequest]="refillsAndNettings$"
+  >
+    <ng-button
+      *hideForRoles="'Sale'"
+      icon="add"
+      iconType="outlined"
+      ngProjectAs="after-actions"
+      size="small"
+      text="Add Refill"
+      (action)="openCreatingForm('refill')"
+    ></ng-button>
+
+    <ng-button
+      *hideForRoles="'Sale'"
+      icon="add"
+      iconType="outlined"
+      ngProjectAs="after-actions"
+      size="small"
+      text="Add Netting"
+      (action)="openCreatingForm('netting')"
+    ></ng-button>
+
+    <ng-template
+      #TableCellTemplate
+      let-column="column"
+      let-row="row"
+    >
+      <ng-container
+        *ngTemplateOutlet="getCellTemplate(column.columnDef); context: { row: row, column: column }"
+      ></ng-container>
+    </ng-template>
+  </ng-table>
+
+  <ng-template
+    #defaultCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <span data-cell-content>{{ column.cell(row) | defaultValue : '-' }}</span>
+  </ng-template>
+
+  <ng-template
+    #typeCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <ng-icon
+      class="type-cell"
+      [icon]="getTypeIcon(row.type)"
+      [matTooltip]="row.type | enum : 'refills-and-nettings-type'"
+    ></ng-icon>
+  </ng-template>
+
+  <ng-template
+    #currencyCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <span class="currency-cell">{{ column.cell(row) | defaultValue : '-' }}</span>
+  </ng-template>
+
+  <ng-template
+    #statusCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <ng-status
+      [title]="column.cell(row)"
+      [type]="
+        row.status
+          | enum : 'refills-and-nettings-status'
+          | enum : 'refills-and-nettings-status-type'
+      "
+    ></ng-status>
+  </ng-template>
+
+  <ng-template
+    #actionsCellTpl
+    let-column="column"
+    let-row="row"
+  >
+    <button
+      mat-icon-button
+      matTooltip="Edit"
+      class="button icon medium"
+      [disabled]="row.status | enum : 'refills-and-nettings-status' | equal : 'Rejected'"
+      (click)="openEditingForm(row)"
+    >
+      <ng-icon
+        icon="edit"
+        type="outlined"
+      ></ng-icon>
+    </button>
+  </ng-template>
+</div>

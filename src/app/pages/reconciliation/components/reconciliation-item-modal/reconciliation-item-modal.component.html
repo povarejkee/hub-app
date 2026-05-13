@@ -1,0 +1,48 @@
+<section
+  *ngLoader="reconciliation$ | async as reconciliation"
+  class="reconciliation-details readonly-modal"
+>
+  <div class="header">
+    <h6 class="header-text">Reconciliation Details</h6>
+    <ng-icon
+      icon="close"
+      matTooltip="Close"
+      class="header-close-icon"
+      (click)="close()"
+    />
+  </div>
+
+  <div class="content">
+    <ng-reconciliation-item-main-form [reconciliation]="reconciliation" />
+    <ng-reconciliation-item-data-to-match [reconciliation]="reconciliation" />
+  </div>
+
+  <div class="actions">
+    <button
+      mat-button
+      class="button stroke action-button actions-item"
+      (click)="close()"
+    >
+      Cancel
+    </button>
+
+    <div class="actions-item">
+      <button
+        mat-button
+        class="button stroke action-button"
+        [disabled]="isDisabledReset"
+        (click)="reset()"
+      >
+        Reset
+      </button>
+      <ng-button
+        size="small"
+        text="Save"
+        class="action-button"
+        [fullWidth]="true"
+        [loading]="dataFlags.isSavingReconciliation()"
+        (action)="save()"
+      />
+    </div>
+  </div>
+</section>

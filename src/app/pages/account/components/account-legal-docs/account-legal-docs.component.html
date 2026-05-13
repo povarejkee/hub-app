@@ -1,0 +1,161 @@
+@if (columns) {
+  <div
+    class="legal-docs"
+  >
+    <div class="document-addition">
+      <ng-button
+        icon="add"
+        iconType="filled"
+        size="medium"
+        text="Add document"
+        [disabled]="viewFlags.isDisabledAddDocument"
+        (action)="showDocumentAddModal(true)"
+      />
+      <p class="notice">
+        Please note that adding additional documents can significantly decrease reviewing time.
+      </p>
+    </div>
+    <ng-table
+      #tableRef
+      emptyMessage="No documents are requested"
+      mode="transparent"
+      class="table"
+      [columns]="columns"
+      [rowsRequest]="documents$"
+    >
+      <ng-template
+        #TableCellTemplate
+        let-column="column"
+        let-row="row"
+      >
+        <ng-container
+          *ngTemplateOutlet="getCellTemplate(column.type); context: { row: row, column: column }"
+        />
+      </ng-template>
+    </ng-table>
+  </div>
+}
+
+<ng-template
+  #defaultCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <div class="name-cell">
+    <span
+      data-cell-content
+      class="title"
+    >
+      {{ column.cell(row) | defaultValue : '-' }}
+    </span>
+    @if (row.description) {
+      <span
+        data-table-details-text
+        class="description"
+      >
+        {{ row.description }}
+      </span>
+    }
+  </div>
+</ng-template>
+
+<ng-template
+  #statusCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <div
+    data-locator="legal-doc-status"
+    class="status-wrapper"
+  >
+    <ng-status
+      [title]="column.cell(row)"
+      [type]="row.status | enum : 'document-status' | enum : 'document-status-type'"
+    />
+    @if (row.status | enum : 'document-status' | equal : 'Rejected') {
+      <ng-icon
+        icon="info"
+        type="outlined"
+        class="reason-icon"
+        [matTooltip]="row.rejectReason"
+      />
+    }
+  </div>
+</ng-template>
+
+<ng-template
+  #fileCellTpl
+  let-column="column"
+  let-row="row"
+>
+  <div class="file-and-actions">
+    @if (merchant) {
+      <ng-upload-file
+        #fileUploadRef
+        [loading]="isLoadingUploadFile(row)"
+        [payloadData]="row"
+        [remove]="
+          row.status | enum : 'document-status' | exist : ['In review', 'Rejected', 'Requested']
+        "
+        [upload]="row.status | enum : 'document-status' | notEqual : 'Accepted'"
+        [url]="row.url"
+        (changeFile)="sendDocuments($event)"
+      />
+    }
+
+    @if (!dataFlags.isSavedDocuments || !dataFlags.isLoadingDeletion) {
+      <ng-icon
+        icon="chat_bubble_outline"
+        class="comment-icon"
+        [attr.data-counter]="row.commentsCount | condition : row.commentsCount : null"
+        [class.disabled]="isDisabledCommentsOpening"
+        (click)="showDocumentCommentModal(true, row)"
+      />
+    }
+
+    @if (isCanDelete(row)) {
+      <div
+        class="deletion"
+        >
+        @if (isLoadingDelete(row)) {
+          <ng-spinner
+            diameter="20"
+          />
+        } @else {
+          <ng-icon
+            icon="delete"
+            class="delete-icon"
+            (click)="delete(row)"
+          />
+        }
+      </div>
+    }
+  </div>
+</ng-template>
+
+@if (viewFlags.isShowDocumentAddModal) {
+  <ng-shadow
+    (close)="showDocumentAddModal(false)"
+  >
+    <ng-account-legal-docs-add
+      class="account-legal-docs-modal"
+      [loading]="dataFlags.isSavedDocuments"
+      (add)="addDocument($event)"
+      (close)="showDocumentAddModal(false)"
+    />
+  </ng-shadow>
+}
+
+@if (viewFlags.isShowDocumentCommentModal) {
+  <ng-shadow
+    (close)="showDocumentCommentModal(false)"
+  >
+    <ng-comments-modal
+      class="account-legal-docs-modal"
+      [currentDocument]="currentDocument$ | async"
+      [from]="from"
+      (add)="sendComment($event)"
+      (close)="showDocumentCommentModal(false)"
+    />
+  </ng-shadow>
+}

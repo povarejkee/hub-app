@@ -1,0 +1,155 @@
+<div class="business-activities">
+  <h4 class="pt-16 assets-text-service-h2">Business activities</h4>
+
+  <fieldset
+    [formGroupName]="controlKey()"
+    [ngDependentValidators]="validationRules"
+  >
+    <assets-control
+      label="Industry sector"
+      tuiTextfieldSize="m"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <ng-form-autocomplete
+        data-locator="Industry sector"
+        formControlName="industryType"
+        [options]="industryTypes"
+      >
+        Select your industry sector
+      </ng-form-autocomplete>
+    </assets-control>
+
+    <assets-control
+      label="This activity requires regulatory licensing"
+      class="business-activities__checkbox checkbox-label"
+    >
+      <input
+        data-locator="This activity requires regulatory licensing"
+        formControlName="industryRequiresRegulatoryLicensing"
+        tuiSwitch
+        type="checkbox"
+        [showIcons]="false"
+      />
+    </assets-control>
+
+    @if (industryRequiresRegulatoryLicensingControl.value) {
+      <div
+        animate.enter="slide-down-fade-enter"
+        animate.leave="slide-down-fade-leave"
+        class="business-activities__form-licensing"
+      >
+        <assets-control
+          label="License number"
+          tuiTextfieldSize="m"
+          [tuiTextfieldLabelOutside]="true"
+        >
+          <tui-input
+            data-locator="License number"
+            formControlName="licenseNumber"
+          >
+            Enter your license number
+          </tui-input>
+        </assets-control>
+
+        <assets-control
+          label="Licensing country"
+          tuiTextfieldSize="m"
+          [tuiTextfieldLabelOutside]="true"
+        >
+          <ng-form-autocomplete-country
+            data-locator="Licensing country"
+            formControlName="licensingCountry"
+            [countries]="countriesSignal()"
+          >
+            Select licensing country
+          </ng-form-autocomplete-country>
+        </assets-control>
+      </div>
+    }
+
+    <h5 class="business-activities__business-model assets-text-service-h3">Business model</h5>
+
+    <assets-control
+      label="Describe your products, services and how you generate revenue"
+      class="control"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-textarea
+        data-locator="Business model"
+        formControlName="businessModel"
+      >
+        Please provide a detailed description of your business activities
+      </tui-textarea>
+    </assets-control>
+
+    <div class="business-activities__form-turnover-info">
+      <assets-control
+        label="Previous year actual turnover"
+        tuiTextfieldSize="m"
+        [tuiTextfieldIconLeft]="euroIcon"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="Previous year actual turnover"
+          formControlName="previousYearActualTurnover"
+          [maskito]="previousYearActualTurnoverMask"
+          [tuiUnmaskHandler]="unmaskAmount"
+        >
+          0
+        </tui-input>
+      </assets-control>
+      <assets-control
+        label="Expected monthly turnover"
+        tuiTextfieldSize="m"
+        [tuiTextfieldIconLeft]="euroIcon"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="Expected monthly turnover"
+          formControlName="expectedMonthlyTurnover"
+          [maskito]="maskitoNumberMask10B"
+          [tuiUnmaskHandler]="unmaskAmount"
+        >
+          0
+        </tui-input>
+      </assets-control>
+      <assets-control
+        label="Average transaction value"
+        tuiTextfieldSize="m"
+        [tuiTextfieldIconLeft]="euroIcon"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="Average transaction value"
+          formControlName="averageTransactionValue"
+          [maskito]="maskitoNumberMask100K"
+          [tuiUnmaskHandler]="unmaskAmount"
+        >
+          0
+        </tui-input>
+      </assets-control>
+      <assets-control
+        label="Max single transaction value"
+        tuiTextfieldSize="m"
+        [tuiTextfieldIconLeft]="euroIcon"
+        [tuiTextfieldLabelOutside]="true"
+      >
+        <tui-input
+          data-locator="Max single transaction value"
+          formControlName="highestTransaction"
+          [maskito]="maskitoNumberMask100K"
+          [tuiUnmaskHandler]="unmaskAmount"
+        >
+          0
+        </tui-input>
+      </assets-control>
+    </div>
+  </fieldset>
+</div>
+
+<ng-template #euroIcon>
+  <assets-icon
+    icon="euro"
+    class="assets-control-status-icon"
+  />
+</ng-template>

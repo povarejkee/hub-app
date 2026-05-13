@@ -1,0 +1,88 @@
+<div class="contacts">
+  <h4 class="pt-16 assets-text-service-h2">Contact information</h4>
+
+  <fieldset
+    class="contacts__form"
+    [formGroupName]="controlKey()"
+  >
+    <assets-control
+      label="Full name"
+      tuiTextfieldSize="m"
+      class="contacts__long-field"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="contactName"
+        formControlName="contactName"
+      >
+        Your full name
+      </tui-input>
+    </assets-control>
+    <assets-control
+      label="Business email"
+      tuiTextfieldSize="m"
+      class="contacts__long-field"
+      [disabled]="true"
+      [tuiTextfieldIconLeft]="emailIconTpl"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="email"
+        formControlName="email"
+      >
+        example&#64;mail.com
+      </tui-input>
+    </assets-control>
+    <assets-control
+      label="Telegram (optional)"
+      tuiTextfieldSize="m"
+      [tuiTextfieldIconLeft]="telegramIconTpl"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="telegram"
+        formControlName="telegram"
+      >
+        phone number / &#64;name
+      </tui-input>
+    </assets-control>
+    <ng-form-phone-number
+      label="Phone or WhatsApp number"
+      locator="phoneDetails"
+      placeholder="000-00-00"
+      tuiTextfieldSize="m"
+      [countryCodeControl]="countryCodeControl()"
+      [phoneNumberControl]="phoneNumberControl()"
+    />
+
+    <assets-control
+      label="Personal email (optional)"
+      tuiTextfieldSize="m"
+      class="contacts__long-field"
+      [tuiTextfieldIconLeft]="emailIconTpl"
+      [tuiTextfieldLabelOutside]="true"
+    >
+      <tui-input
+        data-locator="personal email"
+        formControlName="personalEmail"
+      >
+        example&#64;mail.com
+      </tui-input>
+    </assets-control>
+  </fieldset>
+</div>
+
+<ng-template #emailIconTpl>
+  <assets-icon
+    icon="mail"
+    class="icon"
+    [size]="20"
+  />
+</ng-template>
+<ng-template #telegramIconTpl>
+  <assets-icon
+    icon="telegram"
+    class="icon"
+    [size]="20"
+  />
+</ng-template>

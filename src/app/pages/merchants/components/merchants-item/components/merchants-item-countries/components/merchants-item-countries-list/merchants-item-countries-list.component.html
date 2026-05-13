@@ -1,0 +1,15 @@
+<ul class="countries-list">
+  @if (countries.length) {
+    @for (country of countries; track country.code) {
+      <ng-merchants-item-country
+        animate.enter="scale-enter"
+        class="countries-list-item"
+        [country]="country"
+        [type]="type"
+        (select)="select($event)"
+      />
+    }
+  } @else {
+    <p class="empty-text">{{ emptyMessage }}</p>
+  }
+</ul>

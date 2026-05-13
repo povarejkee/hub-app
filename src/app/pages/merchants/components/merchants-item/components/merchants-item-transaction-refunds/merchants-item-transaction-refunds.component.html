@@ -1,0 +1,28 @@
+<div class="transactions-refunds-table">
+  <ng-table
+    #tableRef
+    class="transactions-refunds-table-item"
+    emptyMessage="No refunds yet"
+    headerTitle="Refunds"
+    [columns]="columns"
+    [rowsRequest]="refunds$"
+  >
+    <ng-template #TableCellTemplate let-column="column" let-row="row">
+      <ng-container
+        *ngTemplateOutlet="
+          getCellTemplate(column.columnDef);
+          context: { row: row, column: column }
+        "
+      ></ng-container>
+    </ng-template>
+  </ng-table>
+</div>
+
+<ng-template #defaultCellTpl let-row="row" let-column="column">
+  <span>{{ column.cell(row) }}</span>
+</ng-template>
+<ng-template #statusCellTpl let-row="row" let-column="column">
+  <span [attr.data-transaction-status]="row.status | enum: 'refund-status'">{{
+    column.cell(row)
+  }}</span>
+</ng-template>

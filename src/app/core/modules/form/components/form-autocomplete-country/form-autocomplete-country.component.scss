@@ -1,0 +1,6 @@
+.option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--assets-textfield-input-color, var(--assets-color-text-neutral-main));
+}

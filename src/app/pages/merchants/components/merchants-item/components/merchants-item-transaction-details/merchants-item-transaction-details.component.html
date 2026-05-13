@@ -1,0 +1,39 @@
+<!-- ngSelector="body"
+[ngSelectorStyles]="{ overflow: 'hidden' }" -->
+<article
+  *ngLoader="displayableTransaction"
+  class="transaction readonly-modal"
+>
+  <div class="header">
+    <h6 class="header-text">Transaction Details</h6>
+    <ng-icon
+      icon="close"
+      matTooltip="Close"
+      class="header-close-icon"
+      (click)="close()"
+    ></ng-icon>
+  </div>
+  <div class="content">
+    @for (part of displayableTransaction | keyvalue; track $index) {
+      <div
+        class="part"
+      >
+        <h6 class="part-title">{{ getPartTitle(part.key) }}</h6>
+        <div class="part-controls">
+          @for (field of $any(part.value) | keyvalue; track $index) {
+            <ng-form-input
+              class="form-control"
+              [hint]="getFieldHint($any(field.key))"
+              [label]="getFieldLabel(part.key, $any(field.key))"
+              [ngModel]="getFieldValue($any(field.value), $any(field.key))"
+              [readonly]="true"
+            ></ng-form-input>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  <div class="footer">
+    <ng-content select="after-parts" />
+  </div>
+</article>

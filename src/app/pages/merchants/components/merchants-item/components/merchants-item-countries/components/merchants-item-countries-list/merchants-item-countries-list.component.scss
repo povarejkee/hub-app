@@ -1,0 +1,11 @@
+@use 'variables';
+
+.countries-list {
+  &-item {
+    display: block;
+  }
+
+  .empty-text {
+    color: variables.$cadetBlue;
+  }
+}

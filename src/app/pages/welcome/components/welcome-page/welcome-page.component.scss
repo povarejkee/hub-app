@@ -1,0 +1,17 @@
+.welcome {
+  padding: 20px 30px 17px;
+
+  &-main {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    align-items: flex-start;
+
+    .steps {
+      flex-grow: 1;
+    }
+
+    .manager {
+    }
+  }
+}

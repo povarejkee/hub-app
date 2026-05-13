@@ -1,0 +1,45 @@
+@use 'variables';
+
+.reports {
+  .report-status {
+    text-transform: uppercase;
+    font-weight: bold;
+
+    &[data-report-status='Processing'] {
+      color: variables.$disabledFont;
+    }
+
+    &[data-report-status='Failed'] {
+      color: variables.$pickledBluewood;
+    }
+
+    &[data-report-status='Done'] {
+      color: variables.$success-color;
+    }
+  }
+
+  .type-cell {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    .icon {
+      color: var(--assets-color-icon-neutral-secondary);
+    }
+  }
+
+  .actions {
+    display: flex;
+    width: 60px;
+    justify-content: space-between;
+    gap: 10px;
+
+    .download {
+      display: flex;
+
+      .loading-icon {
+        animation: rotate 2s linear infinite;
+      }
+    }
+  }
+}

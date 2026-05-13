@@ -1,0 +1,19 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.add-merchant-modal {
+  width: 100%;
+  max-width: 400px;
+}
+
+.is-active-cell-text {
+  color: #e74141;
+
+  &.active {
+    color: #5aef0d;
+  }
+}
+
+.default {
+  margin: 0 auto;
+}

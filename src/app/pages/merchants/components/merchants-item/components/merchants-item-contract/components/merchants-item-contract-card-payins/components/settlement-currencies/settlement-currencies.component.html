@@ -1,0 +1,63 @@
+<div class="settlement-currencies">
+  <h4 class="pt-16 assets-text-body-xl-bold">Settlement currencies</h4>
+
+  <fieldset
+    class="settlement-currencies__form"
+    [formGroupName]="controlKey()"
+  >
+    @if (settlementCurrenciesControl().value?.length) {
+      <div class="settlement-currencies__cards">
+        @for (
+          settlementCurrency of settlementCurrenciesControl().value;
+          track settlementCurrency.currency
+        ) {
+          <ng-settlement-currencies-card
+            [class.active]="activeSettlementCurrency()?.index | equal: $index"
+            [class.enabled]="!contractState.isCardPayinsFormDisabled()"
+            [editable]="!contractState.isCardPayinsFormDisabled()"
+            [index]="$index"
+            [settlementCurrency]="settlementCurrency"
+            (delete)="onDeleteCurrencies($event)"
+            (edit)="onEditCurrencies($event)"
+          />
+        }
+      </div>
+    }
+
+    @if (!contractState.isCardPayinsFormDisabled()) {
+      <button
+        appearance="outline"
+        data-locator="Add additional settlement currency"
+        size="s"
+        tuiButton
+        type="button"
+        class="settlement-currencies__btn"
+        (click)="openModal()"
+      >
+        <assets-icon
+          icon="add"
+          class="icon-close"
+        />
+        Additional settlement currency
+      </button>
+    }
+  </fieldset>
+</div>
+
+<ng-modal-v2
+  #modal
+  size="l"
+  [handleClose]="closeModal"
+  [heading]="modalHeading()"
+  [isClosableByOutsideClick]="true"
+>
+  @if (modal.isOpen()) {
+    <ng-settlement-currency-form
+      [activeSettlementCurrency]="activeSettlementCurrency()"
+      [currencies]="availableCurrencies()"
+      [globallyDisabledCurrencies]="globallyDisabledCurrencies()"
+      (close)="closeModal()"
+      (save)="saveSettlementCurrencies($event)"
+    />
+  }
+</ng-modal-v2>

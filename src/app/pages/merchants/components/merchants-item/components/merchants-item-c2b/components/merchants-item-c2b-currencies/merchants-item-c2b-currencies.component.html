@@ -1,0 +1,18 @@
+<div class="c2b-currencies">
+  <p class="c2b-currencies-description">
+    Please indicate what kind of accounts does merchant have (feel free to check several variants in
+    case merchant has more than one account)
+  </p>
+  <div class="c2b-currencies-forms">
+    <ng-c2b-currency-forms
+      #currencyFormRef
+      [merchant]="merchantValue"
+      [mode]="mode | equal : 'edit' | condition : 'edit' : 'create'"
+      [saveRequestCb$]="saveRequestCb$"
+      [settings]="settings"
+      [verifyRequestCb$]="verifyRequestCb$"
+      (afterSave)="afterSave($event)"
+      (cancel)="cancel()"
+    ></ng-c2b-currency-forms>
+  </div>
+</div>

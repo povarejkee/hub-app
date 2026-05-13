@@ -1,0 +1,83 @@
+<section
+  *ngLoader="contractApiHub.getContract$.value()"
+  #ngDeactivateRef
+  class="contract archivo"
+  [ngDeactivate]="canDeactivateFlag"
+>
+  <div class="content">
+    <form
+      #formRef
+      class="form"
+      [formGroup]="form"
+      [ngFormDisabled]="isSavingContract()"
+    >
+      <ng-merchants-item-contract-general-data
+        [errorStrategy]="contractState.formsErrorStrategy()"
+        (initialize)="addControls($event)"
+      />
+      <hr class="divider" />
+
+      <ng-merchants-item-contract-primary-currency
+        [errorStrategy]="contractState.formsErrorStrategy()"
+        (initialize)="addControls($event)"
+      />
+      <hr class="divider" />
+
+      <ng-merchants-item-contract-payins
+        [errorStrategy]="contractState.formsErrorStrategy()"
+        (initialize)="addControls($event)"
+      />
+      <hr class="divider" />
+
+      <ng-merchants-item-contract-payouts
+        [errorStrategy]="contractState.formsErrorStrategy()"
+        (initialize)="addControls($event)"
+      />
+    </form>
+  </div>
+
+  <div class="actions-wrapper">
+    <div class="actions">
+      <button
+        data-locator="contract-cancel"
+        mat-button
+        class="button stroke action-button"
+        [disabled]="isSavingContract()"
+        (click)="toPrevPage()"
+      >
+        Cancel
+      </button>
+      <button
+        data-locator="contract-reset"
+        mat-button
+        class="button stroke action-button"
+        [disabled]="disabledReset"
+        (click)="reset()"
+      >
+        Reset
+      </button>
+
+      <ng-button
+        data-locator="contract-save"
+        size="small"
+        text="Save"
+        class="action-button"
+        [fullWidth]="true"
+        [loading]="isSavingContract()"
+        (action)="save()"
+      />
+    </div>
+  </div>
+
+  <ng-merchants-item-contract-history />
+
+  @if (contractState.isShowConfirmModal()) {
+    <ng-shadow (close)="showConfirmModal(false)">
+      <ng-merchants-item-contract-confirm-modal
+        [loading]="isSavingContract()"
+        (close)="showConfirmModal(false)"
+        (save)="saveContract($event)"
+      />
+    </ng-shadow>
+  }
+</section>

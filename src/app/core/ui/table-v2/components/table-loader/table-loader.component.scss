@@ -1,0 +1,23 @@
+@use 'animations';
+
+.overlay {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background-color: rgb(247, 249, 252, 0.8);
+  animation: fade 0.3s ease-in;
+
+  &[data-mode='default'] {
+    height: 100%;
+  }
+
+  &[data-mode='small'] {
+    --table-header-width: 46.8px;
+
+    height: calc(100% - var(--table-header-width));
+  }
+}

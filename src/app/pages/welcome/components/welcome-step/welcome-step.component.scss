@@ -1,0 +1,91 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.welcome-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 20px 35px 20px 0px;
+  border-top: 1px solid rgba(variables.$cadetBlue, 0.5);
+
+  &-main {
+    flex-grow: 1;
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+
+      &[data-type='default'] {
+        .header-title {
+          color: variables.$default-color;
+        }
+      }
+
+      &-title {
+        @include fonts-mixins.font(15px, variables.$pickledBluewood, $fw: 600);
+      }
+
+      &-tags {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        &-item {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+
+          &-icon {
+            color: variables.$cadetBlue;
+          }
+
+          &-title {
+            @include fonts-mixins.font(15px, variables.$default-color, $fw: 600);
+          }
+        }
+      }
+    }
+
+    .description {
+      margin-top: 10px;
+      @include fonts-mixins.font(15px);
+
+      &[data-type='default'] {
+        color: variables.$cadetBlue;
+      }
+      &[data-type='warning'] {
+        color: variables.$warning-color;
+      }
+      &[data-type='success'] {
+        font-weight: 600;
+        color: variables.$success-color;
+      }
+    }
+
+    .actions {
+      display: flex;
+
+      &-btn {
+        width: 100%;
+        margin-top: 19px;
+      }
+
+      &-waiting-tablet {
+        padding: 15px 46px;
+        border: 2px solid variables.$purpleHeart;
+        border-radius: 4px;
+        text-align: center;
+
+        &-text {
+          @include fonts-mixins.font(15px);
+        }
+      }
+    }
+  }
+
+  &-nav-arrow {
+    align-self: center;
+    color: variables.$cadetBlue;
+  }
+}

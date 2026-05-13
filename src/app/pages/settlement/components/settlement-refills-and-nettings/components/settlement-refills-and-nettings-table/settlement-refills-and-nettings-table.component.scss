@@ -1,0 +1,19 @@
+@use 'variables';
+
+.refills-and-nettings {
+  // TODO: подумать в сторону стандартизации, тк это уже второй кейс с таким костылём:
+  ::ng-deep th[data-header-cell='actions'] .header-filter {
+    visibility: hidden; // костыль для вырававнивания тайтла в th
+  }
+
+  .type-cell {
+    font-size: 24px;
+    color: variables.$cadetBlue;
+    cursor: pointer;
+    margin: auto;
+  }
+
+  .currency-cell {
+    color: variables.$aura;
+  }
+}

@@ -1,0 +1,93 @@
+<section class="data-to-match">
+  <h1 class="header">Data to Match</h1>
+  <form [formGroup]="form">
+    <div class="parts">
+      <div class="part">
+        <ng-form-select
+          formControlName="operationClass"
+          label="Operation class*"
+          class="input-controls-item"
+          [errorStrategy]="viewState.errorStrategy()"
+          [ngDisabled]="isDisabledOperationClassControl()"
+          [options]="operationClassOptions"
+          (change)="handleOperationClassChange($any($event))"
+        />
+
+        <ng-form-select
+          formControlName="status"
+          label="Status*"
+          class="input-controls-item"
+          [ngDisabled]="isDisabledStatusControl()"
+          [options]="options()"
+          (change)="handleStatusChange($any($event))"
+        />
+
+        @if (idControlID() | equal: 'nodaTransactionId') {
+          <ng-form-input
+            formControlName="nodaTransactionId"
+            label="Noda ID*"
+            class="input-controls-item"
+            [errorModule]="'reconciliation-noda-id'"
+            [errors]="pickTransactionIdControlErrors | async"
+            [errorStrategy]="viewState.errorStrategy()"
+            [loading]="dataFlags.isLoadingMerchant()"
+            (blur)="getMerchant()"
+          />
+        } @else {
+          <ng-form-input
+            formControlName="merchantId"
+            label="Merchant ID*"
+            class="input-controls-item"
+            [errorModule]="'reconciliation-merchant-id'"
+            [errors]="pickMerchantIdControlErrors | async"
+            [errorStrategy]="viewState.errorStrategy()"
+            [loading]="dataFlags.isLoadingMerchant()"
+            (blur)="getMerchant()"
+          />
+        }
+
+        <ng-form-input
+          formControlName="merchantName"
+          label="Merchant Name"
+          class="input-controls-item"
+          [loading]="dataFlags.isLoadingMerchant()"
+          [readonly]="true"
+        />
+      </div>
+
+      <div class="part">
+        <div class="status-guide">
+          <h1 class="status-guide-header">Status guide</h1>
+          <ul class="status-guide-list">
+            <li class="status-guide-list-item">
+              <span>Unreconciled —</span>
+              <span>automated reconciliation failed</span>
+            </li>
+            <li class="status-guide-list-item">
+              <span>Allocated —</span>
+              <span>Noda ID to allocate with is found</span>
+            </li>
+            <li class="status-guide-list-item">
+              <span>Unallocated —</span>
+              <span>Noda ID to allocate with not found</span>
+            </li>
+          </ul>
+        </div>
+        <ng-form-input
+          formControlName="period"
+          label="Period"
+          class="input-controls-item"
+          [ngDisabled]="true"
+        />
+      </div>
+    </div>
+
+    <ng-form-textarea
+      formControlName="comment"
+      label="Comment*"
+      class="input-controls-item"
+      [errorStrategy]="viewState.errorStrategy()"
+      [readonly]="isDisabledCommentControl"
+    />
+  </form>
+</section>

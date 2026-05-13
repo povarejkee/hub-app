@@ -1,0 +1,11 @@
+@use 'variables';
+
+:host {
+  width: 100%;
+
+  .c2b-settings-footer {
+    width: 100%;
+    padding: 23px 34px;
+    border-top: 1px solid variables.$cadetBlue;
+  }
+}

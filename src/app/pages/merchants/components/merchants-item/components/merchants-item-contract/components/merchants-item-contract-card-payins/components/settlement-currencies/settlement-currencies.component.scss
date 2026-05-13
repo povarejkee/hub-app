@@ -1,0 +1,25 @@
+.settlement-currencies {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__title {
+    margin-bottom: 8px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__btn {
+    width: fit-content;
+  }
+}

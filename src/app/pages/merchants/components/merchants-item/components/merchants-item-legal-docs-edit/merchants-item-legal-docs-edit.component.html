@@ -1,0 +1,33 @@
+<ng-modal
+  header="Edit request"
+  actionText="Save"
+  [disabled]="disabled"
+  [loading]="loading"
+  (close)="close()"
+  (save)="save()"
+>
+  <form class="form" ngProjectAs="content" [formGroup]="form">
+    <ng-form-input
+      class="form-control"
+      formControlName="name"
+      fieldName="Name"
+      label="Name"
+    ></ng-form-input>
+
+    @if (document?.status | enum : 'document-status' | equal: 'Rejected') {
+      <ng-form-textarea
+        class="form-control"
+        formControlName="rejectReason"
+        fieldName="Reject reason"
+        label="Reject reason"
+        [required]="true"
+      ></ng-form-textarea>
+    }
+    <ng-form-textarea
+      class="form-control"
+      formControlName="description"
+      fieldName="Description"
+      label="Description"
+    ></ng-form-textarea>
+  </form>
+</ng-modal>

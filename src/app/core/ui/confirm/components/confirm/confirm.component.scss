@@ -1,0 +1,131 @@
+@use 'variables';
+
+.confirm {
+  position: fixed;
+  z-index: variables.$max-z-index + 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.75);
+
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 12px;
+    background-color: var(--assets-color-bg-main-additional);
+    box-shadow: var(--assets-shadow-large);
+
+    .close {
+      --assets-icon-component-size: 24px;
+      position: absolute;
+      width: var(--assets-icon-component-size);
+      height: var(--assets-icon-component-size);
+      background: transparent;
+      border-radius: 50%;
+      color: var(--assets-color-icon-neutral-tertiary);
+
+      &-icon {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        color: currentColor;
+        cursor: pointer;
+        transition: color 0.3s ease-in-out;
+      }
+
+      &:hover {
+        color: var(--assets-color-icon-neutral-main);
+      }
+    }
+
+    .message {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--assets-color-text-neutral-main);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      width: 100%;
+      --assets-btn-padding-inline-m: 20px;
+    }
+
+    &-size--m {
+      max-width: 500px;
+      padding: 24px;
+
+      .close {
+        top: 16px;
+        right: 16px;
+      }
+
+      .message {
+        margin-bottom: 48px;
+
+        &-title {
+          font: var(--assets-font-service-h3);
+          margin-right: 12px;
+          letter-spacing: -0.44px;
+        }
+      }
+    }
+
+    &-size--l {
+      max-width: 600px;
+      padding: 32px;
+
+      .close {
+        top: 16px;
+        right: 16px;
+      }
+
+      .message {
+        margin-bottom: 40px;
+
+        &-title {
+          font: var(--assets-font-service-h2);
+        }
+      }
+    }
+  }
+}
+
+@keyframes opacity-toggle-in {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes opacity-toggle-out {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+
+.opacity-toggle-in {
+  animation: opacity-toggle-in variables.$g-anime;
+}
+
+.opacity-toggle-out {
+  animation: opacity-toggle-out variables.$g-anime;
+}

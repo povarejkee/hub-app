@@ -1,0 +1,23 @@
+.transactions-refunds-form {
+  .form {
+    display: flex;
+    flex-direction: column;
+
+    .controls {
+      width: 100%;
+      display: flex;
+      gap: 24px;
+
+      .form-control {
+        flex-grow: 1;
+      }
+    }
+
+    .actions {
+      display: flex;
+      align-self: flex-end;
+      gap: 12px;
+      margin-top: 10px;
+    }
+  }
+}

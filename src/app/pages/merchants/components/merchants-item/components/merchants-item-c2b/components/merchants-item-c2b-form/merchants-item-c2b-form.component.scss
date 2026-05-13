@@ -1,0 +1,36 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+@use 'animations';
+
+.c2b-form {
+  display: flex;
+  flex-direction: column;
+  animation: fade variables.$g-anime;
+
+  &-back {
+    align-self: flex-start;
+  }
+
+  &-notification {
+  }
+
+  &-back {
+  }
+
+  &-type {
+    display: block;
+    margin-top: 35px;
+    padding-left: 18px;
+
+    ::ng-deep {
+      [data-control-label] {
+        @include fonts-mixins.font(20px !important, $fw: 700 !important);
+      }
+    }
+  }
+
+  &-items {
+    margin-top: 28px;
+    padding-left: 18px;
+  }
+}

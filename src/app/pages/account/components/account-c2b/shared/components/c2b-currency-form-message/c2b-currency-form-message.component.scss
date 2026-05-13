@@ -1,0 +1,17 @@
+@use 'variables';
+@use 'fonts.mixins' as fonts-mixins;
+
+.account-c2b-currency-form-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  &-icon {
+    color: variables.$cadetBlue;
+    font-size: 20px;
+  }
+
+  &-text {
+    @include fonts-mixins.font(12px, $fw: 700);
+  }
+}

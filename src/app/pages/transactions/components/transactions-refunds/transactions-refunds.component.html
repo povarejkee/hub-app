@@ -1,0 +1,23 @@
+<div class="transactions-refunds">
+  <div class="content">
+    <ng-transactions-refunds-table
+      #refundsTableRef
+      class="table"
+      [loading]="dataFlags.isCreatingRefund"
+      [transaction]="transaction()"
+      (toggleForm)="showRefundsForm(!viewFlags.isShowRefundsForm)"
+    />
+    @if (viewFlags.isShowRefundsForm) {
+      <ng-transactions-refunds-form
+        #refundsFormRef
+        animate.enter="slide-down-fade-enter"
+        animate.leave="slide-down-fade-leave"
+        class="form"
+        [loading]="dataFlags.isCreatingRefund"
+        [maxAmount]="calculateMaxAmount()"
+        (cancel)="showRefundsForm(false)"
+        (save)="createRefund($event)"
+      />
+    }
+  </div>
+</div>

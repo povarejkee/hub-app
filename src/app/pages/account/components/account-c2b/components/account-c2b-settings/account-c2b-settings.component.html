@@ -1,0 +1,36 @@
+<div class="c2b-settings">
+  <div class="c2b-settings-main">
+    @if (mode | equal : 'merchant') {
+      <ng-account-c2b-notification
+        class="c2b-settings-main-notification"
+        mode="transparent"
+        [notification]="notification"
+      ></ng-account-c2b-notification>
+    }
+    <ng-c2b-header
+      class="c2b-settings-main-header"
+      [status]="getHeaderStatusByMode(mode)"
+    ></ng-c2b-header>
+    <div class="c2b-settings-main-parts">
+      <ng-c2b-settings-options [parts]="settingsParts">
+        @if (mode | notEqual : 'merchant') {
+          <div
+            class="c2b-settings-main-parts-actions"
+            ngProjectAs="actions"
+          >
+            <ng-button
+              class="c2b-settings-main-parts-actions-btn"
+              size="small"
+              [fullWidth]="true"
+              [text]="getActionTextByMode(mode)"
+              (action)="edit()"
+            ></ng-button>
+          </div>
+        }
+      </ng-c2b-settings-options>
+    </div>
+  </div>
+  <ng-account-c2b-change-request
+    (changeSettings)="changeSettings()"
+  ></ng-account-c2b-change-request>
+</div>

@@ -1,0 +1,25 @@
+<button
+  type="button"
+  class="btn"
+  [class.hidden-icon]="hideIcon()"
+  [disabled]="disabled$ | async"
+  [ngCopy]="content()"
+  (click)="changeTooltipContent()"
+  (tuiHoveredChange)="onBtnHover($event)"
+>
+  @if (showContent()) {
+    <span class="assets-text-body-l btn__text">{{ content() }}</span>
+  }
+  <assets-icon
+    icon="content_copy"
+    tuiHintDirection="top-left"
+    class="btn__icon"
+    [size]="20"
+    [tuiHint]="tooltip"
+    [tuiHintManual]="showHint()"
+  />
+</button>
+
+<ng-template #tooltip>
+  <span>{{ tooltip$ | async }}</span>
+</ng-template>

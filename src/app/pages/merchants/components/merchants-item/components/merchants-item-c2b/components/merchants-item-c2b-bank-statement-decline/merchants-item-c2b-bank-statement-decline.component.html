@@ -1,0 +1,36 @@
+<ng-modal
+  actionText="Save"
+  header="Decline request"
+  [disabled]="form.invalid"
+  [loading]="loading"
+  (close)="close()"
+  (save)="save()"
+>
+  <form
+    class="form"
+    [formGroup]="form"
+  >
+    <ng-form-textarea
+      fieldName="Reason"
+      formControlName="reason"
+      label="Reason"
+      class="form-control"
+      [maxlength]="255"
+      [required]="true"
+    ></ng-form-textarea>
+    <ng-form-input
+      fieldName="Name"
+      formControlName="name"
+      label="Name"
+      class="form-control"
+      [ngDisabled]="true"
+    ></ng-form-input>
+    <ng-form-textarea
+      fieldName="Description"
+      formControlName="description"
+      label="Description"
+      class="form-control"
+      [ngDisabled]="true"
+    ></ng-form-textarea>
+  </form>
+</ng-modal>

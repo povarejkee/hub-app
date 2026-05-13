@@ -1,0 +1,30 @@
+.short-links {
+  .btn-create-link {
+    display: flex;
+    align-items: center;
+    border-radius: var(--assets-radius-s);
+    gap: var(--assets-label-default-container-gap);
+    color: var(--assets-color-text-white-stable);
+    background-color: var(--assets-color-bg-brand-default);
+    padding: 8px 16px;
+
+    &:hover {
+      background-color: var(--assets-color-bg-brand-hover);
+    }
+
+    &:active {
+      background-color: var(--assets-color-bg-brand-active);
+    }
+  }
+
+  .content {
+    .empty-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      row-gap: 32px;
+      padding: 56px;
+    }
+  }
+}
